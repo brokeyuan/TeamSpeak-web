@@ -72,6 +72,7 @@ import { setupWorkspaceActions } from "./workspace-actions.js";
 import { renderServerWelcome } from "./server-welcome.js";
 import { setupRecentServerEvents } from "./recent-server-events.js";
 import { setupVoiceMenus } from "./voice-menus.js";
+import { readSharedServerLink } from "./shared-server-link.js";
 import { parseTs3ImageSource } from "./markdown-image-source.js";
 import { WhisperListStore, createWhisperListsUi } from "./whisper-lists.js";
 import {
@@ -1112,6 +1113,7 @@ function readLastConnection() {
 
 let lastConnection = readLastConnection();
 let activeChannelInvite = readChannelInvite(location.search);
+const sharedServerLink = readSharedServerLink(location.search);
 let inviteJoinRequested = false;
 
 function saveLastConnection(changes) {
@@ -3199,6 +3201,13 @@ if (runtimeConfig.serverAddressLocked) {
   el.addr.setAttribute("aria-readonly", "true");
   syncEntryConnectState();
 }
+if (!runtimeConfig.serverAddressLocked && sharedServerLink.address) {
+  if (serverConnectionAddressKey(el.addr.value) !== serverConnectionAddressKey(sharedServerLink.address)) {
+    clearEntryServerFields();
+  }
+  el.addr.value = sharedServerLink.address;
+  syncEntryConnectState();
+}
 if (activeChannelInvite?.serverAddress && !runtimeConfig.serverAddressLocked) {
   if (serverConnectionAddressKey(el.addr.value) !== serverConnectionAddressKey(activeChannelInvite.serverAddress)) {
     clearEntryServerFields();
@@ -3207,6 +3216,32 @@ if (activeChannelInvite?.serverAddress && !runtimeConfig.serverAddressLocked) {
   syncEntryConnectState();
 }
 if (activeChannelInvite?.channelName) el.channel.value = activeChannelInvite.channelName;
+
+let sharedLinkAutoConnectStarted = false;
+function firstLaunchIsComplete() {
+  try {
+    return localStorage.getItem("tsweb_first_launch_complete_v1") === "1";
+  } catch (_) {
+    return false;
+  }
+}
+function connectSharedServerLink() {
+  if (sharedLinkAutoConnectStarted || runtimeConfig.serverAddressLocked || !sharedServerLink.autoconnect ||
+      !sharedServerLink.address || !firstLaunchIsComplete() || !el.addr.value.trim()) return;
+  sharedLinkAutoConnectStarted = true;
+  startConnecting();
+  connect(
+    el.addr.value.trim(),
+    el.nickname.value.trim() || "Guest",
+    el.password.value,
+    el.channel.value.trim(),
+    el.channelpw.value,
+  );
+}
+if (sharedServerLink.autoconnect) {
+  window.addEventListener("tsweb:guest-ready", connectSharedServerLink, { once: true });
+  if (firstLaunchIsComplete()) queueMicrotask(connectSharedServerLink);
+}
 
 function clearEntryServerFields() {
   el.password.value = "";

@@ -46,8 +46,11 @@ const SSL_KEY = process.env["SSL_KEY"];
 const LOCK_SERVER = /^(?:1|true|yes|on)$/i.test(process.env["TSWEB_LOCK_SERVER"]?.trim() ?? "true");
 const TEAMSPEAK_ADDRESS = process.env["TSWEB_TEAMSPEAK_ADDRESS"]?.trim() || "127.0.0.1:9987";
 const publicHost = process.env["TSWEB_PUBLIC_SERVER_HOST"]?.trim().toLowerCase();
-const publicGateway = !LOCK_SERVER && publicHost
-  ? { host: publicHost, target: TEAMSPEAK_ADDRESS }
+const ALLOW_PRIVATE_TARGETS = /^(?:1|true|yes|on)$/i.test(
+  process.env["TSWEB_ALLOW_PRIVATE_TARGETS"]?.trim() ?? "false",
+);
+const publicGateway = !LOCK_SERVER && (publicHost || !ALLOW_PRIVATE_TARGETS)
+  ? { host: publicHost, target: TEAMSPEAK_ADDRESS, allowPrivateTargets: ALLOW_PRIVATE_TARGETS }
   : undefined;
 const MYTS_VERIFY_CDP = process.env["TSWEB_MYTS_VERIFY_CDP"]?.trim() || undefined;
 const NATIVE_TEXT_CDP = process.env["TSWEB_NATIVE_TEXT_CDP"]?.trim() || undefined;
