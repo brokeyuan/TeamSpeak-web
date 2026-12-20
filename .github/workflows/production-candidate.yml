@@ -79,4 +79,5 @@ jobs:
           name: production-${{ inputs.release_name }}
           path: artifacts/releases/${{ inputs.release_name }}
           if-no-files-found: error
+          include-hidden-files: true
           retention-days: 14
