@@ -8,7 +8,10 @@ the Nginx configuration.
 ## What runs automatically
 
 - Pull requests and pushes to main run .github/workflows/ci.yml.
-- The CI workflow runs npm ci, npm run typecheck, and npm test.
+- The CI workflow runs npm ci, npm run typecheck, and the public test suite.
+- The public test suite is reproducible on GitHub-hosted runners. The full
+  npm test command remains the local audit suite for private MSI and TS6/CDP
+  evidence.
 - A v* tag runs .github/workflows/release.yml after the same checks.
 - Tag releases publish the Docker image and Android release assets.
 - No workflow triggered by a branch push deploys to the Windows production host.
