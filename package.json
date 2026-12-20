@@ -15,6 +15,7 @@
     "prestart": "npm run prepare:client",
     "start": "tsx server/src/index.ts",
     "test": "npm run build --silent && node --test dist/src/*.test.js scripts/*.node-test.mjs scripts/lib/*.node-test.mjs",
+    "test:public": "node scripts/run-public-tests.mjs",
     "prebuild": "npm run prepare:client",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.mobile.json",
