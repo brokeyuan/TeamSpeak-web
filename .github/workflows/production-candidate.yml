@@ -1,0 +1,82 @@
+name: Production candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch, tag, or commit to package"
+        required: true
+        default: "main"
+        type: string
+      release_name:
+        description: "Release directory name, for example voice-20261218.4"
+        required: true
+        type: string
+
+concurrency:
+  group: production-candidate
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Verify and package candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+
+    steps:
+      - name: Validate release name
+        env:
+          RELEASE_NAME: ${{ inputs.release_name }}
+        shell: bash
+        run: |
+          if [[ ! "$RELEASE_NAME" =~ ^[A-Za-z0-9][A-Za-z0-9.-]{0,60}$ ]]; then
+            echo "release_name must contain only letters, numbers, dots, and hyphens."
+            exit 1
+          fi
+
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run full test suite
+        run: npm test
+
+      - name: Build production candidate
+        run: npm run build
+
+      - name: Stage release directory
+        env:
+          RELEASE_NAME: ${{ inputs.release_name }}
+        run: node scripts/stage-voice-release.mjs "$RELEASE_NAME"
+
+      - name: Write release digest
+        env:
+          RELEASE_NAME: ${{ inputs.release_name }}
+        shell: bash
+        run: |
+          sha256sum "artifacts/releases/$RELEASE_NAME/release.json" > "artifacts/releases/$RELEASE_NAME/release.json.sha256"
+
+      - name: Upload production candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-${{ inputs.release_name }}
+          path: artifacts/releases/${{ inputs.release_name }}
+          if-no-files-found: error
+          retention-days: 14

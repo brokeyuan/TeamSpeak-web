@@ -4,6 +4,7 @@ WORKDIR /app
 
 COPY package.json package-lock.json ./
 COPY scripts ./scripts
+COPY vendor ./vendor
 RUN npm ci
 
 COPY tsconfig.json ./

@@ -185,6 +185,12 @@ Pushing a `v*` tag whose value matches `package.json` starts
 - `linux/amd64` Docker images to GHCR with the version and `latest` tags.
 - A universal, signed Android release APK and SHA-256 file to GitHub Releases.
 
+Pull requests and pushes to main run the typecheck and full test suite through
+.github/workflows/ci.yml. Tag releases run the same checks before publishing.
+Production deployment is separate from branch pushes. Use the manual
+Production candidate workflow and follow docs/production-deployment.md to
+promote, verify, and roll back a release.
+
 The Android job requires these repository secrets:
 
 ```text
@@ -410,6 +416,11 @@ android/keystore.properties
 
 - 带版本号和 `latest` 标签的 GHCR `linux/amd64` Docker 镜像。
 - GitHub Release 中的通用已签名 Android release APK 和 SHA-256 文件。
+
+提交 Pull Request 或推送到 main 时，.github/workflows/ci.yml 会执行类型检查
+和完整测试。版本标签会先执行同样的检查，再发布 Docker 镜像和 Android 资源。
+分支提交不会直接修改正式站。正式版本使用手动的 Production candidate 工作流
+打包，再按 docs/production-deployment.md 人工晋级、验收和回滚。
 
 Android 任务需要以下仓库 Secrets：
 
