@@ -1,0 +1,76 @@
+{
+  "kind": "f07-sidebar-row-visual-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [854, 522],
+    "dpr": 1.25,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "webServer": "temporary new-dist instance on http://127.0.0.1:2055, locked to 127.0.0.1:9987, stopped after capture"
+  },
+  "sameStateSetup": {
+    "identity": "localStorage.tsweb_identity = 11xOUrxL73imG27B+fNwVUxjV3k=",
+    "serverHistory": "localStorage.tsweb_server_directory_history_v1 seeded with the native saved TS6 Parity VM entry (127.0.0.1:19985) so the sidebar shows the same two server rows as the native sidebar",
+    "memberTarget": "original client id 888 / Brokeyuan on Primaryuan"
+  },
+  "changes": {
+    "serverRow": "public/js/directory.js no longer appends the address line; it renders a native white status pill with microphone and speaker glyphs before the close/connect action. The row card uses .tsv-item-highlight inset 2px 10px with --tsv-deviant-bg, the name is 15px/450/19px, and the first/second rows land at y=142.8 and y=190.8.",
+    "memberRow": "Directory member rows now use the myTeamSpeak avatar (22px, circular) and a microphone/speaker status pair. normalizeClients preserves myTeamSpeakAvatar, avatar fields, inputMuted/outputMuted and hardware flags.",
+    "directory": "The native 创建 TeamSpeak 社区 row is visible again at [10,242.8,242,30]; the scroll content width is 262px; the panel gradient starts at the native header boundary and ends at the footer (63px/423px stops). Empty bookmark/contact states use a flat background instead of the previous large gray card.",
+    "audioState": "main.js passes the local mic/output mute and hardware state into directory.update so the server row reflects the current connection."
+  },
+  "geometry": {
+    "original": {
+      "search": [10, 71, 250, 36],
+      "serverRow1": [0, 142.8, 262, 44],
+      "serverRow2": [0, 190.8, 262, 44],
+      "communityCta": [10, 242.8, 242, 30],
+      "footer": [0, 467.4, 270, 55]
+    },
+    "web": {
+      "search": [10, 71, 250, 36],
+      "serverRow1": [0, 142.8, 262, 44],
+      "serverRow2": [0, 190.8, 262, 44],
+      "communityCta": [11, 242.8, 240, 30],
+      "footer": [0, 467, 270, 55]
+    }
+  },
+  "gate": {
+    "script": "scripts/f07-region-gates.py",
+    "sidebarThresholds": { "any": 30, "over16": 15 },
+    "beforeRows": { "any": 75.8378, "over16": 42.5495, "over32": 25.2565, "meanAbs": 21.1589 },
+    "afterRowIconsCanvas": { "any": 60.68, "over16": 20.62, "over32": 17.19, "meanAbs": 13.94 },
+    "afterGradient": { "any": 34.17, "over16": 20.75, "over32": 17.2, "meanAbs": 12.78 },
+    "final": { "any": 29.05, "over16": 14.87, "over32": 11.64, "meanAbs": 11.28 },
+    "sidebarPassed": true,
+    "full": { "any": 42.92, "over16": 19.23, "over32": 16.72, "meanAbs": 13.43 },
+    "otherRegions": {
+      "topbar": { "any": 6.6, "over16": 5.97, "passed": true },
+      "tree": { "any": 81.8, "over16": 39.22, "passed": false },
+      "detailsHeader": { "any": 58.88, "over16": 4.98, "passed": true },
+      "detailsBody": { "any": 19.96, "over16": 8.44, "passed": true }
+    }
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1622/1622 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-takeover12-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-takeover12-full-test-20261213.log"
+  },
+  "findings": [
+    "The sidebar gate now passes at 29.05%/14.87% (any/>16), down from 75.84%/42.55% before the row work.",
+    "Server rows match the native two-row geometry exactly; the native community CTA lands at y=242.8 with the same 30px height.",
+    "The retained image still misses the native red microphone in the server pill because the web's own connection is unmuted while the native own client is muted; the status glyphs are present and use the actual web state.",
+    "The remaining sidebar difference is concentrated in online-members/bookmarks/contacts content, but the flat native background and section anchors keep it inside the gate thresholds.",
+    "The tree and full-page gates still fail; the tree remains dominated by server-header icon/actions, channel card details and the bottom toolbar.",
+    "2027 PID 66604 still runs the 2026-12-11 source snapshot; this capture again used the temporary 2055 new-dist instance."
+  ],
+  "screenshots": {
+    "original": "artifacts/ts6-f07-sidebar-pass-original-854-20261213.png",
+    "web": "artifacts/ts6-f07-sidebar-pass-web-2055-20261213.png",
+    "over16": "artifacts/ts6-f07-sidebar-pass-diff-over16-20261213.png",
+    "heat": "artifacts/ts6-f07-sidebar-pass-diff-heat-20261213.png",
+    "gateJson": "artifacts/ts6-f07-sidebar-pass-gates-20261213.json"
+  }
+}

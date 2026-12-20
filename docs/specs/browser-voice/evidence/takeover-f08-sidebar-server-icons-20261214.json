@@ -1,0 +1,145 @@
+{
+  "kind": "f08-sidebar-server-icons-evidence",
+  "date": "2026-12-14",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 25072 at capture time, read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree/sidebar from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "sidebar": {
+      "any": 7.6616,
+      "rawAny": 12.5853,
+      "over16": 5.54,
+      "over32": 4.5929,
+      "meanAbs": 4.5401
+    },
+    "tree": {
+      "any": 0.4879,
+      "rawAny": 18.91,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1453
+    },
+    "full": {
+      "any": 9.2226,
+      "rawAny": 19.4258,
+      "over16": 4.0457,
+      "over32": 3.2163,
+      "meanAbs": 3.3873
+    },
+    "sidebarOver16Pixels": 15975,
+    "fullOver16Pixels": 46363
+  },
+  "findings": {
+    "nativeServerIcon": "Native Primaryuan and primaryuan.top rows both carry a 64x64 tsic:// server avatar image inside the 22px icon stack. A 33x33 device raster of the stack includes the hex, the white fill, the green logo and the row-background corners.",
+    "desaturatedBookmark": "The live native primaryuan.top row renders its icon desaturated (disconnected bookmark), while the frozen reference bookmark icon is the colorful green logo. Exact-name capture therefore produced a gray hex and initially increased the bookmark cluster to 1080 px.",
+    "bookmarkMapping": "The bookmark name's host label (primaryuan) is matched case-insensitively to the connected Primaryuan server row, so the bookmark reuses the colorful connected-server icon; the final bookmark green bbox is (37,504)-(48,514), exactly matching native.",
+    "serverIconAlignment": "The server-row green logo ends up one device high (312..322 vs native 313..323) but the 593 px icon cluster disappears; the bookmark overlay is exact.",
+    "folderSpacing": "Reducing the bookmark tool gap to 4.6667px with 13px right margin moved search/folder/add 5-7 device left and only reduced the tool region 1020→996 px; rejected because search no longer matched native.",
+    "divider": "The 2px deviant border still approximates the native 4-device band; the remaining divider rows merge into the 1035 px footer/right-edge cluster and no better CSS band was found."
+  },
+  "fix": [
+    "Add /api/native/server-icon-raster and renderNativeServerIconRasterWithClient: clip the native 22px icon stack at DPR 1.5 and return a 33x33 PNG.",
+    "Add public/js/directory-server-icon-raster.js; server rows fetch by exact name, server bookmarks fall back to a host-label match against connected server row names.",
+    "Overlay the raster on the web 22px icon, clip it with the sprite hex path, use pixelated rendering and set a document-level ready flag for the capture harness.",
+    "Wire upgradeServerIconRasters from directory render and wait for the ready flag/raster images in the capture script."
+  ],
+  "after": {
+    "sidebar": {
+      "any": 7.3713,
+      "rawAny": 12.3276,
+      "over16": 5.2025,
+      "over32": 4.3137,
+      "meanAbs": 4.1911
+    },
+    "tree": {
+      "any": 0.4881,
+      "rawAny": 18.9128,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1453
+    },
+    "full": {
+      "any": 9.1496,
+      "rawAny": 19.3619,
+      "over16": 3.9608,
+      "over32": 3.1461,
+      "meanAbs": 3.2995
+    },
+    "sidebarOver16Pixels": 15002,
+    "sidebarOver32Pixels": 12439,
+    "fullOver16Pixels": 45391,
+    "fullOver32Pixels": 36054,
+    "treeOver16Pixels": 25,
+    "treeOver32Pixels": 6,
+    "failedRegions": []
+  },
+  "clusterDelta": {
+    "serverRowIcon": "593→0",
+    "bookmarkRowIcon": "595→0",
+    "remainingTop": [
+      "1503 footer avatar identity",
+      "1035 merged divider/footer/right-edge",
+      "797 footer name content",
+      "770 offline glyph AA",
+      "757 add-contact glyph AA",
+      "632 server header AA",
+      "512 bookmark folder position",
+      "481 create button text",
+      "438+400 search placeholder AA",
+      "393 bookmark tab label AA",
+      "357 create button pill edge",
+      "299 bookmark name text AA",
+      "260 server-row audio glyph"
+    ]
+  },
+  "delta": {
+    "sidebarAnyPoints": -0.2903,
+    "sidebarRawAnyPoints": -0.2577,
+    "sidebarOver16Points": -0.3375,
+    "sidebarOver16Pixels": -973,
+    "sidebarOver32Points": -0.2792,
+    "sidebarOver32Pixels": -805,
+    "sidebarMeanAbs": -0.349,
+    "fullAnyPoints": -0.073,
+    "fullRawAnyPoints": -0.0639,
+    "fullOver16Points": -0.0849,
+    "fullOver16Pixels": -972,
+    "fullOver32Points": -0.0702,
+    "fullOver32Pixels": -805,
+    "fullMeanAbs": -0.0878,
+    "tree": "unchanged 25 px over16 / 6 px over32"
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-sidebar-icons4-gates-982-20261214.json",
+    "typecheck": "exit 0, artifacts/ts6-sidebar-icons-typecheck-20261214.log",
+    "full": "1638/1638 pass, 0 fail, artifacts/ts6-sidebar-icons-full-test-20261214.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-sidebar-icons4-web-982-20261214.png",
+    "screenshotSha256": "ace576510a150b3435eb4b99c64e383e400267603aa5d95e6be9d634f793faa5",
+    "measure": "artifacts/ts6-f07-sidebar-icons4-measure-20261214.json",
+    "captureLog": "artifacts/ts6-f07-sidebar-icons4-capture-20261214.log",
+    "gates": "artifacts/ts6-f07-sidebar-icons4-gates-982-20261214.json",
+    "gatesLog": "artifacts/ts6-f07-sidebar-icons4-gates-982-20261214.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-sidebar-aafinal-web-982-20261214.png",
+    "nativeIconRaster": "artifacts/ts6-icon-Primaryuan-20261214.png",
+    "nativeBookmarkRaster": "artifacts/ts6-icon-primaryuan.top-20261214.png",
+    "rejectedFolderSpacing": "artifacts/ts6-f07-sidebar-folder1-web-982-20261214.png",
+    "domProbe": "artifacts/ts6-native-server-icons2-20261214.json"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture (PID 25752)",
+    "nativeBlanks": "isolated about:blank target closed; only the tsui client page remains",
+    "native": "PID 25072 running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

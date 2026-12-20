@@ -1,0 +1,108 @@
+{
+  "kind": "f07-shell-region-gate-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [854, 522],
+    "dpr": 1.25,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "webServer": "temporary new-dist instance on http://127.0.0.1:2055, locked to 127.0.0.1:9987, stopped after capture"
+  },
+  "gateScript": {
+    "path": "scripts/f07-region-gates.py",
+    "regions": [
+      { "name": "topbar", "boxCss": [0, 0, 854, 44], "maxAnyPct": 10, "maxOver16Pct": 8 },
+      { "name": "sidebar", "boxCss": [0, 44, 270, 478], "maxAnyPct": 30, "maxOver16Pct": 15 },
+      { "name": "tree", "boxCss": [270, 44, 289, 423], "maxAnyPct": 30, "maxOver16Pct": 15 },
+      { "name": "detailsHeader", "boxCss": [559, 0, 295, 119], "maxAnyPct": 65, "maxOver16Pct": 8 },
+      { "name": "detailsBody", "boxCss": [559, 119, 295, 403], "maxAnyPct": 25, "maxOver16Pct": 12 },
+      { "name": "full", "boxCss": [0, 0, 854, 522], "maxAnyPct": 35, "maxOver16Pct": 18 }
+    ],
+    "method": "PIL max-channel difference at DPR 1.25; >0, >16 and >32 thresholds"
+  },
+  "geometry": {
+    "original": {
+      "sidebar": [0, 0, 270, 522.4],
+      "sidebarSearch": [10, 71, 250, 36],
+      "sidebarBodyTop": 107,
+      "sidebarFooter": [0, 467.4, 270, 55],
+      "topbarCentral": [322, 0, 138, 44],
+      "topbarWindowActions": [718.4, 0, 126, 44],
+      "treePane": [270, 0, 289, 522.4],
+      "treeServerHeading": [280, 44, 261, 92],
+      "treeFirstChannel": [280, 144, 261, 44],
+      "treeFooter": [270, 467, 289, 55],
+      "detailsPane": [559, 0, 295.4, 522.4],
+      "detailsHeader": [559, 0, 295.4, 119],
+      "detailsBody": [559, 119, 295.4, 403.4]
+    },
+    "web": {
+      "sidebar": [0, 0, 270, 522],
+      "sidebarSearch": [10, 71, 250, 36],
+      "sidebarBodyTop": 107,
+      "sidebarFooter": [0, 467, 270, 55],
+      "topbarCentral": [322, 0, 138, 44],
+      "topbarWindowActions": [718, 0, 126, 44],
+      "treePane": [270, 0, 289, 522],
+      "treeServerHeading": [280, 44, 261, 92],
+      "treeFirstChannel": [280, 144, 261, 44],
+      "treeFooter": [270, 467, 289, 55],
+      "detailsPane": [559, 0, 295, 522],
+      "detailsHeader": [559, 0, 295, 119],
+      "detailsBody": [559, 119, 295, 403]
+    },
+    "note": "Remaining 0.4px differences come from the native 854.4 CSS viewport; all layout anchors now match."
+  },
+  "changes": {
+    "topbarExtras": "public/css/client-shell.css hides the web-only .audio-pop and #whisper-lists-btn in the 854px desktop navbar; the native title bar leaves 460–559 empty between the central toolbar and window controls.",
+    "topbarEvents": "The notifications action now uses the native 42px hit area instead of 32px.",
+    "topbarIconTokens": "Mic/output icons receive the error-color tokens for muted glyphs; the captured web self was unmuted while the native self was muted, so the screenshot still shows a black mic in the web topbar.",
+    "sidebarSearch": "public/css/directory.css gives the expanded directory search the native 36px height at y=71 (margin 27px 10px 0), keeping section content at y=107.",
+    "windowControls": "Window controls stay at x=718/760/802 with 42×22 hit areas, matching the native title bar."
+  },
+  "regionResults": {
+    "before": {
+      "full": { "any": 56.5807, "over16": 26.7879, "over32": 20.6795, "meanAbs": 16.2619 },
+      "topbar": { "any": 7.128, "over16": 6.4913, "over32": 6.4045, "meanAbs": 4.8556 },
+      "sidebar": { "any": 75.9765, "over16": 40.9374, "over32": 25.2565, "meanAbs": 20.8816 },
+      "sidebarSearch": { "any": 39.006, "over16": 6.8797, "over32": 6.2123, "meanAbs": 5.3317 },
+      "tree": { "any": 81.796, "over16": 39.2163, "over32": 35.7309, "meanAbs": 23.8565 },
+      "detailsHeader": { "any": 58.8822, "over16": 4.9835, "over32": 4.6289, "meanAbs": 9.6723 },
+      "detailsBody": { "any": 19.9551, "over16": 8.4442, "over32": 6.3963, "meanAbs": 5.7604 }
+    },
+    "after": {
+      "full": { "any": 56.4964, "over16": 27.2102, "over32": 20.6354, "meanAbs": 16.2759 },
+      "topbar": { "any": 6.6037, "over16": 5.967, "over32": 5.8801, "meanAbs": 4.0695 },
+      "sidebar": { "any": 75.8378, "over16": 42.5495, "over32": 25.2565, "meanAbs": 21.1589 },
+      "sidebarSearch": { "any": 37.0252, "over16": 29.9752, "over32": 6.2123, "meanAbs": 9.2409 },
+      "tree": { "any": 81.796, "over16": 39.2163, "over32": 35.7309, "meanAbs": 23.8565 },
+      "detailsHeader": { "any": 58.8822, "over16": 4.9835, "over32": 4.6289, "meanAbs": 9.6723 },
+      "detailsBody": { "any": 19.9551, "over16": 8.4442, "over32": 6.3963, "meanAbs": 5.7604 }
+    },
+    "gateVerdict": {
+      "pass": ["topbar", "detailsHeader", "detailsBody"],
+      "fail": ["sidebar", "tree", "full"]
+    }
+  },
+  "findings": [
+    "Topbar geometry now matches the native title bar: central toolbar 322×138, empty run to 559, window actions 718×126, and no web-only volume/whisper controls. The topbar gate passes at 6.60%/5.97% (any/>16).",
+    "Sidebar search now matches y=71/36px and section content starts at y=107; the sidebar still fails the gate because the web shows an online-members section and an unavailable-contacts card instead of the native community CTA, bookmarks and offline contacts, and its server rows omit the mic/output state glyphs and add an address line.",
+    "The tree keeps the native pane/header/channel/footer anchors but fails the gate because the server header uses a generic stack icon and info/chevron actions, channel rows lack the native card shadow/group/mute details, the bottom toolbar differs, and the web's own duplicate connection adds an extra member row.",
+    "The details header's any-diff stays high from background/text antialiasing, but its >16 difference is 4.98%, so it passes the meaningful gate. The details body remains at 19.96%/8.44%.",
+    "The full page is still 56.50%/27.21% (any/>16) and does not pass. The web shell remains materially different from the native window outside the anchors.",
+    "The 2027 PID 66604 still runs the 2026-12-11 source snapshot; this capture again used the temporary 2055 new-dist instance."
+  ],
+  "screenshots": {
+    "original": "artifacts/ts6-f07-shellfix-original-854-20261213.png",
+    "web": "artifacts/ts6-f07-shellfix-web-2055-20261213.png",
+    "gateJson": "artifacts/ts6-f07-shellfix-region-gates-20261213.json",
+    "regionJson": "artifacts/ts6-f07-shellfix-region-diff-20261213.json"
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1621/1621 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-takeover11-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-takeover11-full-test-20261213.log"
+  }
+}

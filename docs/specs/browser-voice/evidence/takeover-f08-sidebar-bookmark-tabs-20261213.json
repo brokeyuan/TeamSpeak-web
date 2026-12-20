@@ -1,0 +1,146 @@
+{
+  "kind": "f08-sidebar-bookmark-tabs-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 25072 at capture time, read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree/sidebar from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "sidebar": {
+      "any": 10.4754,
+      "rawAny": 15.5965,
+      "over16": 6.8186,
+      "over32": 5.8195,
+      "meanAbs": 5.9424
+    },
+    "tree": {
+      "any": 0.4881,
+      "rawAny": 19.0857,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1464
+    },
+    "full": {
+      "any": 9.9307,
+      "rawAny": 20.2438,
+      "over16": 4.3674,
+      "over32": 3.525,
+      "meanAbs": 3.7405
+    },
+    "sidebarOver16Pixels": 19662,
+    "fullOver16Pixels": 50050
+  },
+  "findings": {
+    "tabBarPhase": "Native bookmarks tab bar background spans y=434..472 device; web spanned 428..466, i.e. 6 device (4 CSS) high. The native label is at (70,446)-(106,462) and web at (70,440)-(107,458).",
+    "tabIcon": "Native uses the book glyph (sprite bookmarks) with bbox (36,442)-(54,464); web used the bookmark ribbon glyph of a different shape and height.",
+    "bookmarkRow": "Native bookmark name is 15px with glyph bbox (80,502)-(243,523). Web used 12px and rendered at (40,486)-(171,495): 19 device high and 62 device narrow. Native row icon is a 22px server avatar at x~30..60 device; web is a 16px generic hex at x~10..30.",
+    "rowFlowTrap": "Setting the row to min-height 44 and compensating with group margin-bottom -23.9 made scrollHeight fall to 357, equal to clientHeight, so the scrollbar disappeared and content width grew from 262 to 270; server rows, create button and right edges regressed (sidebar over16 6.8→9.8). Reverted to transform-only positioning.",
+    "searchPlaceholder": "Native placeholder glyph bbox (31,124)-(114,142) with navy rgb(68,93,119) core. Web was (30,124)-(114,142) but rendered gray-blue because the UA placeholder opacity blended the subtitle color.",
+    "toolsVisibility": "Native bookmark tools (search, folder_add, add, chevron) are at x=217..352,y=442..464. Web tools were non-positioned children below the tabbar ::before background (z-index 0), so they were invisible; the folder icon also filled black because its symbol only sets stroke via a class.",
+    "liveStateDrift": "Tree stays 25 px over16 / 6 px over32; server speaker and details outputDisabled remain live-state-dependent and are unchanged by this round."
+  },
+  "fix": [
+    "Translate the bookmarks tabbar +4px and switch its icon from bookmark to the book glyph (bookmarks).",
+    "Set bookmark name 15px, open padding-left 20px/gap 10px/icon 22px, and translate the bookmark list +14.7px so the glyph bbox matches (80,502)-(243,523) without changing flow height.",
+    "Set the search placeholder color to rgb(68,93,119) with opacity 1.",
+    "Give .directory-bookmark-tools position relative + z-index 1 so it paints above the tabbar background; fix the folder icon with fill:none + stroke:currentColor; render tools at tint2 and right-align them with gap 10px/padding 0 while the expander is fixed at 22px."
+  ],
+  "after": {
+    "sidebar": {
+      "any": 8.0292,
+      "rawAny": 13.2751,
+      "over16": 6.178,
+      "over32": 5.2202,
+      "meanAbs": 4.9447
+    },
+    "tree": {
+      "any": 0.4881,
+      "rawAny": 19.0857,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1464
+    },
+    "full": {
+      "any": 9.3151,
+      "rawAny": 19.6597,
+      "over16": 4.2062,
+      "over32": 3.3742,
+      "meanAbs": 3.4895
+    },
+    "sidebarOver16Pixels": 17815,
+    "sidebarOver32Pixels": 15053,
+    "fullOver16Pixels": 48203,
+    "fullOver32Pixels": 38668,
+    "treeOver16Pixels": 25,
+    "treeOver32Pixels": 6,
+    "failedRegions": []
+  },
+  "clusterDelta": {
+    "bookmarkTabText": "469→0 (tab label now (70,446)-(107,464) vs native (70,446)-(106,462); 393 px glyph AA remains)",
+    "bookmarkRow": "755→0 (name glyph bbox exact (80,502)-(243,523)); 595 px icon remains because native uses the server avatar and web the generic hex",
+    "searchPlaceholder": "482+449→438+400 (bbox aligned; residual is glyph AA/color)",
+    "tools": "previous invisible tools split diffs → 512 px folder-position cluster; all three tool icons now paint",
+    "remainingTop": [
+      "1598 scrollbar strip/live thumb",
+      "1503 footer avatar identity",
+      "797 footer name content",
+      "770 offline glyph AA",
+      "757 add-contact glyph AA",
+      "729 strip thumb",
+      "707 server header AA",
+      "595 bookmark row icon",
+      "593 server icon"
+    ]
+  },
+  "delta": {
+    "sidebarAnyPoints": -2.4462,
+    "sidebarRawAnyPoints": -2.3214,
+    "sidebarOver16Points": -0.6406,
+    "sidebarOver16Pixels": -1847,
+    "sidebarOver32Points": -0.5993,
+    "sidebarOver32Pixels": -1728,
+    "sidebarMeanAbs": -0.9977,
+    "fullAnyPoints": -0.6156,
+    "fullRawAnyPoints": -0.5841,
+    "fullOver16Points": -0.1612,
+    "fullOver16Pixels": -1847,
+    "fullOver32Points": -0.1508,
+    "fullOver32Pixels": -1728,
+    "fullMeanAbs": -0.251,
+    "tree": "unchanged 25 px over16 / 6 px over32"
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-sidebar-bookmark4-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-sidebar-bookmark-typecheck-20261213.log",
+    "full": "1638/1638 pass, 0 fail, artifacts/ts6-sidebar-bookmark-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-sidebar-bookmark4-web-982-20261213.png",
+    "screenshotSha256": "37bc0e61f3b1880403990bd65ffe607e00682994f2d38fca6d16a218f28284b3",
+    "measure": "artifacts/ts6-f07-sidebar-bookmark4-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-sidebar-bookmark4-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-sidebar-bookmark4-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-sidebar-bookmark4-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-sidebar-footerfinal-web-982-20261213.png",
+    "preRoundComparison": "artifacts/ts6-inspect-bookmark-tab-row-20261213.png",
+    "finalComparison": "artifacts/ts6-inspect-bookmark4-tools-20261213.png",
+    "rejectedFlowExperiment": "artifacts/ts6-f07-sidebar-bookmark1-web-982-20261213.png",
+    "domProbes": [
+      "artifacts/ts6-web-bookmark-dom-20261213.json"
+    ]
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture (PID 1792)",
+    "nativeBlanks": "isolated about:blank target closed; only the tsui client page remains",
+    "native": "PID 25072 running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

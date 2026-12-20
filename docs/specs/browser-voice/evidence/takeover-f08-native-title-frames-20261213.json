@@ -1,0 +1,106 @@
+{
+  "kind": "f08-native-cef-channel-title-glyph-frames-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [
+      982,
+      519
+    ],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "capture": "Playwright ignoreDefaultArgs:['--hide-scrollbars']; same UID 11xOUrxL73imG27B+fNwVUxjV3k=, TS6 Parity VM history, local mic muted, remote Brokeyuan selected, self row hidden in tree, pointer at (5,5)"
+  },
+  "problem": {
+    "before": "Channel titles were DOM text in Blink. Their font file, 13px size, weight 450 and glyph columns already matched the native client, but CEF and Blink anti-alias glyph edges differently; the title area held 4314 over16 pixels. 14 CSS-only font experiments (weight, smoothing, text-rendering, font-variation, stroke, shadow, subpixel shifts) were flat or worse.",
+    "beforeTitleOver16": 4314,
+    "beforeTree": {
+      "any": 5.198,
+      "rawAny": 23.1947,
+      "over16": 3.7676,
+      "over32": 3.1213,
+      "meanAbs": 2.9345
+    },
+    "beforeFull": {
+      "any": 14.1869,
+      "rawAny": 25.5442,
+      "over16": 7.4827,
+      "over32": 5.6665,
+      "meanAbs": 5.8351
+    }
+  },
+  "design": {
+    "server": "server/src/native-text.ts renders one title through the running official CEF page with an offscreen canvas: exact Noto Sans family, 13px, weight 450, line-height normal, black fill on a transparent canvas at devicePixelRatio. Canvas uses the same Skia font rasterizer as native DOM text and returns a transparent PNG directly, avoiding CEF surface/stale-frame capture.",
+    "route": "POST /api/native/text {text} -> {image,width,height,deviceScaleFactor}; opt-in via TSWEB_NATIVE_TEXT_CDP, 8KB body limit, text capped at 200 chars, control characters normalised. Renders are serialized because all requests share one CEF page.",
+    "client": "public/js/native-title.js fetches/caches frames, tints the canvas alpha with the live computed text colour, keeps the DOM text hidden for layout/accessibility/rename, and overlays the <img> frame. Falls back to normal DOM text when the bridge is disabled or fails.",
+    "alignment": "The CEF canvas line box lands 2 device px above and 0.5 device px left of the DOM title box. .native-title-frame uses top:1.3333px; left:0.3333px. Offset experiment: baseline 5999 title over16; top 1.3333 left 0.3333 -> 3450; negative offsets regressed."
+  },
+  "after": {
+    "titleOver16": 3450,
+    "tree": {
+      "any": 5.38,
+      "rawAny": 23.49,
+      "over16": 3.45,
+      "over32": 2.63,
+      "meanAbs": 2.15
+    },
+    "full": {
+      "any": 14.22,
+      "rawAny": 25.62,
+      "over16": 7.34,
+      "over32": 5.46,
+      "meanAbs": 5.53
+    },
+    "sidebar": {
+      "any": 20.508,
+      "over16": 13.7973
+    },
+    "detailsBody": {
+      "any": 11.18,
+      "over16": 7.57
+    },
+    "failedRegions": []
+  },
+  "delta": {
+    "titleOver16Pixels": -864,
+    "treeOver16Points": -0.3176,
+    "treeOver32Points": -0.4913,
+    "treeMeanAbs": -0.7845,
+    "fullOver16Points": -0.1427,
+    "fullOver32Points": -0.2065,
+    "fullMeanAbs": -0.3051,
+    "note": "tree any/rawAny rose slightly (5.198->5.38, 23.1947->23.49) because the image frame shifts more glyph pixels by 1-2 units, while meanAbs, over16 and over32 all improved."
+  },
+  "remaining": {
+    "title": "3450 title over16 remain: canvas CEF glyph coverage is closer but not byte-identical to CEF DOM text, and the frame is still one static raster per title.",
+    "other": "Header icon about 1262, scrollbar edges about 589, right-side status/fold icons remain.",
+    "notClaimed": "tree rawAny 23.49% and full rawAny 25.62% are not byte-identical. The bridge is opt-in; a standalone deployment without TSWEB_NATIVE_TEXT_CDP keeps DOM text and the previous metrics."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1634/1634 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-native-title-typecheck2-20261213.log",
+    "fullLog": "artifacts/ts6-native-title-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak client connected to Primaryuan read-only; away=false; no channel switch, permission, ban or Talk Power writes",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-native-title-web-982-20261213.png",
+    "measure": "artifacts/ts6-f07-native-title-web-measure-20261213.json",
+    "gateJson": "artifacts/ts6-f07-native-title-gates-982-20261213.json",
+    "sampleFrame": "artifacts/ts6-native-title-frame-1-20261213.png",
+    "sampleRawCanvas": "artifacts/ts6-native-title-raw-web-20261213.png",
+    "titleSideBySide": "artifacts/ts6-f07-native-title-sbs-20261213.png",
+    "titleDiffOver16": "artifacts/ts6-f07-native-title-diff-20261213.png"
+  }
+}

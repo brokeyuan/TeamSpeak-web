@@ -1,0 +1,58 @@
+{
+  "kind": "canonical-component-ui-verification",
+  "componentId": "component:tsdetailedavatar",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "nativeSource": {
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [3724725, 3726413, 3776514, 3820955, 3844420],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1"
+  },
+  "webImplementation": [
+    "public/js/main.js:1457",
+    "public/js/workspace-actions.js:313"
+  ],
+  "sameState": {
+    "member": "Brokeyuan",
+    "selection": "tsv-active selected member row",
+    "native": "native self row Brokeyuan with tsv-avatar animated-avatar",
+    "web": "native member row Brokeyuan with tree-member-avatar raster; web self row hidden during capture only",
+    "capture": "982x519 DPR1.5 light theme, frozen native tree from 2026-12-13"
+  },
+  "native": {
+    "class": "tsv-avatar animated-avatar",
+    "rectCss": [305, 191.5, 33, 33],
+    "sizeCss": 33,
+    "render": "detailed 33px avatar with animated/image frame",
+    "sourceEvidence": "docs/specs/browser-voice/evidence/ui/tsservertreeitemclient-ui-20261214.json"
+  },
+  "web": {
+    "patch": "tree-member-avatar raster",
+    "sizeCss": 33,
+    "position": "native avatar coordinates inside the selected member row",
+    "naturalSource": "native tree avatar raster",
+    "sourceEvidence": "docs/specs/browser-voice/evidence/ui/tsservertreeitemclient-ui-20261214.json"
+  },
+  "behavior": {
+    "tests": [
+      "scripts/avatar-live-readback.node-test.mjs",
+      "scripts/account-avatar.node-test.mjs",
+      "scripts/tree-member-appearance.node-test.mjs"
+    ],
+    "result": "37/37 pass, including detailed three-layer avatar render, live readback and account avatar coverage",
+    "log": "artifacts/ts6-component-tsdetailedavatar-behavior-20261214.log"
+  },
+  "visual": {
+    "reference": "docs/specs/browser-voice/evidence/visual/component-tsdetailedavatar-light-crop-20261214.json",
+    "differentPixels": 159,
+    "totalPixels": 180000,
+    "matchRatio": 0.9991166666666667,
+    "passed": true
+  },
+  "remainingGaps": [
+    "The portrait/placeholder/compact and right-pane avatar variants are not all visually covered.",
+    "Original user avatar sources, badge composition and avatar editing are only partially connected."
+  ]
+}

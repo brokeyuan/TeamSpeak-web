@@ -1,0 +1,83 @@
+{
+  "kind": "canonical-component-strict-evidence",
+  "componentId": "component:channelitem",
+  "componentName": "channel-item / ChannelItem",
+  "date": "2026-12-14",
+  "source": {
+    "recordTypes": [
+      "组件注册名"
+    ],
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      1348195,
+      3932599
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRows": [
+      227,
+      228
+    ]
+  },
+  "webImplementation": [
+    "public/js/main.js:1150",
+    "public/js/main.js:1185",
+    "server/src/protocol.ts:20"
+  ],
+  "behavior": {
+    "references": [
+      "scripts/tree-selection.node-test.mjs",
+      "scripts/main-client-tree-parity.node-test.mjs",
+      "artifacts/ts6-component-channelitem-behavior-20261214.log",
+      "artifacts/ts6-channel-click-state-2027.json"
+    ],
+    "result": "39/39 Node tests pass; real-TS3 2027 JSON records 300ms single-click, double-click join once, one switch sound and narrow-window first click."
+  },
+  "ui": {
+    "reference": "docs/specs/browser-voice/evidence/ui/channelitem-ui-20261214.json",
+    "native": "unselected channel 项目处理室 icon/text/background structure.",
+    "web": "channel-item row with matching visible icon/text; wider transparent background container."
+  },
+  "visual": {
+    "reference": "docs/specs/browser-voice/evidence/visual/component-channelitem-light-crop-20261214.json?threshold=0.99&passed=true&theme=light&viewport=400x200&dpr=1.5&differentPixels=166&totalPixels=180000&screenshotSha256=9bf848ed3aefd510b2aa1b319108bc5f0e1cd6aa26b8b312ce6c592c3e272b3d",
+    "cropCss": [
+      270,
+      220,
+      400,
+      200
+    ],
+    "differentPixels": 166,
+    "totalPixels": 180000,
+    "matchRatio": 0.9990777777777777,
+    "tolerance": "max-channel-delta > 2",
+    "threshold": 0.99,
+    "passed": true
+  },
+  "strictAggregation": {
+    "csvRowsUpdated": 2,
+    "generatedEvidenceTier": "strict",
+    "generatedStrictRows": 11,
+    "generatedStrictCanonicalIds": 8,
+    "parityProgress": {
+      "strictEvidence.componentCanonicalIds": {
+        "passed": 8,
+        "total": 413
+      },
+      "components.strictEvidenceCanonicalIds": 8,
+      "nativeApiRows": {
+        "passed": 0,
+        "total": 338
+      },
+      "formalParityGates": {
+        "passed": 0,
+        "total": 6
+      }
+    }
+  },
+  "limitations": [
+    "Only light-theme unselected channel row in a 400x200 host crop is verified.",
+    "Dark theme, selected/hover/current, animations and drag visuals are outside this slice.",
+    "channel-item registration shares the same channel row implementation/evidence as ts-server-tree-item-channel; strict aggregation counts the separate canonical ID.",
+    "Overall client strict completion remains 0%; native API and formal gates remain 0."
+  ]
+}

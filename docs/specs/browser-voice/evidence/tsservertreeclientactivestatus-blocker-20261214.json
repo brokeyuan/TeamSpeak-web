@@ -1,0 +1,80 @@
+{
+  "kind": "canonical-component-blocker",
+  "componentId": "component:tsservertreeclientactivestatus",
+  "componentName": "ts-server-tree-client-active-status",
+  "date": "2026-12-14",
+  "blockerClass": "external_authorization_required",
+  "source": {
+    "nativeTemplateLine": "html/client_ui/main.pretty.js:67653",
+    "activeStatusContent": [
+      "isTalker: ts-client-voice-granted (TSIcon.PhoneticAvailable)",
+      "requestsTalkPower: ts-client-voice-requested",
+      "data.needsTalkPower: ts-client-voice-needed (TSIcon.PhoneticUnavailable)",
+      "isClientStreaming: streaming badge"
+    ],
+    "css": ".ts-server-tree-active-status:empty { display: none; }",
+    "contentConclusion": "the component has no independent static UI; every visible child is conditioned on real Talk Power granted/requested/needed or streaming state"
+  },
+  "liveState": {
+    "probe": "artifacts/ts6-native-active-status-probe-20261214.json",
+    "styleProbe": "artifacts/ts6-native-active-status-style-20261214.json",
+    "count": 2,
+    "display": ["none", "none"],
+    "text": ["", ""],
+    "children": "empty wrappers",
+    "inactiveStatus": "visible on Brokeyuan row at [435,196.5,50,23]",
+    "sameState": "Primaryuan 9987, member Brokeyuan, tree scrollTop 0, native light restored after probes",
+    "forcedDisplayProbe": {
+      "sizeCss": [10, 23],
+      "background": "rgb(201, 217, 229)",
+      "note": "forcing display only proves the empty wrapper background; it does not create a real talk-power/streaming state",
+      "restored": "inline style removed; both wrappers are display:none with style=null",
+      "countedAsEvidence": false
+    }
+  },
+  "blockers": [
+    "No live talk-power request/granted, needs-talk-power, or streaming state exists for the current production member.",
+    "Creating that state on the production server would require Talk Power, channel, permission, or stream writes, which the standing handoff forbids.",
+    "A DOM-forced synthetic active state would not be same-state server evidence and is not accepted for strict behavior/UI/visual verification.",
+    "The 2044 candidate cannot be repurposed without a confirmed new dist and an explicit candidate reload need."
+  ],
+  "strictBoundary": {
+    "status": "external_blocker",
+    "closed": false,
+    "behavior_verified": "not added",
+    "ui_verified": "not added",
+    "visual_verified": "not added",
+    "strictEvidenceAdded": false,
+    "strictCanonicalComponents": "11/413 current; this active-status component remains unclosed",
+    "forbiddenEvidence": [
+      "forced display:block or class toggles on the native wrapper",
+      "synthetic Vue data mutations for isTalker/requestsTalkPower/needsTalkPower/isClientStreaming",
+      "web-only mock of the active status without a same-state native reference",
+      "production Talk Power, channel, permission or streaming writes"
+    ],
+    "unblockCondition": "an authorized test server or an existing real same-state capture with a visible Talk Power granted/requested/needed or streaming active status on both native and web",
+    "nextStepAfterUnblock": "capture native and web in the same member/server state, then add behavior_verified, ui_verified and a >=0.99 dark/light visual_verified entry"
+  },
+  "canonicalBoundary": {
+    "csvRows": [392, 722],
+    "verificationRef": "implementation_reference:docs/specs/browser-voice/evidence/tsservertreeclientactivestatus-blocker-20261214.json",
+    "remainingGap": "外部阻塞（需授权）：live native 两个 .ts-server-tree-active-status 均 display:none 且为空；内容仅由 Talk Power granted/requested/needed 与 streaming 驱动。生产服禁止临时 Talk Power、频道或权限写入；DOM forced/synthetic 状态不得作为同状态证据。需授权的测试服或既有真实 Talk Power/streaming 同状态截图后才能补 behavior/UI/visual。",
+    "componentsCsvSha256": "c6e3258019fd81cac4c3113e1ca73ebe7e78844f4bca36433090ffb562af7d60",
+    "strictRows": 19,
+    "strictCanonicalIds": 11,
+    "note": "the blocker reference is implementation_reference only; it does not satisfy behavior/ui/visual. The strict count is 11 after the separate mute-indicator component closure; this active-status component remains unclosed."
+  },
+  "verification": {
+    "parityStatusTests": "6/6 pass",
+    "parityDocumentTests": "4/4 pass",
+    "nativeTitleTests": "5/5 pass",
+    "typecheck": "exit 0",
+    "fullTest": "1639/1639 pass, artifacts/ts6-activestatus-blocker-full-test-20261214.log"
+  },
+  "environment": {
+    "web2055": "stopped",
+    "native": "PID 25072 read-only on Primaryuan 9987; light theme, scrollTop 0, active wrappers display:none with style=null",
+    "protectedProcesses": "22828, 47956, 19652, 66604 unchanged",
+    "serverWrites": "none"
+  }
+}

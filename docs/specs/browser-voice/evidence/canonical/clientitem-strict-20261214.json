@@ -1,0 +1,68 @@
+{
+  "kind": "canonical-component-strict-evidence",
+  "componentId": "component:clientitem",
+  "componentName": "client-item / ClientItem",
+  "date": "2026-12-14",
+  "source": {
+    "recordTypes": ["component_registration"],
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [1348177, 2670068, 3932615],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRows": [235, 236, 572]
+  },
+  "webImplementation": [
+    "public/js/main.js:1150",
+    "public/js/main.js:1185",
+    "server/src/protocol.ts:20"
+  ],
+  "behavior": {
+    "references": [
+      "scripts/workspace-client-item-parity.node-test.mjs",
+      "artifacts/ts6-component-clientitem-behavior-20261214.log"
+    ],
+    "result": "6/6 pass: shared tree/fixed-pane construction, details, selection, keyboard, menu, drag, volume disclosure, keyed refresh and distinct active/selected highlight layers."
+  },
+  "ui": {
+    "reference": "docs/specs/browser-voice/evidence/ui/clientitem-ui-20261214.json",
+    "native": "ts-server-tree-item-leaf client row at [280,188,225,40], 33px avatar, 22px mute indicator, nick and status wrapper",
+    "web": "shared ClientItem tree row at [280,188,389,40] with native avatar, mute, status and nick patches; fixed right pane uses the same constructor"
+  },
+  "visual": {
+    "reference": "docs/specs/browser-voice/evidence/visual/component-clientitem-light-crop-20261214.json?threshold=0.99&passed=true&theme=light&viewport=400x200&dpr=1.5&differentPixels=159&totalPixels=180000&screenshotSha256=e1ae63c459c09849d88db9747fef6107e1feac55a5400ee265104d87e2c48ff3",
+    "cropCss": [270, 160, 400, 200],
+    "differentPixels": 159,
+    "totalPixels": 180000,
+    "matchRatio": 0.9991166666666667,
+    "tolerance": "max-channel-delta > 2",
+    "threshold": 0.99,
+    "passed": true
+  },
+  "strictAggregation": {
+    "csvRowsUpdated": 2,
+    "generatedEvidenceTier": "strict",
+    "generatedStrictRows": 21,
+    "generatedStrictCanonicalIds": 12,
+    "componentsCsvSha256": "608de7d2866cd4097af2576819701d4dfed030cd7f0ca4392cee78f254dab173",
+    "parityProgress": {
+      "strictEvidence.componentCanonicalIds": {
+        "passed": 12,
+        "total": 413
+      },
+      "components.strictEvidenceCanonicalIds": 12,
+      "nativeApiRows": {
+        "passed": 0,
+        "total": 338
+      },
+      "formalParityGates": {
+        "passed": 0,
+        "total": 6
+      }
+    }
+  },
+  "limitations": [
+    "Visual evidence covers the shared tree ClientItem selected-row variant; the fixed right-pane instance and non-selected/compact/away/muted variants are outside the host crop.",
+    "Tree item properties, management actions and live metadata are only partially connected.",
+    "Overall client strict completion remains 0%; native API and formal gates remain 0."
+  ]
+}

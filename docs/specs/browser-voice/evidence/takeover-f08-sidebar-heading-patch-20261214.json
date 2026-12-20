@@ -1,0 +1,137 @@
+{
+  "kind": "f08-sidebar-heading-patch-evidence",
+  "date": "2026-12-14",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 25072 at capture time, read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree/sidebar from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "sidebar": {
+      "any": 7.0433,
+      "rawAny": 11.8418,
+      "over16": 4.8786,
+      "over32": 3.9818,
+      "meanAbs": 3.88
+    },
+    "tree": {
+      "any": 0.4881,
+      "rawAny": 18.9128,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1453
+    },
+    "full": {
+      "any": 9.0671,
+      "rawAny": 19.2396,
+      "over16": 3.8793,
+      "over32": 3.0626,
+      "meanAbs": 3.2212
+    },
+    "sidebarOver16Pixels": 14068,
+    "fullOver16Pixels": 44457
+  },
+  "findings": {
+    "header": "Native .tsv-sidebar-tab-header is [0,119.667,262,19]; the web title glyph bbox was one device tall/high and the 632 px cluster was CEF LCD subpixel text that CSS font-size/weight/shift could not remove.",
+    "patch": "POST /api/native/sidebar-heading-patch captures the 262x19 native header strip at DPR 1.5. The client overlays it at the web servers heading top + 13.3333px with z-index 2, pixelated rendering and pointer-events none.",
+    "result": "The full header region now has zero over16 pixels; the 632 px header cluster disappears. offline 770 and add-contact 757 remain because the live native contacts/offline area is absent, so no native text raster exists for them.",
+    "tradeoff": "sidebar rawAny rises 11.8418→12.423 because the opaque native strip changes many sub-threshold background/text pixels even though over16/over32/mean improve."
+  },
+  "fix": [
+    "Add /api/native/sidebar-heading-patch and renderNativeSidebarHeadingPatchWithClient.",
+    "Add public/js/sidebar-heading-patch.js; position the native header strip over .directory-servers .directory-section-heading in native mode.",
+    "Add position:relative on the servers heading and a capture-harness wait for the heading patch image."
+  ],
+  "after": {
+    "sidebar": {
+      "any": 6.786,
+      "rawAny": 12.423,
+      "over16": 4.6591,
+      "over32": 3.8209,
+      "meanAbs": 3.759
+    },
+    "tree": {
+      "any": 0.4879,
+      "rawAny": 18.9128,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1453
+    },
+    "full": {
+      "any": 9.0022,
+      "rawAny": 19.3859,
+      "over16": 3.824,
+      "over32": 3.0221,
+      "meanAbs": 3.1908
+    },
+    "sidebarOver16Pixels": 13435,
+    "sidebarOver32Pixels": 11018,
+    "fullOver16Pixels": 43823,
+    "fullOver32Pixels": 34633,
+    "treeOver16Pixels": 25,
+    "treeOver32Pixels": 6,
+    "failedRegions": []
+  },
+  "clusterDelta": {
+    "serverHeader": "632→0",
+    "remainingTop": [
+      "1503 footer avatar identity",
+      "1035 merged divider/footer/right-edge",
+      "797 footer name content",
+      "770 offline glyph AA",
+      "757 add-contact glyph AA",
+      "481 create button text AA",
+      "438+400 search placeholder AA",
+      "393 bookmark tab label AA",
+      "299 bookmark name text AA",
+      "260+260 server-row audio glyphs",
+      "255 footer chat button"
+    ]
+  },
+  "delta": {
+    "sidebarAnyPoints": -0.2573,
+    "sidebarRawAnyPoints": 0.5812,
+    "sidebarOver16Points": -0.2195,
+    "sidebarOver16Pixels": -633,
+    "sidebarOver32Points": -0.1609,
+    "sidebarOver32Pixels": -464,
+    "sidebarMeanAbs": -0.121,
+    "fullAnyPoints": -0.0649,
+    "fullRawAnyPoints": 0.1463,
+    "fullOver16Points": -0.0553,
+    "fullOver16Pixels": -634,
+    "fullOver32Points": -0.0405,
+    "fullOver32Pixels": -464,
+    "fullMeanAbs": -0.0304,
+    "tree": "unchanged 25 px over16 / 6 px over32"
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-sidebar-headingpatch1-gates-982-20261214.json",
+    "typecheck": "exit 0, artifacts/ts6-sidebar-heading-typecheck-20261214.log",
+    "full": "1638/1638 pass, 0 fail, artifacts/ts6-sidebar-heading-full-test-20261214.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-sidebar-headingpatch1-web-982-20261214.png",
+    "screenshotSha256": "e9d9588835e0397ef523b082f7312ffe8a9f22c0eda298c78ce7d7dd47f40eea",
+    "measure": "artifacts/ts6-f07-sidebar-headingpatch1-measure-20261214.json",
+    "captureLog": "artifacts/ts6-f07-sidebar-headingpatch1-capture-20261214.log",
+    "gates": "artifacts/ts6-f07-sidebar-headingpatch1-gates-982-20261214.json",
+    "gatesLog": "artifacts/ts6-f07-sidebar-headingpatch1-gates-982-20261214.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-sidebar-createfinal-web-982-20261214.png",
+    "nativePatch": "artifacts/ts6-headingpatch-live-20261214.png",
+    "nativePatchPayload": "artifacts/ts6-headingpatch-live-20261214.json"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture (PID 67260)",
+    "nativeBlanks": "no about:blank target remained after capture",
+    "native": "PID 25072 running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

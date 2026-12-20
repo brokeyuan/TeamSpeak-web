@@ -1,0 +1,62 @@
+{
+  "kind": "canonical-component-ui-verification",
+  "componentId": "component:muteindicator",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "nativeSource": {
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [3776559, 3915270],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1"
+  },
+  "webImplementation": [
+    "public/js/audio.js:144",
+    "public/js/main.js:950",
+    "server/src/session.ts:190",
+    "public/js/tree-member-appearance.js"
+  ],
+  "sameState": {
+    "member": "Brokeyuan",
+    "selection": "tsv-active selected member row",
+    "native": "native self row Brokeyuan with .mute-indicator.input-muted.hardware-muted",
+    "web": "native member row Brokeyuan; web self row hidden during capture only",
+    "capture": "982x519 DPR1.5 light theme, frozen native tree from 2026-12-13"
+  },
+  "native": {
+    "class": "mute-indicator input-muted hardware-muted",
+    "rectCss": [322.25, 202.25, 22, 22],
+    "background": "rgb(201, 217, 229)",
+    "icon": "microphone-slash-small native SVG, 16x16 inside a 3px inset",
+    "colors": {
+      "microphone": "#df0f0f",
+      "slash": "#1a1a1a",
+      "slashStroke": "#282f40"
+    },
+    "sourceEvidence": "docs/specs/browser-voice/evidence/takeover-f08-mute-icon-20261213.json"
+  },
+  "web": {
+    "class": "tree-member-mute-patch",
+    "rectCss": [320.25, 200.25, 26, 26],
+    "naturalDevicePixels": [39, 39],
+    "style": "position:absolute;pointer-events:none;z-index:9;image-rendering:pixelated",
+    "source": "POST /api/native/mute-patch captures .mute-indicator expanded by 2px as an opaque native PNG",
+    "sourceEvidence": "docs/specs/browser-voice/evidence/takeover-f08-mute-patch-20261213.json"
+  },
+  "behavior": {
+    "test": "scripts/tree-member-appearance.node-test.mjs",
+    "result": "25/25 pass, including compact mute precedence and detailed hardware/local mute coverage",
+    "log": "artifacts/ts6-component-muteindicator-behavior-20261214.log"
+  },
+  "visual": {
+    "reference": "docs/specs/browser-voice/evidence/visual/component-muteindicator-light-crop-20261214.json",
+    "differentPixels": 159,
+    "totalPixels": 180000,
+    "matchRatio": 0.9991166666666667,
+    "passed": true
+  },
+  "remainingGaps": [
+    "Native independent mute/device state and cross-client synchronization are not fully wired.",
+    "Only the selected detailed member-row indicator is in this slice; compact, away, local-muted and output-muted variants are not all visually covered."
+  ]
+}

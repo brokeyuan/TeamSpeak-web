@@ -1,0 +1,84 @@
+{
+  "kind": "native-same-state-dark-reference",
+  "date": "2026-12-14",
+  "state": {
+    "server": "Primaryuan 127.0.0.1:9987",
+    "member": "Brokeyuan",
+    "viewportCss": [982, 519],
+    "dpr": 1.5,
+    "devicePixels": [1473, 779],
+    "theme": "dark",
+    "language": "zh-Hans",
+    "treeScrollTop": 0,
+    "activeStatusDisplay": ["none", "none"]
+  },
+  "capture": {
+    "nativeTarget": "tsui://default/index.html#/connection9/client1499:11xOUrxL73imG27B+fNwVUxjV3k=",
+    "method": "CDP Runtime.evaluate: document.querySelector('#app').__vue__.$children[1].loadTheme('dark')",
+    "deviceMetrics": "Emulation.setDeviceMetricsOverride 982x519 DPR1.5",
+    "screenshot": "artifacts/ts6-native-dark982-reference-20261214.png",
+    "screenshotSha256": "3feebd5d93f15d77bee9e6a1050fbc8efdcec87446110b17cbcdcc3daa800119",
+    "bytes": 252966,
+    "bodyBackground": "rgb(43, 51, 70)",
+    "rootFontColor": "#FFFFFF"
+  },
+  "restore": {
+    "method": "loadTheme('light') followed by Emulation.clearDeviceMetricsOverride",
+    "currentThemeAfter": "light",
+    "bodyBackgroundAfter": "rgb(245, 245, 245)",
+    "rootFontColorAfter": "#1a1a1a",
+    "treeScrollTopAfter": 0,
+    "stylesAfter": [939, 22975, 119179, 0, 298, 131],
+    "verified": true
+  },
+  "safety": {
+    "persistedPreferenceChanged": false,
+    "nativeCurrentThemeRemainedLight": true,
+    "serverWrites": "none",
+    "channelPermissionBanTalkPowerWrites": "none",
+    "protectedProcesses": "22828, 47956, 19652, 66604 unchanged",
+    "web2055": "stopped after capture"
+  },
+  "darkVisualAssessment": {
+    "strictEvidenceAdded": true,
+    "reason": "initial web dark host crops were below 0.99 due to opaque direct-title frames and unloaded channel avatars; after dark direct titles, avatar wait and an opaque-band guard/fallback, the 400x200 member-row crop passes",
+    "darkVisualPass": {
+      "componentId": "component:tsservertreeclientinactivestatus",
+      "cropCss": [270, 160, 400, 200],
+      "devicePixels": [600, 300],
+      "differentPixels": 1070,
+      "totalPixels": 180000,
+      "matchRatio": 0.9940555555555556,
+      "threshold": 0.99,
+      "passed": true,
+      "webScreenshot": "artifacts/ts6-dark-bandguard-web-982-20261214.png",
+      "webCrop": "artifacts/canonical/tsservertreeclientinactivestatus-dark-web-crop-20261214.png",
+      "webCropSha256": "1eac78521994aa60f154530a4577dbf779a369f95316a5e96374e7646021e7ae",
+      "evidence": "docs/specs/browser-voice/evidence/visual/component-tsservertreeclientinactivestatus-dark-crop-20261214.json"
+    },
+    "beforeTitleFix": {
+      "web": "artifacts/ts6-dark-parity-web-982-20261214.png",
+      "webSha256": "1c942e5de47bc281f026ec8935f92e4a89b3ec2a9ba5f6506e08e6522b02b8c4",
+      "cro400x400_x270_y44": {
+        "differentPixels": 57400,
+        "total": 360000,
+        "matchRatio": 0.8405555555555555
+      },
+      "memberRow400x200_x270_y160": {
+        "differentPixels": 3896,
+        "total": 180000,
+        "matchRatio": 0.9783555555555555
+      }
+    },
+    "afterTitleFix": {
+      "web": "artifacts/ts6-dark-parity-web-titlefix-982-20261214.png",
+      "webSha256": "183616c09f1d51fa735297d9da3d055c73f850a750a6aaec73e82dc70cff68d6",
+      "note": "opaque title slab removed, but this run had unloaded channel avatars (not native icon capture errors), so it was not a clean post-fix parity comparison; the later run waits for avatars and passes",
+      "memberRow400x200_x270_y160": {
+        "differentPixels": 8424,
+        "total": 180000,
+        "matchRatio": 0.9532
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "kind": "member-group-remove-parity-evidence",
+  "date": "2026-12-12",
+  "server": "isolated 127.0.0.1:19985 (ServerQuery 39986); no production writes",
+  "originalDialog": {
+    "capturedFrom": "tsui://default client 4890 own member details, Server Admin row",
+    "text": "取消 警告 您确定要将 Brokeyuan 从组 Server Admin 中移除吗？ 确认",
+    "rect": {
+      "x": 770.67,
+      "y": 359.33,
+      "width": 201.33,
+      "height": 150
+    },
+    "confirm": {
+      "className": "tsv-button tsv-button-filled-warning",
+      "text": "确认",
+      "rect": {
+        "x": 781.33,
+        "y": 474.67,
+        "width": 180,
+        "height": 26
+      }
+    }
+  },
+  "webRun": {
+    "steps": [
+      {
+        "step": "admin-token-applied"
+      },
+      {
+        "step": "member-details-open"
+      },
+      {
+        "step": "remove-accessory-visible"
+      },
+      {
+        "step": "server-group-row-removed"
+      },
+      {
+        "step": "channel-group-row-removed"
+      }
+    ],
+    "rows": [
+      {
+        "groupId": "channel_172",
+        "groupKind": "channel",
+        "text": "ParityRemoveCG535805 频道组",
+        "hasRemove": true
+      },
+      {
+        "groupId": "6",
+        "groupKind": "server",
+        "text": "Server Admin",
+        "hasRemove": true
+      },
+      {
+        "groupId": "482",
+        "groupKind": "server",
+        "text": "ParityRemoveSG535805",
+        "hasRemove": true
+      }
+    ],
+    "dialogText": "取消 警告 您确定要将 ParityRemove535805 从组 ParityRemoveSG535805 中移除吗？ 确认",
+    "dialogGeometry": {
+      "popup": {
+        "x": 1068,
+        "y": 348,
+        "width": 201.59,
+        "height": 188.81
+      },
+      "dialog": {
+        "x": 1069,
+        "y": 349,
+        "width": 200,
+        "height": 186.81
+      },
+      "confirm": {
+        "x": 1079,
+        "y": 501.81,
+        "width": 180,
+        "height": 26
+      },
+      "confirmText": "确认"
+    },
+    "serverMembershipAfter": [
+      "6"
+    ],
+    "channelGroupAfter": "8",
+    "errors": []
+  },
+  "verified": [
+    "Server group row shows the decline accessory only when the actor may unassign it.",
+    "Channel group rows show the badge and the decline accessory when SetChannelGroup is allowed.",
+    "The confirmation dialog uses the original subtitle text and 取消 / 确认 labels.",
+    "Confirming sends unassignServerGroup / setChannelGroup through itemAction; ServerQuery readback shows the membership removed and the channel group reset to 8.",
+    "Temporary groups are deleted afterwards; no ParityRemove groups remain."
+  ],
+  "notes": [
+    "The web dialog height is 186.8px versus the original 150px for a longer temporary group name; width (201.6 vs 201.3) and the 180x26 confirm button match.",
+    "A live membership change now reloads itemDetails permissions so group names and allowed flags stay current (previously only the cached detail was re-rendered)."
+  ]
+}

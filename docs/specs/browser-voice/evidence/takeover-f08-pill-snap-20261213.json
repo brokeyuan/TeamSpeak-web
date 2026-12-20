@@ -1,0 +1,107 @@
+{
+  "kind": "f08-member-status-pill-snap-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "baseline": {
+    "pillOver16": 102,
+    "serverIconOver16": 0,
+    "pryOver16": 0,
+    "scrollbarRegionOver16": 0,
+    "headerIconOver16": 0,
+    "tree": {
+      "any": 2.3459,
+      "rawAny": 20.6672,
+      "over16": 1.6754,
+      "over32": 1.4306,
+      "meanAbs": 1.409
+    },
+    "full": {
+      "any": 13.0929,
+      "rawAny": 24.562,
+      "over16": 6.6968,
+      "over32": 5.0128,
+      "meanAbs": 5.2555
+    }
+  },
+  "findings": {
+    "pillCrop": "Pill crop is device [898,294,974,329]. Native pill is [599,196.5,50,23] CSS with 7px radius and rgb(201,217,229); the web flex box is [599,196.1667,50,23].",
+    "iconBleed": "The 1.03-scaled server raster bled one device pixel at x=905, x=932 and y=325. clip-path inset(0 0.0833px 0.1667px) removes 52 pixels while the server icon stays 0. Other trims regress: inset(0 0.1667px)=31, overflow:hidden=51, contain:paint=51, inset(0 0.0833px)=0 server but pill 70.",
+    "pillEdges": "CEF snaps the pill background outward to device pixels (native full coverage x=899..973, y=295..328), while the web box edges sit at half device pixels (x=898.5/973.5, y=294.25..328.75). The left edge therefore paints 223 instead of 245 and the right edge 223 instead of 201.",
+    "fillPhase": "Moving the fill to a ::before with translateX(0.3333px) moves both vertical edges onto the native grid. A 7px radius still leaves 4 bottom corner pixels; 7.3333px reaches 0. translateY is not used because it shifts the already-correct top edge.",
+    "stacking": "The fill pseudo is z-index 0 inside an isolated container; icons are position:relative z-index 1 so the native raster stays above the fill."
+  },
+  "fix": "public/css/teamspeak.css: the status container background is transparent; ::before carries rgb(201,217,229), border-radius 7.3333px, translateX(0.3333px) and z-index 0; .ui-icon is position:relative z-index 1; .tree-group-icon-raster adds clip-path inset(0 0.0833px 0.1667px).",
+  "after": {
+    "pillOver16": 0,
+    "serverIconOver16": 0,
+    "pryOver16": 0,
+    "scrollbarRegionOver16": 0,
+    "headerIconOver16": 0,
+    "tree": {
+      "any": 2.3269,
+      "rawAny": 20.6489,
+      "over16": 1.6493,
+      "over32": 1.423,
+      "meanAbs": 1.4036
+    },
+    "full": {
+      "any": 13.0864,
+      "rawAny": 24.5557,
+      "over16": 6.6878,
+      "over32": 5.0101,
+      "meanAbs": 5.2536
+    },
+    "failedRegions": []
+  },
+  "delta": {
+    "pillOver16": -102,
+    "treeOver16Points": -0.0261,
+    "treeOver16Pixels": -103,
+    "treeOver32Points": -0.0076,
+    "treeOver32Pixels": -30,
+    "treeRawAnyPoints": -0.0183,
+    "treeRawAnyPixels": -72,
+    "treeMeanAbs": -0.0054,
+    "fullOver16Points": -0.009,
+    "fullOver16Pixels": -103,
+    "fullOver32Points": -0.0027,
+    "fullOver32Pixels": -30,
+    "fullRawAnyPoints": -0.0063,
+    "fullRawAnyPixels": -72,
+    "fullMeanAbs": -0.0019
+  },
+  "remaining": {
+    "notClaimed": "tree over16 1.6493%, rawAny 20.6489%, full over16 6.6878% and rawAny 24.5557% are improved but not byte-identical."
+  },
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-pill-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-pill-full-test-20261213.log",
+    "capturePageErrors": [],
+    "captureHttpErrors": [
+      "501 POST http://127.0.0.1:2055/api/myts/verify (x3, pre-existing, TSWEB_MYTS_VERIFY_CDP not configured)"
+    ]
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-pill-web-982-20261213.png",
+    "screenshotSha256": "7921a6188d3c66dc578ba407711d6bea8331530c73e136da6f956ab6d8426a0c",
+    "measure": "artifacts/ts6-f07-pill-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-pill-final-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-pill-gates-982-20261213.json",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui page remains",
+    "native21992": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "no stop/restart of 22828, 47956, 19652 or 66604",
+    "parityProgress": "unchanged"
+  }
+}

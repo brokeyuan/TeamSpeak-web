@@ -1,0 +1,72 @@
+{
+  "kind": "f08-native-client-restart-reproducible-baseline",
+  "date": "2026-12-13",
+  "restart": {
+    "previousPid": 20320,
+    "command": "TeamSpeak.exe --remote-debugging-port=39728",
+    "newPid": 21992,
+    "initialConnection": "127.0.0.1:19985 TS6 Parity VM",
+    "finalConnection": "127.0.0.1:9987 Primaryuan (status 4, own UID 11xOUrxL73imG27B+fNwVUxjV3k=, read-only)"
+  },
+  "fontReproducibility": {
+    "probe": "13px Noto Sans span, line-height normal, in the fresh native page",
+    "heightCss": 19.33333396911621,
+    "deviceRowsWithCeil": 30,
+    "weights": {
+      "400": 19.33333396911621,
+      "450": 19.33333396911621,
+      "500": 19.33333396911621
+    },
+    "conclusion": "The 19.328125 / 29-device-row state that produced title over16 3362 is not reproducible after a clean client restart; all fresh weights give 19.333333 and 30 rows."
+  },
+  "baseline": {
+    "titleOver16": 3792,
+    "memberIconsOver16": 2464,
+    "tree": {
+      "any": 5.4524,
+      "rawAny": 23.5225,
+      "over16": 3.6363,
+      "over32": 2.7487,
+      "meanAbs": 2.4839
+    },
+    "full": {
+      "any": 14.2743,
+      "rawAny": 25.6569,
+      "over16": 7.4376,
+      "over32": 5.5385,
+      "meanAbs": 5.6803
+    },
+    "sidebar": {
+      "any": 20.508,
+      "over16": 13.7973
+    },
+    "detailsBody": {
+      "any": 11.2965,
+      "over16": 7.7084
+    },
+    "failedRegions": []
+  },
+  "notes": {
+    "state": "The web capture was rerun after both clients were on 127.0.0.1:9987; detailsBody returned to 11.30% (server overview mismatch was caused by the original client being on the isolated 19985 server).",
+    "supersedes": "This fresh-client baseline supersedes 3362/1977/3.40% for reproducibility. The earlier screenshot remains a valid historical capture but cannot be re-created with the current client build/font metrics.",
+    "notClaimed": "tree rawAny 23.5225% and full rawAny 25.6569% are not byte-identical."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1635/1635 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-dom-alpha-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-dom-alpha-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak PID 21992 connected to Primaryuan 127.0.0.1:9987 read-only; no channel switch, permission, ban or Talk Power writes",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-restart-baseline-web-982-20261213.png",
+    "measure": "artifacts/ts6-f07-restart-baseline-measure-20261213.json",
+    "gateJson": "artifacts/ts6-f07-restart-baseline-gates-982-20261213.json"
+  }
+}

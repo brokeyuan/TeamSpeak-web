@@ -1,0 +1,100 @@
+{
+  "kind": "f08-member-group-icon-half-device-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [
+      982,
+      519
+    ],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "capture": "Playwright ignoreDefaultArgs:['--hide-scrollbars']; same UID, TS6 Parity VM history, local mic muted, remote Brokeyuan selected, self row hidden in tree, pointer at (5,5)"
+  },
+  "problem": {
+    "before": "The member server-group and channel-group icon pair sits one device pixel lower in Chrome than in the native row at DPR 1.5 (native y=299..324, web y=300..325). The pair region held 2058 over16 pixels.",
+    "beforeIconPairOver16": 2058,
+    "beforeTree": {
+      "any": 5.4,
+      "rawAny": 23.52,
+      "over16": 3.42,
+      "over32": 2.61,
+      "meanAbs": 2.14
+    }
+  },
+  "experiments": {
+    "containerShift": "Translating the whole .tree-person-status-icons flex container by -0.3333px predicted -81 in the experiment but regressed to 2464 icon over16 in the real capture, because the transform changed the container's compositing/layout context.",
+    "individualShift": "Translating each .tree-person-status-icons .ui-icon by -0.3333px gave icon over16 2237 -> 1977 in-session and 2058 -> 1977 in the real capture. Negative Y 0.5/0.6667 were weaker; X shifts were weaker or worse."
+  },
+  "fix": {
+    "css": "public/css/teamspeak.css, inside the existing DPR 1.5 media block: .tree-person-status-icons .ui-icon { transform: translateY(-0.3333px); }",
+    "test": "scripts/bottom-toolbar-native.node-test.mjs asserts the rule."
+  },
+  "after": {
+    "iconPairOver16": 1977,
+    "tree": {
+      "any": 5.392,
+      "rawAny": 23.5205,
+      "over16": 3.4034,
+      "over32": 2.592,
+      "meanAbs": 2.1257
+    },
+    "full": {
+      "any": 14.2274,
+      "rawAny": 25.631,
+      "over16": 7.3259,
+      "over32": 5.447,
+      "meanAbs": 5.5245
+    },
+    "sidebar": {
+      "any": 20.508,
+      "over16": 13.7973
+    },
+    "detailsBody": {
+      "any": 11.1836,
+      "over16": 7.5719
+    },
+    "failedRegions": []
+  },
+  "delta": {
+    "iconPairOver16Pixels": -81,
+    "treeOver16Points": -0.0166,
+    "treeOver32Points": -0.018,
+    "treeMeanAbs": -0.0143,
+    "fullOver16Points": -0.0041
+  },
+  "independentSurface": {
+    "result": "Target.createTarget(newWindow:true) works on the native CEF client. An isolated about:blank page with the system Noto Sans renders DOM text reliably, unlike the shared UI page.",
+    "opaquePatch": "Rendering the title over the exact card gradient with opacity:0.999 (forces greyscale AA) produced an opaque patch that matched the native title at over16=0 (mean 0.11) when shifted one device pixel down.",
+    "whyNotAdopted": "In the real web page the opaque patch produced title over16 4597 versus 3362 for the transparent canvas frame, because the patch replaces the Chrome card gradient with CEF's gradient and is still subject to the 0.5px downscale. The frontend therefore keeps the canvas frame; the card mode remains dormant in the bridge."
+  },
+  "remaining": {
+    "title": "Canvas title frames still hold 3362 over16; matching them further needs the opaque native patch to be composited without the Chrome/CEF gradient seam.",
+    "other": "Header icon about 1262, scrollbar edges about 589; member group icons now 1977.",
+    "notClaimed": "tree rawAny 23.5205% and full rawAny 25.631% are not byte-identical."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1634/1634 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-member-icons2-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-member-icons2-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak client connected to Primaryuan read-only; away=false; leftover about:blank CDP targets closed",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-member-icons2-web-982-20261213.png",
+    "measure": "artifacts/ts6-f07-member-icons2-measure-20261213.json",
+    "gateJson": "artifacts/ts6-f07-member-icons2-gates-982-20261213.json"
+  },
+  "reproducibilityNote": "A clean original-client restart on 2026-12-13 gives a 19.333333px/30-device-row canvas probe, so the 3362/1977/3.40% snapshot is historical and not reproducible. See takeover-f08-restart-baseline-20261213.json for the current reproducible baseline."
+}

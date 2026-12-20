@@ -1,0 +1,140 @@
+{
+  "kind": "canonical-component-ui-verification",
+  "componentId": "component:tsservertreeitemchannel",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "nativeSource": {
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      3894169
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRow": 175
+  },
+  "webImplementation": [
+    "public/js/main.js:1150",
+    "public/js/main.js:1185",
+    "server/src/protocol.ts:20"
+  ],
+  "sameState": {
+    "channel": "项目处理室",
+    "native": "unselected channel row",
+    "web": "same channel row in the selected-tree capture; channel selection behavior separately verified on real TS3",
+    "capture": "982x519 DPR1.5 light theme"
+  },
+  "nativeRow": {
+    "className": "ts-server-tree-item-leaf channel",
+    "rectCss": [
+      280,
+      228,
+      225,
+      44
+    ],
+    "node": {
+      "class": "ts-server-tree-item-node",
+      "rectCss": [
+        290,
+        228,
+        215,
+        44
+      ]
+    },
+    "icon": {
+      "class": "tsv-avatar single-frame",
+      "rectCss": [
+        310,
+        239,
+        22,
+        22
+      ]
+    },
+    "text": {
+      "class": "ts-server-tree-channel-info ts-server-tree-item-text",
+      "text": "项目处理室",
+      "rectCss": [
+        342,
+        240.3333,
+        65,
+        19.3333
+      ]
+    },
+    "background": {
+      "class": "ts-server-tree-item-background-no-image",
+      "rectCss": [
+        300,
+        235,
+        195,
+        30
+      ]
+    },
+    "highlight": {
+      "class": "tsv-item-highlight",
+      "rectCss": [
+        300,
+        235,
+        195,
+        30
+      ]
+    }
+  },
+  "webRow": {
+    "className": "channel-item ts-server-tree-item-leaf channel",
+    "rectCss": [
+      280,
+      228,
+      389,
+      44
+    ],
+    "node": {
+      "class": "ts-server-tree-item-node",
+      "rectCss": [
+        290,
+        228,
+        379,
+        44
+      ]
+    },
+    "background": {
+      "class": "ts-server-tree-item-background-no-image",
+      "rectCss": [
+        300.3333,
+        235.3333,
+        359,
+        30
+      ]
+    },
+    "highlight": {
+      "class": "tsv-item-highlight",
+      "rectCss": [
+        300,
+        235,
+        359,
+        30
+      ]
+    },
+    "note": "The web channel row/node/background container is wider than the native leaf; the background is transparent for the unselected row, and the visible icon/text/highlight pixels are aligned in the same-state capture."
+  },
+  "behavior": {
+    "references": [
+      "scripts/tree-selection.node-test.mjs",
+      "scripts/main-client-tree-parity.node-test.mjs",
+      "artifacts/ts6-component-tsservertreeitemchannel-behavior-20261214.log",
+      "artifacts/ts6-channel-click-state-2027.json"
+    ],
+    "result": "39/39 Node tests pass; real-TS3 2027 click-state JSON records 300ms single-click behavior, double-click join once, one switch sound, and narrow-window first-click staying on the channel tree."
+  },
+  "visualEvidence": "docs/specs/browser-voice/evidence/visual/component-tsservertreeitemchannel-light-crop-20261214.json",
+  "screenshots": [
+    "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "artifacts/ts6-f07-sidebar-headingpatch1-web-982-20261214.png",
+    "artifacts/canonical/tsservertreeitemchannel-native-crop-20261214.png",
+    "artifacts/canonical/tsservertreeitemchannel-web-crop-20261214.png"
+  ],
+  "limitations": [
+    "Only light-theme unselected channel row in a 400x200 host crop is visually verified.",
+    "Dark theme, selected/hover/current channel states, animations and drag visuals are outside this slice.",
+    "The web background container width differs; only visible channel row UI is claimed."
+  ]
+}

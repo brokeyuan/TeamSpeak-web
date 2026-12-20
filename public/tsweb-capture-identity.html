@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Identity transfer</title>
+  </head>
+  <body>
+    <p id="status">Transferring the isolated test identity…</p>
+    <script type="module">
+      import { activeIdentity, readIdentityStore } from "/js/identity-store.js";
+
+      const status = document.querySelector("#status");
+      const active = activeIdentity(readIdentityStore(window.localStorage));
+      if (!active?.identity) {
+        status.textContent = "No active identity.";
+      } else {
+        const response = await fetch("http://127.0.0.1:19116", {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: active.identity,
+        });
+        status.textContent = response.ok
+          ? `Transferred ${active.identity.length} identity characters.`
+          : `Transfer failed with HTTP ${response.status}.`;
+      }
+    </script>
+  </body>
+</html>

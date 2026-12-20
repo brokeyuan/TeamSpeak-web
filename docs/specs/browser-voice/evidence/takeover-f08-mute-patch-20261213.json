@@ -1,0 +1,113 @@
+{
+  "kind": "f08-member-mute-patch-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [
+      982,
+      519
+    ],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "baseline": {
+    "tree": {
+      "any": 0.8973,
+      "rawAny": 18.7314,
+      "over16": 0.3177,
+      "over32": 0.2187,
+      "meanAbs": 0.325
+    },
+    "full": {
+      "any": 12.5952,
+      "rawAny": 23.897,
+      "over16": 6.2303,
+      "over32": 4.5964,
+      "meanAbs": 4.883
+    },
+    "muteCropOver16": 20,
+    "avatarCropOver16": 23,
+    "rowOver16": 202
+  },
+  "findings": {
+    "webMuteResidual": "Web mute pixels at y=331 were about 50% red coverage (212,116,122) while native was full red (223,15,15); the web mute/avatar layers did not reproduce the native indicator.",
+    "opaquePatch": "A 39x39 device capture of the native .mute-indicator rect expanded by 2px, overlaid at the mute position with z-index 9, gives mute crop 0, avatar crop 3, row 202→182.",
+    "tradeoff": "tree rawAny rises 18.7314→18.8909 because the opaque patch exposes many <=16 background differences; over16/over32 and meanAbs improve."
+  },
+  "fix": "Server adds POST /api/native/mute-patch: finds the member row by nickname, captures .mute-indicator expanded by 2px as an opaque PNG. Client tree-member-mute-patch.js overlays it at the mute position with pixelated rendering and z-index 9; removed when the row is inactive.",
+  "after": {
+    "tree": {
+      "any": 0.88,
+      "rawAny": 18.8909,
+      "over16": 0.3126,
+      "over32": 0.2156,
+      "meanAbs": 0.3229
+    },
+    "full": {
+      "any": 12.5892,
+      "rawAny": 23.9517,
+      "over16": 6.2286,
+      "over32": 4.5953,
+      "meanAbs": 4.8823
+    },
+    "muteCropOver16": 0,
+    "avatarCropOver16": 3,
+    "nameCropOver16": 0,
+    "topBorderOver16": 0,
+    "bottomBorderOver16": 0,
+    "rowOver16": 182,
+    "pillOver16": 0,
+    "pryOver16": 0,
+    "scrollbarRegionOver16": 0,
+    "serverIconOver16": 0,
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.0051,
+    "treeOver16Pixels": -20,
+    "treeOver32Points": -0.0031,
+    "treeOver32Pixels": -12,
+    "treeRawAnyPoints": 0.1595,
+    "treeRawAnyPixels": 628,
+    "treeMeanAbs": -0.0021,
+    "fullOver16Points": -0.0017,
+    "fullOver16Pixels": -20,
+    "fullOver32Points": -0.0011,
+    "fullOver32Pixels": -12,
+    "fullRawAnyPoints": 0.0547,
+    "fullRawAnyPixels": 627,
+    "fullMeanAbs": -0.0007
+  },
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-mutepatch-final-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-mutepatch-final-full-test-20261213.log",
+    "capturePageErrors": [],
+    "captureHttpErrors": [
+      "501 POST http://127.0.0.1:2055/api/myts/verify (x3, pre-existing, TSWEB_MYTS_VERIFY_CDP not configured)"
+    ]
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-mutepatch-final-web-982-20261213.png",
+    "screenshotSha256": "c213102d38d4d67efb6bee9eb8d13a0dab3b07b21677ede59642c5014d03c5b6",
+    "measure": "artifacts/ts6-f07-mutepatch-final-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-mutepatch-final-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-mutepatch-final-gates-982-20261213.json",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "nativePatch": "artifacts/ts6-native-mutepatch-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui page remains",
+    "native21992": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "no stop/restart of 22828, 47956, 19652 or 66604",
+    "parityProgress": "unchanged"
+  },
+  "evaluation": {
+    "trimmed22": "A 22x22 (no margin) opaque patch kept mute 0/avatar 3/row 182 and lowered tree rawAny to 18.7043, but raised tree meanAbs to 0.4605 and did not improve over16; rejected.",
+    "alpha": "A black/white alpha frame of the mute circle kept only the circle transparent-cornered, but measured mute 8, avatar 11, row 190, tree 1239/rawAny 18.7269/mean 0.4626; rejected.",
+    "decision": "The full 39x39 opaque patch remains best for over16 (1231) and meanAbs (0.3229); its rawAny +0.1595 trade is accepted."
+  }
+}

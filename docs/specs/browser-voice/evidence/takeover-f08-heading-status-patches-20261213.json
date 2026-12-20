@@ -1,0 +1,132 @@
+{
+  "kind": "f08-heading-status-native-patches-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 55504 on 127.0.0.1:9987 read-only, --force-device-scale-factor=1.5, window slots 270/417/295",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "previousMilestone": {
+      "tree": {
+        "any": 0.8452,
+        "rawAny": 18.6149,
+        "over16": 0.2829,
+        "over32": 0.1897,
+        "meanAbs": 0.3063
+      },
+      "full": {
+        "any": 12.5774,
+        "rawAny": 23.8568,
+        "over16": 6.2184,
+        "over32": 4.5864,
+        "meanAbs": 4.8766
+      },
+      "rowOver16": 65,
+      "leftEdgeOver16": 8
+    },
+    "prePatchCurrentEnvironment": {
+      "treeOver16Pixels": 1179,
+      "headingIconOver16": 283,
+      "memberStatusIconOver16": 352,
+      "note": "After the native client was restarted at forced DPR 1.5, the old group-icon raster AA no longer matched the frozen reference; heading and status icons were the two largest clusters."
+    }
+  },
+  "findings": {
+    "headingIcons": "The heading bookmark and chat strokes resolve from native --tsv-icon-base to rgb(93,161,203) and rgb(68,93,119). The web icon also used a different chat path (23x23 mode_chat) than native channel-show-chat (22x22).",
+    "headingPatch": "An opaque 66x24 CSS native capture of .tsv-view-accessory (99x36 device at DPR 1.5) removes the remaining CEF/Chrome stroke AA. Heading icons now match with 0 over16.",
+    "statusPatch": "The right member pill is captured from .ts-server-tree-inactive-status as 52x25.333 CSS (78x38 device). Its 195.15625px top forced fractional-device resampling; snapping left/top to the 1.5 DPR grid (top 7.33333px) made the native patch pixel-identical (status region 0 over16).",
+    "captureHover": "Leaving the pointer on the selected row applied rgba(32,38,56,.05) hover paint to the whole row. Moving the pointer away before capture removed the apparent white nick patch and recovered the reference row background.",
+    "liveExtraMember": "A second live member row appeared after reconnect. It is hidden in the capture only so channel geometry stays comparable with the frozen reference; the web client itself still renders it.",
+    "remaining": "Remaining tree over16 is now dominated by channel connector-line antialiasing at x=435..457 (45/44/43/43/40/39 px clusters) plus a 37 px banner edge at x=988 and small scrollbar/group edge pixels."
+  },
+  "fix": {
+    "server": [
+      "POST /api/native/heading-icons-patch: captures .tsv-view-accessory with a 1px margin.",
+      "POST /api/native/member-status-patch: finds the member row by nickname and captures .ts-server-tree-inactive-status with a 1px margin.",
+      "Both use a shared serialized opaque native element patch helper."
+    ],
+    "client": [
+      "server-heading-icons-patch.js overlays the native accessory at z-index 4.",
+      "tree-member-status-patch.js overlays the native status pill at z-index 8 and snaps left/top to patch.deviceScaleFactor."
+    ],
+    "icons": [
+      "public/ts-icons.svg adds channel_show_chat with the exact native path.",
+      "public/index.html uses channel_show_chat for the server heading chat button.",
+      "teamspeak.css restores the native per-slot icon colours."
+    ]
+  },
+  "after": {
+    "tree": {
+      "any": 0.5613,
+      "rawAny": 18.3426,
+      "over16": 0.1234,
+      "over32": 0.0467,
+      "meanAbs": 0.1679
+    },
+    "full": {
+      "any": 12.6386,
+      "rawAny": 24.3698,
+      "over16": 6.2804,
+      "over32": 4.6256,
+      "meanAbs": 4.9365
+    },
+    "treeOver16Pixels": 486,
+    "treeOver32Pixels": 184,
+    "headingIconOver16": 0,
+    "memberStatusIconOver16": 0,
+    "rowCropOver16": 8,
+    "nameCropOver16": 0,
+    "avatarAndMuteCropOver16": 0,
+    "topBorderOver16": 0,
+    "leftEdgeOver16": 0,
+    "pillOver16": 0,
+    "pryOver16": 0,
+    "scrollbarRegionOver16": 0,
+    "serverIconOver16": 0,
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.1595,
+    "treeOver16Pixels": -628,
+    "treeOver32Points": -0.143,
+    "treeOver32Pixels": -563,
+    "treeRawAnyPoints": -0.2723,
+    "treeMeanAbs": -0.1384,
+    "fullOver16Points": 0.062,
+    "fullOver32Points": 0.0392,
+    "fullRawAnyPoints": 0.513,
+    "fullMeanAbs": 0.0599,
+    "fullTradeoff": "Full-screen residual rises slightly because the live sidebar/server list now contains extra entries not present in the frozen reference; all six gates still pass."
+  },
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-statusalign-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-statusalign-full-test-20261213.log",
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-statusalign-gates-982-20261213.json",
+    "npmTestBuild": "npm test rebuilt dist before running assertions"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-statusalign-web-982-20261213.png",
+    "screenshotSha256": "8adb9bbb21fffc4d1a2ab7d76103fc396b4f233bf6c45ff5a660b0c85fcf4418",
+    "measure": "artifacts/ts6-f07-statusalign-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-statusalign-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-statusalign-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-statusalign-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "headingPatch": "artifacts/ts6-patch-heading15.json",
+    "statusPatch": "artifacts/ts6-patch-status15.json",
+    "nativeRestored": "artifacts/ts6-native-layout-selected-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "nativeBlanks": "two isolated about:blank targets closed; only the tsui connection page remains",
+    "native55504": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

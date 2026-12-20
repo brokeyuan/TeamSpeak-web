@@ -1,0 +1,121 @@
+{
+  "kind": "f08-channel-card-left-radius-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 55504 on 127.0.0.1:9987 read-only, --force-device-scale-factor=1.5",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "tree": {
+      "any": 0.5613,
+      "rawAny": 18.3426,
+      "over16": 0.1234,
+      "over32": 0.0467,
+      "meanAbs": 0.1679
+    },
+    "full": {
+      "any": 12.6386,
+      "rawAny": 24.3698,
+      "over16": 6.2804,
+      "over32": 4.6256,
+      "meanAbs": 4.9365
+    },
+    "treeOver16Pixels": 486,
+    "largestClusters": [
+      "x=435..442, y=228..270: group header left card cap, 45 px",
+      "x=450..457, y=354..395: channel leaf left card cap, 44 px",
+      "x=450..456, y=421..461: 43 px",
+      "x=450..456, y=487..527: 43 px",
+      "x=435..440, y=619..658: group header cap, 40 px",
+      "x=450..454, y=554..592: 39 px"
+    ]
+  },
+  "findings": {
+    "cause": "The visible clusters are the left rounded caps of channel cards, not connector lines. CEF rounds the native left cap at an effective 8.3333 CSS px radius; Chrome kept the authored 9px radius. The right cap already matched, so changing the whole radius broke x=977..988.",
+    "groupHeaders": "Group-header cards responded separately: left radius 9 -> 8.3333 reduced their clusters 45/40 -> 32/29 and then 27/25.",
+    "leafCards": "Leaf channel cards also needed left radius 8.3333: clusters 44/43/43/39 -> 27/27/26/25. Applying 8.3333 to both left corners only is the best fit.",
+    "rejected": {
+      "globalRadius4333": "1279 px: right card caps regressed at x=977..988.",
+      "leftRadius3667": "815 px.",
+      "leftRadius4333": "772 px.",
+      "transformX0": "536 px.",
+      "transformX06667": "960 px.",
+      "transformY0": "7482 px.",
+      "transformY06667": "7493 px.",
+      "groupOnlyRadius9333": "515 px.",
+      "groupOnlyRadius8667": "462 px.",
+      "groupOnlyRadius85": "457 px.",
+      "groupOnlyRadius84": "454 px.",
+      "groupOnlyRadius8": "460 px."
+    }
+  },
+  "fix": "Inside the DPR 1.5 media query, .tree-row .channel-item:not(.channel-spacer) > .ts-server-tree-item-background-no-image keeps transform translate(0.3333px, 0.3333px) and adds border-top-left-radius/border-bottom-left-radius: 8.3333px. The right radius stays at the authored 9px.",
+  "after": {
+    "tree": {
+      "any": 0.531,
+      "rawAny": 18.2067,
+      "over16": 0.0965,
+      "over32": 0.0434,
+      "meanAbs": 0.1623
+    },
+    "full": {
+      "any": 12.4649,
+      "rawAny": 23.7127,
+      "over16": 6.1499,
+      "over32": 4.5313,
+      "meanAbs": 4.8187
+    },
+    "treeOver16Pixels": 380,
+    "treeOver32Pixels": 171,
+    "largestRemainingClusters": [
+      "x=988, y=107..136: 30 px banner/tree right edge",
+      "x=450, y=428..454: 27 px single-device left cap column",
+      "x=435, y=236..262: 27 px group-header left cap column",
+      "x=450, y=362..388: 27 px leaf left cap column",
+      "x=450, y=560..585: 26 px leaf left cap column",
+      "x=958..970, y=634..640: 21 px group badge edge"
+    ],
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.0269,
+    "treeOver16Pixels": -106,
+    "treeOver32Points": -0.0033,
+    "treeOver32Pixels": -13,
+    "treeRawAnyPoints": -0.1359,
+    "treeMeanAbs": -0.0056,
+    "fullOver16Points": -0.1305,
+    "fullOver32Points": -0.0943,
+    "fullRawAnyPoints": -0.6571,
+    "fullMeanAbs": -0.1178,
+    "note": "Full-screen also improved because the live sidebar state at this capture had fewer extra entries; tree improvement is isolated to the card-cap CSS."
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-cardradius-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-cardradius-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-cardradius-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-cardradius-web-982-20261213.png",
+    "screenshotSha256": "5f636c7627156c3d3aee4c9f70f1cd651e0ccf2ec9bccd2cfa2f2a6247d4d0c2",
+    "measure": "artifacts/ts6-f07-cardradius-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-cardradius-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-cardradius-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-cardradius-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-statusalign-web-982-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui connection page remains",
+    "native55504": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged"
+  }
+}

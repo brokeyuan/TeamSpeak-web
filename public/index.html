@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#121a2c" />
+  <title>TeamSpeak</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script>
+    (() => {
+      let mode = "dark";
+      try {
+        const workspace = JSON.parse(localStorage.getItem("tsweb_workspace_preferences") || "null");
+        if (["light", "dark"].includes(workspace?.current_theme)) {
+          mode = workspace.current_theme;
+        } else {
+          const saved = localStorage.getItem("tsweb_theme");
+          if (["auto", "light", "dark"].includes(saved)) mode = saved;
+        }
+      } catch (_) {}
+      const effective = mode === "auto"
+        ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+        : mode;
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.dataset.theme = effective;
+      let language = "zh_Hans";
+      try {
+        const workspace = JSON.parse(localStorage.getItem("tsweb_workspace_preferences") || "null");
+        const nativeLanguage = workspace?.["application.language"] || workspace?.application?.language;
+        const savedLanguage = nativeLanguage || localStorage.getItem("tsweb_language");
+        const aliases = {
+          "zh": "zh_Hans", "zh-CN": "zh_Hans", "zh-Hans": "zh_Hans", "zh_Hans": "zh_Hans",
+          "de": "de", "en": "en", "es": "es", "es-MX": "es_MX",
+          "fr": "fr", "pl": "pl", "pt-BR": "pt_BR", "ru": "ru"
+        };
+        if (aliases[savedLanguage]) language = aliases[savedLanguage];
+      } catch (_) {}
+      document.documentElement.dataset.language = language;
+      const languageTags = {
+        de: "de", en: "en", es: "es", es_MX: "es-MX", fr: "fr",
+        pl: "pl", pt_BR: "pt-BR", ru: "ru", zh_Hans: "zh-Hans"
+      };
+      document.documentElement.lang = languageTags[language] || "en";
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/client-shell.css" />
+  <link rel="stylesheet" href="/css/directory.css" />
+  <link rel="stylesheet" href="/css/settings.css" />
+  <link rel="stylesheet" href="/css/account-settings.css" />
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="/css/markdown-help.css" />
+  <link rel="stylesheet" href="/css/keybind-settings.css" />
+  <link rel="stylesheet" href="/css/teamspeak.css" />
+  <link rel="stylesheet" href="/css/entry.css" />
+  <link rel="stylesheet" href="/css/entry-parity.css" />
+  <link rel="stylesheet" href="/css/workspace-actions.css" />
+  <link rel="stylesheet" href="/css/server-client-list.css" />
+  <link rel="stylesheet" href="/css/privilege-keys.css" />
+  <link rel="stylesheet" href="/css/server-permissions-workspace.css" />
+  <link rel="stylesheet" href="/css/server-information.css" />
+  <link rel="stylesheet" href="/css/channel-files.css" />
+  <link rel="stylesheet" href="/css/recording-workspace.css" />
+  <link rel="stylesheet" href="/css/file-transfer-inspector.css" />
+  <link rel="stylesheet" href="/css/connection-trend.css" />
+  <link rel="stylesheet" href="/css/ts-details.css" />
+  <link rel="stylesheet" href="/css/whisper-lists.css" />
+  <link rel="stylesheet" href="/css/chat-tools.css" />
+  <link rel="stylesheet" href="/css/chat-search.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Connect screen -->
+    <section id="connect-screen" class="screen" data-entry-stage="splash">
+      <span id="entry-server-name" class="entry-visually-hidden">访客直连</span>
+      <div class="entry-parity-hexes" aria-hidden="true"></div>
+      <div class="entry-utilities" aria-label="Interface settings" data-i18n-aria="entry.interface_settings">
+        <button type="button" class="entry-utility-button" data-open-settings aria-controls="settings-dialog" data-i18n-aria="nav.settings" data-i18n-title="nav.settings"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#settings"></use></svg></button>
+        <button class="entry-utility-button entry-language-toggle" type="button" data-language-toggle><span data-language-label>EN</span></button>
+        <button class="entry-utility-button entry-theme-toggle" type="button" data-theme-toggle data-i18n-title="theme.switch">
+          <span class="entry-theme-icon" data-theme-icon aria-hidden="true">◐</span>
+          <span class="entry-visually-hidden" data-theme-label>Auto</span>
+        </button>
+      </div>
+
+      <main class="entry-main">
+        <section id="entry-stage-splash" class="entry-parity-splash" data-entry-stage-panel aria-labelledby="entry-parity-splash-name">
+          <div class="entry-parity-lockup">
+            <svg class="entry-parity-logo" viewBox="0 0 16 16" aria-hidden="true"><use href="/ts-icons.svg#teamspeak_logo"></use></svg>
+            <svg id="entry-parity-splash-name" class="entry-parity-wordmark" viewBox="0 0 52 16" role="img" data-entry-i18n-aria="brand"><use href="/ts-icons.svg#teamspeak_label"></use></svg>
+          </div>
+          <button id="entry-get-started" class="entry-parity-primary" type="button" data-entry-i18n="getStarted">开始使用</button>
+        </section>
+
+        <section id="entry-stage-terms" class="entry-parity-terms entry-parity-first-launch-container" data-entry-stage-panel aria-labelledby="entry-parity-terms-title" hidden>
+          <header class="entry-parity-title">
+            <h1 id="entry-parity-terms-title" data-entry-i18n="termsTitle">Terms and Conditions</h1>
+            <p data-entry-i18n="termsStep">1 of 4</p>
+          </header>
+          <div id="entry-terms-scroll" class="entry-parity-terms-scroll" tabindex="0" data-entry-i18n-aria="termsDocument">
+            <div class="entry-parity-card entry-parity-terms-card">
+              <div id="entry-terms-loading" class="entry-parity-terms-loading" role="status" data-entry-i18n-aria="termsLoading">
+                <span class="entry-parity-loader" aria-hidden="true"></span>
+              </div>
+              <article id="entry-terms-content" class="entry-parity-terms-content" aria-live="polite"></article>
+              <div id="entry-terms-error" hidden>
+                <button id="entry-terms-retry" class="entry-parity-native-button entry-parity-native-button--hero" type="button" data-entry-i18n="retry"></button>
+              </div>
+            </div>
+          </div>
+          <div id="entry-terms-actions" class="entry-parity-terms-actions" hidden>
+            <button id="entry-terms-accept" class="entry-parity-native-button entry-parity-native-button--hero is-disabled" type="button" disabled data-entry-i18n="accept">Accept</button>
+            <button id="entry-terms-reject" class="entry-parity-native-button entry-parity-native-button--tinted" type="button" data-entry-i18n="reject">Reject</button>
+          </div>
+        </section>
+
+        <section id="entry-stage-account" class="entry-parity-account entry-parity-first-launch-container" data-entry-stage-panel aria-labelledby="entry-parity-login-title" hidden>
+          <button id="entry-account-back" class="entry-parity-back" type="button" data-entry-i18n-aria="back">
+            <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#chevron_right_native"></use></svg>
+          </button>
+          <header class="entry-parity-title">
+            <h1 id="entry-parity-login-title" data-entry-i18n="login">登录</h1>
+            <p data-entry-i18n="step">2 of 4</p>
+          </header>
+          <div class="entry-parity-login-myts">
+            <form id="entry-account-form" class="entry-parity-login-myts-input" novalidate>
+              <label class="entry-parity-text-input">
+                <span class="entry-visually-hidden" data-entry-i18n="emailAddress">Email address</span>
+                <input id="entry-email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="Email address" data-entry-placeholder="emailAddress" />
+              </label>
+              <label class="entry-parity-text-input entry-parity-password-input">
+                <span class="entry-visually-hidden" data-entry-i18n="password">Password</span>
+                <input id="entry-password" type="password" autocomplete="current-password" spellcheck="false" placeholder="Password" data-entry-placeholder="password" />
+                <button id="entry-password-reveal" class="entry-parity-password-reveal" type="button" data-entry-i18n-aria="showPassword">
+                  <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#hidden"></use></svg>
+                </button>
+              </label>
+              <div class="entry-parity-login-myts-buttonset">
+                <button id="entry-login" class="entry-parity-native-button entry-parity-native-button--hero is-disabled" type="submit" disabled data-entry-i18n="signIn">Sign in</button>
+                <button id="entry-create-account" class="entry-parity-native-button entry-parity-native-button--gray" type="button" data-entry-i18n="createAccount">Create an Account</button>
+                <p data-entry-i18n="guestHint">Use a server address and nickname to join as a guest.</p>
+                <button id="entry-continue-guest" class="entry-parity-guest-fallback" type="button" data-entry-i18n="continueGuest">Continue as web guest</button>
+              </div>
+            </form>
+            <div class="entry-parity-card entry-parity-login-myts-info" aria-label="TeamSpeak account features">
+              <div class="entry-parity-login-myts-info-item">
+                <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#contacts_native"></use></svg>
+                <div class="entry-parity-login-myts-info-item-text" data-entry-i18n="benefitContacts">Chat securely with your contacts across any TeamSpeak Server</div>
+              </div>
+              <div class="entry-parity-login-myts-info-item">
+                <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#bookmarks_native"></use></svg>
+                <div class="entry-parity-login-myts-info-item-text" data-entry-i18n="benefitSync">Keep your bookmarks in sync across all your devices</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="entry-stage-theme" class="entry-parity-theme entry-parity-first-launch-container" data-entry-stage-panel aria-labelledby="entry-parity-theme-title" hidden>
+          <button id="entry-theme-back" class="entry-parity-back" type="button" data-entry-i18n-aria="back">
+            <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#chevron_right_native"></use></svg>
+          </button>
+          <header class="entry-parity-title">
+            <h1 id="entry-parity-theme-title" data-entry-i18n="themeTitle">选择主题</h1>
+            <p data-entry-i18n="themeStep">3 of 4</p>
+          </header>
+          <div class="entry-parity-pick-theme">
+            <div class="entry-parity-card entry-parity-pick-theme-card">
+              <div class="entry-parity-theme-preview-items" role="radiogroup" aria-labelledby="entry-parity-theme-title">
+                <div class="entry-parity-theme-preview-item">
+                  <div class="entry-parity-theme-option-title">
+                    <span>Dark</span>
+                    <span class="entry-parity-theme-active" data-entry-i18n="themeActive" hidden>Active</span>
+                  </div>
+                  <button class="entry-parity-theme-preview" type="button" role="radio" aria-checked="false" aria-label="Dark" data-entry-theme-option="dark" data-theme-preview="dark">
+                    <span class="entry-parity-mock-sidebar" aria-hidden="true">
+                      <span class="entry-parity-mock-sidebar-top">
+                        <svg viewBox="0 0 52 16"><use href="/ts-icons.svg#teamspeak_label"></use></svg>
+                        <span class="entry-parity-mock-search"></span>
+                      </span>
+                      <span class="entry-parity-mock-activities"><span></span><span></span></span>
+                      <span class="entry-parity-mock-tabs">
+                        <span><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#bookmarks_native"></use></svg></span>
+                        <span><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#contacts_native"></use></svg></span>
+                        <span><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#groups"></use></svg></span>
+                        <span><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#chats"></use></svg></span>
+                      </span>
+                      <span class="entry-parity-mock-server-list"><span data-entry-i18n="servers">Servers</span><span></span><span></span><span></span><span></span></span>
+                      <span class="entry-parity-mock-sidebar-bottom"></span>
+                    </span>
+                    <span class="entry-parity-mock-app" aria-hidden="true">
+                      <span class="entry-parity-mock-app-top">
+                        <span class="entry-parity-mock-toolbar">
+                          <svg width="4" height="4" aria-hidden="true"><use href="/ts-icons.svg#away"></use></svg>
+                          <svg width="4" height="4" aria-hidden="true"><use href="/ts-icons.svg#audio_input_muted"></use></svg>
+                          <svg width="4" height="4" aria-hidden="true"><use href="/ts-icons.svg#audio_output"></use></svg>
+                        </span>
+                        <span class="entry-parity-mock-server-pill"></span>
+                      </span>
+                      <span class="entry-parity-mock-content">
+                        <span class="entry-parity-mock-channel-column">
+                          <span class="entry-parity-mock-channel"><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#channel"></use></svg><span data-entry-i18n="defaultChannel">Default Channel</span></span>
+                          <span class="entry-parity-mock-channel entry-parity-mock-channel--indent"><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#client_talking"></use></svg><span>TimSpeak</span></span>
+                          <span class="entry-parity-mock-channel"><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#channel"></use></svg><span>Gaming</span></span>
+                          <span class="entry-parity-mock-channel entry-parity-mock-channel--indent"><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#client_normal"></use></svg><span>Sand Whiskers</span></span>
+                          <span class="entry-parity-mock-channel entry-parity-mock-channel--indent"><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#client_normal"></use></svg><span>X-Dew</span></span>
+                          <span class="entry-parity-mock-channel entry-parity-mock-channel--indent"><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#client_normal"></use></svg><span>Dez North</span></span>
+                        </span>
+                        <span class="entry-parity-mock-card-column"><span></span><span></span><span></span></span>
+                      </span>
+                    </span>
+                  </button>
+                </div>
+                <div class="entry-parity-theme-preview-item">
+                  <div class="entry-parity-theme-option-title">
+                    <span>Light</span>
+                    <span class="entry-parity-theme-active" data-entry-i18n="themeActive" hidden>Active</span>
+                  </div>
+                  <button class="entry-parity-theme-preview" type="button" role="radio" aria-checked="false" aria-label="Light" data-entry-theme-option="light" data-theme-preview="light">
+                    <span class="entry-parity-mock-sidebar" aria-hidden="true">
+                      <span class="entry-parity-mock-sidebar-top">
+                        <svg viewBox="0 0 52 16"><use href="/ts-icons.svg#teamspeak_label"></use></svg>
+                        <span class="entry-parity-mock-search"></span>
+                      </span>
+                      <span class="entry-parity-mock-activities"><span></span><span></span></span>
+                      <span class="entry-parity-mock-tabs">
+                        <span><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#bookmarks_native"></use></svg></span>
+                        <span><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#contacts_native"></use></svg></span>
+                        <span><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#groups"></use></svg></span>
+                        <span><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#chats"></use></svg></span>
+                      </span>
+                      <span class="entry-parity-mock-server-list"><span data-entry-i18n="servers">Servers</span><span></span><span></span><span></span><span></span></span>
+                      <span class="entry-parity-mock-sidebar-bottom"></span>
+                    </span>
+                    <span class="entry-parity-mock-app" aria-hidden="true">
+                      <span class="entry-parity-mock-app-top">
+                        <span class="entry-parity-mock-toolbar">
+                          <svg width="4" height="4" aria-hidden="true"><use href="/ts-icons.svg#away"></use></svg>
+                          <svg width="4" height="4" aria-hidden="true"><use href="/ts-icons.svg#audio_input_muted"></use></svg>
+                          <svg width="4" height="4" aria-hidden="true"><use href="/ts-icons.svg#audio_output"></use></svg>
+                        </span>
+                        <span class="entry-parity-mock-server-pill"></span>
+                      </span>
+                      <span class="entry-parity-mock-content">
+                        <span class="entry-parity-mock-channel-column">
+                          <span class="entry-parity-mock-channel"><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#channel"></use></svg><span data-entry-i18n="defaultChannel">Default Channel</span></span>
+                          <span class="entry-parity-mock-channel entry-parity-mock-channel--indent"><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#client_talking"></use></svg><span>TimSpeak</span></span>
+                          <span class="entry-parity-mock-channel"><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#channel"></use></svg><span>Gaming</span></span>
+                          <span class="entry-parity-mock-channel entry-parity-mock-channel--indent"><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#client_normal"></use></svg><span>Sand Whiskers</span></span>
+                          <span class="entry-parity-mock-channel entry-parity-mock-channel--indent"><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#client_normal"></use></svg><span>X-Dew</span></span>
+                          <span class="entry-parity-mock-channel entry-parity-mock-channel--indent"><svg width="5" height="5" aria-hidden="true"><use href="/ts-icons.svg#client_normal"></use></svg><span>Dez North</span></span>
+                        </span>
+                        <span class="entry-parity-mock-card-column"><span></span><span></span><span></span></span>
+                      </span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <p class="entry-parity-theme-note" data-entry-i18n="themeLater">You can change this later in the Settings</p>
+            </div>
+          </div>
+          <div class="entry-parity-button-pocket">
+            <button id="entry-theme-continue" class="entry-parity-native-button entry-parity-native-button--hero" type="button" data-entry-i18n="continue">Continue</button>
+          </div>
+        </section>
+
+        <section id="entry-stage-finish" class="entry-parity-finish entry-parity-first-launch-container" data-entry-stage-panel aria-labelledby="entry-parity-finish-title" hidden>
+          <button id="entry-finish-back" class="entry-parity-back" type="button" data-entry-i18n-aria="back">
+            <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#chevron_right_native"></use></svg>
+          </button>
+          <div id="entry-finish-loading" class="entry-parity-finish-loading" aria-label="Loading">
+            <span class="entry-parity-loader" aria-hidden="true"></span>
+          </div>
+          <div id="entry-finish-content" class="entry-parity-finish-card" hidden>
+            <svg class="entry-parity-finish-check" viewBox="0 0 16 16" aria-hidden="true"><use href="/ts-icons.svg#check_native"></use></svg>
+            <h1 id="entry-parity-finish-title" data-entry-i18n="finished">设置完成！</h1>
+            <p data-entry-i18n="finishedHint">点击下方开始使用 TeamSpeak</p>
+            <button id="entry-finish-setup" class="entry-parity-native-button entry-parity-native-button--hero" type="button" data-entry-i18n="finishSetup">Finish Setup</button>
+          </div>
+        </section>
+
+        <section id="entry-stage-guest" class="entry-parity-guest" data-entry-stage-panel aria-labelledby="entry-parity-guest-title" hidden>
+          <button id="entry-guest-back" class="entry-parity-back" type="button" data-entry-i18n-aria="back">
+            <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#chevron"></use></svg>
+          </button>
+        <header class="entry-intro">
+          <h1 id="entry-parity-guest-title" data-entry-i18n="guestTitle">访客连接</h1>
+          <p class="entry-mode" data-entry-i18n="guestDescription">使用服务器地址和访客昵称直接加入</p>
+        </header>
+
+        <form id="connect-form">
+          <div class="entry-field-stack">
+            <label class="entry-field">
+              <span class="entry-visually-hidden" data-i18n="connect.address">服务器地址</span>
+              <input id="f-addr" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="IP / 域名 / 服务器地址" data-i18n-placeholder="connect.address_placeholder" required />
+            </label>
+            <label class="entry-field">
+              <span class="entry-visually-hidden" data-i18n="connect.nickname">昵称</span>
+              <input id="f-nickname" type="text" autocomplete="nickname" placeholder="访客昵称" data-i18n-placeholder="connect.nickname_placeholder" maxlength="30" />
+            </label>
+          </div>
+
+          <div class="entry-submit-row">
+            <button type="submit" id="connect-btn" class="entry-connect-button" data-i18n="connect.button" disabled>连接</button>
+            <p id="connect-error" class="entry-error hidden" role="alert"></p>
+          </div>
+
+          <details class="advanced-options entry-advanced">
+            <summary><span data-i18n="connect.advanced">高级连接选项</span><svg class="entry-details-icon ui-icon" aria-hidden="true"><use href="/ts-icons.svg#chevron"></use></svg></summary>
+            <div class="advanced-fields">
+              <label class="entry-advanced-field entry-advanced-field-wide">
+                <span data-i18n="connect.server_password">服务器密码</span>
+                <input id="f-password" type="password" autocomplete="off" placeholder="" />
+              </label>
+              <label class="entry-advanced-field">
+                <span data-i18n="connect.default_channel">默认频道</span>
+                <input id="f-channel" type="text" autocomplete="off" placeholder="大厅" data-i18n-placeholder="connect.channel_placeholder" />
+              </label>
+              <label class="entry-advanced-field">
+                <span data-i18n="connect.channel_password">频道密码</span>
+                <input id="f-channelpw" type="password" autocomplete="off" placeholder="" />
+              </label>
+            </div>
+          </details>
+
+          <p class="entry-assurance" data-i18n="connect.no_account">无需 TeamSpeak 账号，使用访客身份直接连接服务器。</p>
+        </form>
+
+        <section class="entry-features" aria-label="Connection details" data-i18n-aria="entry.features_aria">
+          <article class="entry-feature">
+            <svg class="entry-feature-icon ui-icon" aria-hidden="true"><use href="/ts-icons.svg#identity"></use></svg>
+            <p data-i18n="entry.feature_guest">使用服务器地址和访客昵称即可加入，不会请求官方账号凭据。</p>
+          </article>
+          <article class="entry-feature">
+            <svg class="entry-feature-icon ui-icon" aria-hidden="true"><use href="/ts-icons.svg#bookmarks"></use></svg>
+            <p data-i18n="entry.feature_local">服务器连接信息（包括服务器密码）只保存在当前浏览器中，方便下次直连。</p>
+          </article>
+        </section>
+        </section>
+      </main>
+    </section>
+
+    <!-- Main client view -->
+    <section id="main-screen" class="screen hidden ts6-shell" data-mobile-panel="channels-panel" data-desktop-detail="chat-panel" data-details-open="true">
+      <header class="navbar"><div class="workspace-brand" aria-label="TeamSpeak"><details class="events-menu"><summary class="shell-button" data-i18n-aria="nav.events" data-i18n-title="nav.events"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#notifications"></use></svg></summary><div class="events-panel"><strong data-i18n="nav.events">通知</strong><ul id="session-events"></ul></div></details><svg class="ts-wordmark" aria-hidden="true"><use href="/ts-icons.svg#teamspeak_label"></use></svg></div><div class="session-tools">
+        <div class="tsv-bar-item tsv-no-padding tsv-central-toolbar" role="toolbar" aria-label="Voice controls">
+          <!-- Single-server current isolation: scopes never fan out to absent server connections. -->
+          <div class="tsv-tool-buttons tsv-bar-item tsv-no-padding tsv-flex-fixed tsv-minimal-padding-right tsv-bar-compact" data-toolbar-scope="current">
+            <div id="away-btn" class="tsv-tool-button tsv-bar-item tsv-item-action tsv-no-padding-right tsv-has-context-menu tsv-action tsv-no-padding-left tsv-small-padding-left" role="button" tabindex="0" aria-label="Away" aria-pressed="false" aria-live="polite">
+              <div class="tsv-tool-button-icon-container tsv-magnify"><svg class="ui-icon tsv-icon tsv-icon-no-animation" name="away" aria-hidden="true"><use href="/ts-icons.svg#away"></use></svg></div>
+              <div class="tsv-tool-button-context-menu-toggle" aria-hidden="true"><svg class="ui-icon tsv-icon tsv-icon-no-animation tsv-icon-small tsv-tool-button__expander-icon" name="item_expand" aria-hidden="true"><use href="/ts-icons.svg#item_expand"></use></svg></div>
+            </div>
+          </div>
+          <div class="tsv-tool-buttons tsv-bar-item tsv-no-padding tsv-flex-fixed tsv-central-toolbar-buttons tsv-minimal-padding-right tsv-bar-compact" data-toolbar-scope="current">
+            <div id="mic-btn" class="tsv-tool-button tsv-bar-item tsv-item-action tsv-small-padding-right tsv-action tsv-no-padding-left" role="button" tabindex="0" aria-label="Microphone" aria-pressed="false" aria-live="polite">
+              <div class="tsv-tool-button-icon-container tsv-magnify"><svg class="ui-icon tsv-icon tsv-icon-no-animation" name="audio_input" aria-hidden="true"><use href="/ts-icons.svg#audio_input"></use></svg></div>
+            </div>
+            <div id="output-btn" class="tsv-tool-button tsv-bar-item tsv-item-action tsv-no-padding-right tsv-has-context-menu tsv-action tsv-no-padding-left" role="button" tabindex="0" aria-label="Output" aria-pressed="false" aria-live="polite">
+              <div class="tsv-tool-button-icon-container tsv-magnify"><svg class="ui-icon tsv-icon tsv-icon-no-animation" name="audio_output" aria-hidden="true"><use href="/ts-icons.svg#audio_output"></use></svg></div>
+              <div class="tsv-tool-button-context-menu-toggle tsv-is-visually-disabled" aria-hidden="true"><svg class="ui-icon tsv-icon tsv-icon-no-animation tsv-icon-small tsv-tool-button__expander-icon" name="item_expand" aria-hidden="true"><use href="/ts-icons.svg#item_expand"></use></svg></div>
+            </div>
+          </div>
+        </div>
+        <details class="audio-pop"><summary class="shell-button" data-i18n-aria="audio.output_volume" data-i18n-title="audio.output_volume"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#audio_output"></use></svg></summary><div class="meter-group">
+          <label class="meter volume-control" for="mic-volume">
+            <span class="meter-label" data-i18n="audio.mic_short">Mic</span>
+            <span class="volume-slider">
+              <span class="meter-track" aria-hidden="true"><span id="mic-meter" class="meter-fill"></span></span>
+              <input id="mic-volume" type="range" min="0" max="200" step="5" value="100" aria-label="Microphone volume" data-i18n-aria="audio.mic_volume" />
+            </span>
+            <output id="mic-volume-value" for="mic-volume">100%</output>
+          </label>
+          <label class="meter volume-control" for="output-volume">
+            <span class="meter-label" data-i18n="audio.out_short">Out</span>
+            <span class="volume-slider">
+              <span class="meter-track" aria-hidden="true"><span id="out-meter" class="meter-fill"></span></span>
+              <input id="output-volume" type="range" min="0" max="200" step="5" value="100" aria-label="Master output volume" data-i18n-aria="audio.output_volume" />
+            </span>
+            <output id="output-volume-value" for="output-volume">100%</output>
+          </label>
+        </div></details><button id="whisper-lists-btn" class="shell-button" type="button" data-i18n-aria="nav.whisper_lists" data-i18n-title="nav.whisper_lists" aria-haspopup="menu" hidden><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#whispers"></use></svg></button></div><div class="nav-actions"><button type="button" class="shell-button legacy-shell-action" data-open-settings aria-controls="settings-dialog" data-i18n-aria="nav.settings" data-i18n-title="nav.settings"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#settings"></use></svg></button><button class="language-toggle compact legacy-shell-action" type="button" data-language-toggle><span data-language-label>EN</span></button>
+          <button class="theme-toggle compact legacy-shell-action" type="button" data-theme-toggle>
+            <span class="theme-icon" data-theme-icon aria-hidden="true">◐</span>
+            <span data-theme-label>Auto</span>
+          </button>
+          <button type="button" id="window-minimize-btn" class="shell-button native-window-control" data-i18n-title="action.minimize" data-i18n-aria="action.minimize"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#window_minimize"></use></svg></button>
+          <button type="button" id="fullscreen-btn" class="shell-button native-window-control" data-i18n-title="action.fullscreen" data-i18n-aria="action.fullscreen"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#window_maximize"></use></svg></button>
+          <button type="button" id="window-close-btn" class="shell-button native-window-control" data-i18n-title="action.close" data-i18n-aria="action.close"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#window_close"></use></svg></button>
+          <button id="disconnect-btn" class="shell-button legacy-shell-action" data-i18n-aria="action.disconnect" data-i18n-title="action.disconnect"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#item_leave"></use></svg></button></div></header>
+<nav class="server-rail" aria-label="TeamSpeak"><div class="settings-category-sidebar-host" data-settings-category-sidebar-host hidden></div><div id="directory"></div><button class="rail-button" data-view="channels-panel" data-i18n-aria="nav.channels" data-i18n-title="nav.channels"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#server"></use></svg></button><button class="rail-button" data-view="clients-panel" data-i18n-aria="nav.clients" data-i18n-title="nav.clients"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#contacts"></use></svg></button><button class="rail-button" data-view="chat-panel" data-i18n-aria="nav.chat" data-i18n-title="nav.chat"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#mode_chat"></use></svg></button><button type="button" class="shell-button" data-open-settings aria-controls="settings-dialog" data-i18n-aria="nav.settings" data-i18n-title="nav.settings"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#settings"></use></svg></button></nav>
+      <div class="mobile-tabs" id="mobile-tabs">
+        <button class="mobile-tab active" data-panel="channels-panel" type="button" data-i18n="nav.channels">Channels</button>
+        <button class="mobile-tab" data-panel="clients-panel" type="button" data-i18n="nav.clients">Clients</button>
+        <button class="mobile-tab" data-panel="chat-panel" type="button" data-i18n="nav.chat">Chat</button>
+      </div>
+
+      <div class="layout">
+        <aside class="panel channels-panel active">
+          <div class="server-heading">
+            <span class="server-heading-icon" aria-hidden="true"><img class="server-heading-icon-frame" src="/images/icons/server_header.svg" alt="" /><img id="server-heading-icon-image" class="server-heading-icon-image" alt="" hidden /><img id="server-heading-icon-native" class="server-heading-icon-native" alt="" hidden /></span>
+            <button type="button" id="show-server-info" data-i18n-title="nav.server_info"><strong id="server-name">TeamSpeak</strong></button>
+            <span class="server-heading-accessory">
+              <button type="button" class="shell-button workspace-server-info" id="server-bookmark" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#bookmark"></use></svg></button>
+              <button type="button" class="shell-button server-heading-chat" id="channel-details-toggle" aria-pressed="false" aria-controls="channel-conversation"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#channel_show_chat"></use></svg><span class="server-chat-unread" hidden></span></button>
+            </span>
+          </div>
+          <div id="channel-tree" class="channel-tree"></div>
+          <section id="connection-reconnect" class="connection-overlay connection-reconnect" aria-labelledby="connection-reconnect-title" aria-describedby="connection-reconnect-reason" hidden>
+            <div class="overlay-info-wrapper">
+              <div class="overlay-info warning">
+                <div>
+                  <div id="connection-reconnect-title" class="overlay-info-title"></div>
+                  <div class="overlay-info-subtitle">
+                    <span class="connection-reconnect-label"></span>
+                    <span id="connection-reconnect-reason" class="overlay-info-subtitle-highlight"></span>
+                  </div>
+                  <hr />
+                  <button id="connection-reconnect-abort" class="tsv-button tsv-button-filled" type="button"><span class="tsv-button-content tsv-flex tsv-flex-snd-center"></span></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="connection-failed" class="connection-overlay connection-failed" aria-labelledby="connection-failed-title" aria-describedby="connection-failed-reason" hidden>
+            <div class="overlay-info-wrapper">
+              <div class="overlay-info warning">
+                <div>
+                  <div id="connection-failed-title" class="overlay-info-title"></div>
+                  <div class="overlay-info-subtitle">
+                    <span id="connection-failed-address-label"></span>
+                    <span id="connection-failed-address" class="overlay-info-subtitle-highlight"></span>
+                  </div>
+                  <div class="overlay-info-subtitle">
+                    <span id="connection-failed-reason-label"></span>
+                    <span id="connection-failed-reason" class="overlay-info-subtitle-highlight"></span>
+                  </div>
+                  <hr />
+                  <button id="connection-failed-retry" class="tsv-button tsv-button-filled" type="button"><span class="tsv-button-content tsv-flex tsv-flex-snd-center"></span></button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="channel-footer">
+            <span class="channel-footer-status"><i aria-hidden="true"></i><span id="voice-channel-name"></span></span>
+            <button id="create-channel-button" class="shell-button workspace-channel-create" type="button" hidden disabled>
+              <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#channel_create"></use></svg>
+              <span data-i18n="channel.create"></span>
+            </button>
+            <button id="start-stream-button" class="shell-button" type="button" hidden disabled
+                    data-i18n-aria="video.action.start_stream" data-i18n-title="universal.coming_soon">
+              <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#video_screen"></use></svg>
+            </button>
+            <div class="channel-footer-views">
+              <button id="whisper-history-button" type="button" class="shell-button" hidden aria-haspopup="dialog" aria-controls="whisper-history" aria-expanded="false" data-i18n-aria="settings.whisper.history" data-i18n-title="settings.whisper.history">
+                <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#connection_whispers"></use></svg>
+              </button>
+              <button id="moderation-queue-button" type="button" class="shell-button" hidden aria-haspopup="dialog" aria-controls="moderation-queue" aria-expanded="false" data-i18n-aria="moderation_queue.title" data-i18n-title="moderation_queue.title">
+                <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#connection_moderation_events"></use></svg>
+              </button>
+              <button id="recording-status-button" class="shell-button ts-recording-indicator" type="button" hidden aria-haspopup="dialog" data-i18n-aria="server.recording.title" data-i18n-title="server.recording.title">
+                <svg class="ui-icon tsv-icon-status-recording" aria-hidden="true"><use href="/ts-icons.svg#status_recording"></use></svg>
+              </button>
+              <button id="connection-status-button" class="shell-button ts-connection-info-button bar1-quality0 bar2-quality0" type="button" disabled aria-haspopup="dialog" aria-expanded="false" aria-controls="connection-status-menu" data-i18n-aria="connection.status" data-i18n-title="connection.status">
+                <span class="ts-connection-info-stack" aria-hidden="true">
+                  <svg class="ts-connection-info-icon" viewBox="0 0 22 22"><use href="/ts-icons.svg#connection_status"></use></svg>
+                  <svg class="ts-connection-info-label" viewBox="0 0 38 22"><use href="/ts-icons.svg#connection_status_label"></use></svg>
+                </span>
+              </button>
+              <span class="channel-footer-divider" aria-hidden="true"></span>
+              <button id="footer-events-button" class="shell-button ts-footer-events-button" type="button" aria-controls="recent-server-events" aria-haspopup="dialog" aria-expanded="false">
+                <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#connection_events"></use></svg>
+              </button>
+              <button class="shell-button" type="button" data-workspace-view="chat-panel" data-i18n-aria="nav.chat" data-i18n-title="nav.chat"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#mode_chat"></use></svg></button>
+              <button class="shell-button" type="button" data-workspace-view="clients-panel" data-i18n-aria="nav.clients" data-i18n-title="nav.clients"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#contacts"></use></svg></button>
+            </div>
+            <section id="whisper-history" class="ts-voice-menu" role="dialog" aria-labelledby="whisper-history-title" popover="auto" hidden>
+              <header>
+                <span id="whisper-history-title" data-i18n="settings.whisper.history"></span>
+                <button id="clear-whisper-history" class="shell-button" type="button" hidden data-i18n-aria="whisper.history.delete" data-i18n-title="whisper.history.delete">
+                  <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#delete"></use></svg>
+                </button>
+              </header>
+              <ul></ul>
+              <div class="ts-no-whispers">
+                <h6 data-i18n="settings.whisper.history.empty"></h6>
+                <p data-i18n="settings.whisper.history.empty.info"></p>
+              </div>
+            </section>
+            <section id="moderation-queue" class="ts-voice-menu" role="dialog" aria-labelledby="moderation-queue-title" popover="auto" hidden>
+              <header id="moderation-queue-title" data-i18n="moderation_queue.title"></header>
+              <ul></ul>
+              <div class="ts-no-requests">
+                <h6 data-i18n="moderation_queue.talk_power.empty"></h6>
+                <p data-i18n="moderation_queue.talk_power.empty.info"></p>
+              </div>
+              <div role="alert" hidden></div>
+            </section>
+            <section id="recent-server-events" class="ts-server-events-menu" role="dialog" aria-labelledby="recent-events-title" popover="auto">
+              <div class="ts-server-events-title">
+                <span id="recent-events-title" data-i18n="server.footer_buttons.server.log.recent"></span>
+                <button type="button" class="shell-button" id="expand-server-events" data-i18n-aria="server.footer_buttons.server.log.extended" data-i18n-title="server.footer_buttons.server.log.extended">
+                  <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#stream_maximize"></use></svg>
+                </button>
+              </div>
+              <div class="ts-server-events-list">
+                <ul></ul>
+                <div class="ts-no-events">
+                  <h6 data-i18n="server.log.empty"></h6>
+                  <p data-i18n="server.log.empty.subtitle"></p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </aside>
+
+        <div class="column-resizer" data-column-resizer="channels" role="separator" aria-orientation="vertical" aria-valuemin="220" tabindex="0" data-i18n-aria="layout.resize_channels"></div>
+
+        <main class="tsv-view tsv-activity-detail tsv-flex-grow panel clients-panel" id="channel-details">
+          <div class="tsv-header panel-heading">
+            <div class="tsv-bar tsv-content-header-bar">
+              <h2 id="selected-channel-title" class="ts-workspace-title-text-host" data-i18n="nav.clients">Clients</h2>
+              <div id="detail-content-modes" class="tsv-bar-item tsv-flex-fixed detail-content-modes" role="tablist" hidden>
+                <button class="shell-button detail-content-mode" type="button" role="tab" data-detail-mode="info" aria-controls="workspace-item-details"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#mode_info"></use></svg></button>
+                <button class="shell-button detail-content-mode" type="button" role="tab" data-detail-mode="ServerLog" aria-controls="workspace-item-details"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#mode_events"></use></svg></button>
+              </div>
+              <button class="shell-button workspace-view-toggle" type="button" data-workspace-view="chat-panel" data-i18n-aria="nav.chat" data-i18n-title="nav.chat"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#mode_chat"></use></svg></button>
+            </div>
+          </div>
+          <div id="workspace-item-details" class="tsv-body tsv-flex tsv-body-background"></div>
+          <div id="client-list" class="client-list"></div>
+        </main>
+
+        <div class="column-resizer" data-column-resizer="chat" role="separator" aria-orientation="vertical" aria-valuemin="240" aria-valuemax="2000" tabindex="0" data-i18n-aria="layout.resize_chat"></div>
+
+        <aside class="panel chat-panel" id="channel-conversation">
+          <div class="panel-heading conversation-title">
+            <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#channel"></use></svg>
+            <h2 id="chat-heading" data-i18n="nav.chat">Chat</h2>
+            <button id="chat-search-trigger" class="shell-button chat-search-trigger" type="button" data-i18n-aria="sidebar.search.chat.search" data-i18n-title="sidebar.search.chat.search">
+              <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#search"></use></svg>
+            </button>
+            <div class="detail-content-modes">
+              <button class="shell-button detail-content-mode workspace-view-toggle" type="button" data-workspace-view="clients-panel" data-i18n-aria="nav.clients" data-i18n-title="nav.clients">
+                <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#mode_info"></use></svg>
+              </button>
+              <button id="channel-chat-mode-toggle" class="shell-button detail-content-mode" type="button" data-workspace-view="chat-panel" data-i18n-aria="nav.chat" data-i18n-title="nav.chat" aria-pressed="true">
+                <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#mode_chat"></use></svg>
+              </button>
+              <button id="channel-files-mode-toggle" class="shell-button detail-content-mode channel-files-mode-toggle" type="button" data-i18n-aria="filetransfer.open_file_browser" data-i18n-title="filetransfer.open_file_browser" aria-pressed="false" hidden>
+                <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#mode_files"></use></svg>
+              </button>
+            </div>
+          </div>
+          <section id="chat-search-overlay" class="ts-search chat-search-overlay is-detailed" aria-label="Local chat search" hidden>
+            <div class="tsv-pad-v-small chat-search-overlay-toolbar">
+              <label class="ts-input-wrapper chat-search-input-host">
+                <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#search"></use></svg>
+                <input id="chat-search-overlay-input" class="ts-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search…" data-i18n-placeholder="chat.search.placeholder" data-i18n-aria="sidebar.search.chat.search" />
+              </label>
+              <button id="chat-search-overlay-expand" class="chat-search-icon-button" type="button" title="Open full search" aria-label="Open full search"></button>
+              <button id="chat-search-overlay-close" class="chat-search-icon-button is-destructive" type="button" title="Close search" aria-label="Close search"></button>
+            </div>
+            <div id="chat-search-overlay-empty" class="chat-search-empty" aria-live="polite" hidden></div>
+            <div id="chat-search-overlay-content" class="chat-search-overlay-content" hidden>
+              <div class="chat-search-overlay-summary">
+                <div class="chat-search-overlay-pagination">
+                  <button id="chat-search-overlay-previous" class="chat-search-icon-button" type="button" title="Previous result" aria-label="Previous result"></button>
+                  <span id="chat-search-overlay-position" class="chat-search-overlay-position"></span>
+                  <button id="chat-search-overlay-next" class="chat-search-icon-button" type="button" title="Next result" aria-label="Next result"></button>
+                </div>
+                <button id="chat-search-overlay-show" class="chat-search-show-in-chat" type="button" data-i18n="universal.show.in_chat">Show in chat</button>
+              </div>
+              <div class="chat-search-overlay-message-card">
+                <div class="chat-search-overlay-message-heading">
+                  <span id="chat-search-overlay-sender" class="chat-search-overlay-sender"></span>
+                  <time id="chat-search-overlay-time" class="chat-search-overlay-time"></time>
+                </div>
+                <div id="chat-search-overlay-message" class="chat-search-overlay-message"></div>
+              </div>
+            </div>
+          </section>
+          <div id="chat-tabs" class="chat-tabs" role="tablist" aria-label="Chat sessions"></div>
+          <div id="chat-log" class="chat-log" role="tabpanel" aria-labelledby="chat-tab-active"></div>
+          <form id="chat-form" class="chat-form" novalidate>
+            <textarea id="chat-input" rows="1" placeholder="Message channel…" data-i18n-placeholder="chat.placeholder" autocomplete="off"></textarea>
+            <button id="chat-send-btn" type="submit" class="shell-button" data-i18n-aria="chat.send" data-i18n-title="chat.send"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#chat_send"></use></svg></button>
+          </form>
+        </aside>
+        <section id="permissions-workspace" aria-labelledby="permissions-workspace-title" hidden></section>
+        <section id="server-permissions-workspace" aria-labelledby="server-permissions-workspace-title" hidden></section>
+        <div id="server-information-workspace-home" hidden></div>
+        <section id="server-information-workspace" aria-labelledby="server-information-workspace-title" hidden></section>
+        <section id="server-snapshot-workspace" aria-labelledby="server-snapshot-workspace-title" hidden></section>
+        <section id="server-icons-workspace" aria-labelledby="server-icons-workspace-title" hidden></section>
+        <section id="server-bans-workspace" aria-labelledby="server-bans-workspace-title" hidden></section>
+        <section id="server-client-list-workspace" aria-labelledby="server-client-list-workspace-title" hidden></section>
+        <section id="server-temp-passwords-workspace" aria-labelledby="server-temp-passwords-title" hidden></section>
+        <section id="server-privilege-keys-workspace" aria-labelledby="server-privilege-keys-title" hidden></section>
+        <section id="channel-files-workspace" aria-labelledby="channel-files-title" hidden></section>
+        <section id="recording-workspace" aria-labelledby="recording-workspace-title" hidden></section>
+        <section id="chat-search-workspace" class="ts-search chat-search-workspace is-detailed" aria-label="Local chat search" hidden>
+          <div class="tsv-pinned-message-overlay tsv-has-transparent-header">
+            <div class="chat-overlay">
+              <div class="chat-search-fullscreen-toolbar">
+                <button id="chat-search-workspace-back" class="chat-search-icon-button" type="button" title="Back" aria-label="Back"></button>
+                <label class="ts-input-wrapper chat-search-input-host chat-search-fullscreen-input">
+                  <svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#search"></use></svg>
+                  <input id="chat-search-workspace-input" class="ts-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search…" data-i18n-placeholder="chat.search.placeholder" data-i18n-aria="sidebar.search.chat.search" />
+                </label>
+                <span id="chat-search-workspace-count" class="chat-search-workspace-count" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+          <div class="tsv-virtual-list chat-search-virtual-list">
+            <div class="header-spacing tsv-pad-b-small"></div>
+            <div id="chat-search-workspace-state" class="subtitle ts-font-muted tsv-flex-center" aria-live="polite"></div>
+            <div id="chat-search-workspace-results" class="chat-search-results" role="list"></div>
+          </div>
+        </section>
+        <section id="server-identity-level-dialog" class="connection-overlay server-identity-level-dialog" role="dialog" aria-modal="true" aria-labelledby="server-identity-level-title" aria-describedby="server-identity-level-needed" hidden>
+          <div class="tsv-modal-overlay">
+            <div class="tsv-modal-overlay-inner">
+              <svg class="server-identity-level-icon" viewBox="0 0 22 22" aria-hidden="true"><use href="/ts-icons.svg#server"></use></svg>
+              <h5 id="server-identity-level-title"></h5>
+              <div class="ts-server-identity-message-container">
+                <p id="server-identity-level-needed" data-i18n="connection.security_level_needed">You need a higher security level to connect to this server.</p>
+                <div class="tsv-flex-vertical ts-security-level">
+                  <div class="ts-security-level-header">
+                    <h5 data-i18n="connection.security_level">Security Level</h5>
+                    <div class="tsv-flex-grow"></div>
+                    <div class="ts-security-level-header-controls">
+                      <div class="tsv-clearance-small ts-security-level-current"><span id="server-identity-current">0</span></div>
+                      <div class="ts-security-level-improve-symbol"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#navigation_forward"></use></svg></div>
+                      <label class="tsv-clearance-small server-identity-target">
+                        <span class="sr-only" data-i18n="connection.security_level_target">Target security level</span>
+                        <input id="server-identity-target" type="number" min="0" max="100" step="1" inputmode="numeric" />
+                      </label>
+                      <button id="server-identity-improve" class="tsv-button tsv-button-filled ts-security-improve-button" type="button"><span class="tsv-button-content tsv-flex tsv-flex-snd-center"></span></button>
+                    </div>
+                  </div>
+                  <div class="ts-security-level-slider" aria-hidden="true">
+                    <div id="server-identity-slider-progress" class="ts-security-level-slider-progress"></div>
+                    <div id="server-identity-slider-segments" class="ts-security-level-slider-segments"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="server-password-dialog" class="connection-overlay server-password-dialog" role="dialog" aria-modal="true" aria-labelledby="server-password-title" aria-describedby="server-password-info" hidden>
+          <div class="tsv-modal-overlay">
+            <div class="tsv-modal-overlay-inner tsv-server-password-modal">
+              <svg class="server-password-lock" viewBox="0 0 22 22" aria-hidden="true"><use href="/ts-icons.svg#lock"></use></svg>
+              <h5 id="server-password-title" data-i18n="connection.password_required">Server password required</h5>
+              <p id="server-password-info"><span data-i18n="connection.password_required_info">This TeamSpeak server requires a password to connect.</span>.</p>
+              <form id="server-password-form" class="ts-text-input-box" novalidate>
+                <div class="ts-text-input-box-inner">
+                  <div class="ts-input-wrapper">
+                    <input id="server-password-input" class="ts-input" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="universal.password" />
+                  </div>
+                  <button id="server-password-accept" type="submit" class="ts-text-input-box-accept tsv-action" data-i18n-aria="universal.accept"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#navigation_forward"></use></svg></button>
+                  <button id="server-password-reveal" type="button" class="server-password-reveal" aria-pressed="false" data-i18n-aria="connection.show_password"><svg class="ui-icon" aria-hidden="true"><use href="/ts-icons.svg#hidden"></use></svg></button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section id="privilege-key-dialog" class="connection-overlay server-password-dialog privilege-key-dialog" role="dialog" aria-modal="true" aria-labelledby="privilege-key-title" aria-describedby="privilege-key-info" hidden>
+          <div class="tsv-modal-overlay">
+            <div class="tsv-modal-overlay-inner privilege-key-modal">
+              <svg class="server-password-lock" viewBox="0 0 22 22" aria-hidden="true"><use href="/ts-icons.svg#PrivilegeKey"></use></svg>
+              <h5 id="privilege-key-title"></h5>
+              <p id="privilege-key-info"></p>
+              <form id="privilege-key-form" class="privilege-key-form" novalidate>
+                <div class="ts-text-input-box privilege-key-input-box">
+                  <div class="ts-text-input-box-inner">
+                    <div class="ts-input-wrapper">
+                      <input id="privilege-key-input" class="ts-input" type="text" maxlength="46" autocomplete="off" autocapitalize="off" spellcheck="false" />
+                    </div>
+                  </div>
+                </div>
+                <p id="privilege-key-error" class="privilege-key-error" role="alert" hidden></p>
+                <div class="privilege-key-actions">
+                  <button id="privilege-key-cancel" class="tsv-button tsv-button-outlined" type="button"><span class="tsv-button-content tsv-flex tsv-flex-snd-center"></span></button>
+                  <button id="privilege-key-apply" class="tsv-button tsv-button-filled" type="submit"><span class="tsv-button-content tsv-flex tsv-flex-snd-center"></span></button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div
+        id="activity-slideover"
+        class="ts-activity-slideover-container tsv-view"
+        role="region"
+        aria-hidden="true"
+        hidden
+      ></div>
+
+      <div
+        id="activity-slideover-edges"
+        class="ts-activity-slideover-edges-container"
+        aria-hidden="true"
+        hidden
+      >
+        <div class="ts-activity-slideover-edges-item" data-activity-slideover-edge="expand">
+          <svg class="tsv-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="/ts-icons.svg#window_collapse_left"></use></svg>
+          <p data-i18n="universal.expand">展开</p>
+        </div>
+        <div class="ts-activity-slideover-edges-item" data-activity-slideover-edge="close">
+          <svg class="tsv-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="/ts-icons.svg#item_close"></use></svg>
+          <p data-i18n="universal.close">关闭</p>
+        </div>
+      </div>
+
+      <div id="ts-notifications-overlay" class="ts-notifications-overlay tsv-clearance-small" role="status" aria-live="polite" aria-atomic="false" hidden>
+        <div class="ts-notifications-container tsv-readability"></div>
+      </div>
+
+      <div id="connection-status-menu" class="ts-context-menu ts-server-connection-stats-dialog" role="dialog" tabindex="-1" aria-labelledby="connection-status-title" hidden>
+        <div class="ts-server-connection-stats-menu">
+          <div class="ts-server-connection-stats-header">
+            <div id="connection-status-title" class="ts-server-events-title" data-i18n="connection.status">Connection Status</div>
+          </div>
+          <div id="connection-status-content"></div>
+        </div>
+      </div>
+
+      <div id="channel-switch-status" class="channel-switch-status" role="status" hidden></div>
+      <div class="mobile-join-bar">
+        <button id="join-btn" class="btn mobile-join-button" disabled data-i18n="action.join">Join</button>
+      </div>
+
+    </section>
+
+    <section
+      id="settings-dialog"
+      class="settings-activity"
+      role="region"
+      aria-labelledby="settings-title"
+      data-settings-surface="connected"
+      hidden
+    ></section>
+  </div>
+
+  <script src="/vendor/android-runtime.js"></script>
+  <script src="/vendor/katex/katex.min.js"></script>
+  <script src="/vendor/pele.global.js"></script>
+  <script src="/js/channel-capacity.js"></script>
+  <script src="/js/server-event-model.js"></script>
+  <script src="/js/identity-level-model.js"></script>
+  <script type="module" src="/js/main.js?tsweb-capture-identity=1"></script>
+  <script type="module" src="/js/entry-parity.js"></script>
+</body>
+</html>

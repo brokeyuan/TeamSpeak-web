@@ -1,0 +1,114 @@
+{
+  "kind": "f07-member-avatar-user-tag-evidence",
+  "date": "2026-12-13",
+  "identity": {
+    "uid": "11xOUrxL73imG27B+fNwVUxjV3k=",
+    "originalClientId": 888,
+    "originalNickname": "Brokeyuan",
+    "webNickname": "AvatarProbe (duplicate UID connection)",
+    "method": "localStorage.tsweb_identity imported into a fresh browser context; the selected details target was the original connection with client id 888"
+  },
+  "environment": {
+    "server": "Primaryuan",
+    "viewport": [854, 522],
+    "dpr": 1.25,
+    "theme": "light",
+    "language": "zh-Hans",
+    "webServer": "temporary new-dist instance on http://127.0.0.1:2055, locked to 127.0.0.1:9987, stopped after capture",
+    "serverLog": "artifacts/ts6-avatar-user-tag-server-2055-20261213.log"
+  },
+  "dataSource": {
+    "clientEnterFrame": {
+      "id": 888,
+      "hasMyTeamSpeak": true,
+      "myTeamSpeakAvatar": "2,https://storage.googleapis.com/ts-sys-myts-avatars/54fe0c10-dbc3-46f5-8ce5-2bf373137f1f/1131736668",
+      "metaDataTag": "Brokeyuan@myteamspeak.com",
+      "note": "The web server property carries '<state>,<url>'. The native client resolves it through tsic://avatar/<hash>; the browser loads the public GCS URL directly."
+    },
+    "connectionFields": "The selected member received a minute ago / a year ago / 188 connections and 6.0.0-beta5.2 • Windows after the details-time clientinfo refresh."
+  },
+  "changes": {
+    "avatar": "public/js/ts-details.js memberAvatarUrl parses the leading state prefix from myTeamSpeakAvatar/properties.myteamspeakAvatar and passes the HTTP(S) URL through safeMediaUrl; a cached image that is already complete is revealed immediately instead of waiting for a missed load event. public/js/tree-member-appearance.js reads the same server property so the detailed tree row renders the member avatar as well.",
+    "userTagCard": "Added the native .ts-identifier-label card under 用户标签, with item-copy icon, tooltip, clipboard write and the 0.3s identifier-value-copy-flash class.",
+    "css": "Ported ts-identifier-label rules, added .tsv-text-truncate scoped utility and keyframes; has-avatar-banner now uses the native 80px hero height instead of 87px.",
+    "version": "The footer strips the native ' [Build: …]' suffix so it renders 6.0.0-beta5.2 • Windows like the original.",
+    "renderFields": "MEMBER_DETAIL_RENDER_FIELDS now includes hasMyTeamSpeak, myTeamSpeakId, myTeamSpeakAvatar, metaData and userTag so late clientinfo data rebuilds open details."
+  },
+  "geometry": {
+    "original": {
+      "banner": [574, 127, 255.4, 80],
+      "userTagCard": [574, 223, 255.4, 63],
+      "identifierLabel": [594, 252, 215.4, 26],
+      "identifierValue": [594, 256, 188.4, 18],
+      "copyButton": [787.4, 252, 22, 26],
+      "statusCard": [574, 302, 255.4, 93]
+    },
+    "web": {
+      "banner": [574, 127, 255, 80],
+      "userTagCard": [574, 223, 255, 63],
+      "identifierLabel": [594, 252, 215, 26],
+      "identifierValue": [594, 256, 188, 18],
+      "copyButton": [787, 252, 22, 26],
+      "statusCard": [574, 302, 255, 93]
+    },
+    "note": "Sub-pixel width differences come from DPR rounding; the layout flow and card surface now align."
+  },
+  "copyCheck": {
+    "buttonAriaLabel": "复制到剪贴板",
+    "clipboardAfterClick": "Brokeyuan@myteamspeak.com",
+    "copiedClassAfter80ms": true,
+    "copiedClassAfter500ms": false
+  },
+  "avatarCheck": {
+    "imageComplete": true,
+    "naturalSize": [320, 320],
+    "summaryAvatarRect": [594, 143, 55, 55],
+    "treeAvatar": {
+      "rowRect": [280, 364, 143.23, 40],
+      "imageRect": [300, 367.5, 33, 33],
+      "complete": true,
+      "naturalSize": [320, 320],
+      "evidence": "artifacts/ts6-tree-member-avatar-check-20261213.json"
+    },
+    "bannerBackgroundImage": "url(\"https://storage.googleapis.com/ts-sys-myts-avatars/54fe0c10-dbc3-46f5-8ce5-2bf373137f1f/1131736668\")",
+    "loadDelayNote": "The GCS image had not completed after 1.2s but was complete after 6s; no request failure was recorded."
+  },
+  "diff": {
+    "size": [1068, 653],
+    "method": "PIL max-channel diff over the same-identity pair; thresholds >0, >16 and >32",
+    "before": {
+      "full": { "anyDiffPct": 63.1544, "over16Pct": 34.4988, "over32Pct": 16.607, "meanAbs": 20.8996 },
+      "panel_559_119_295x403": { "anyDiffPct": 51.9598, "over16Pct": 48.933, "over32Pct": 39.2135, "meanAbs": 19.6203 }
+    },
+    "after": {
+      "full": { "anyDiffPct": 56.5807, "over16Pct": 26.7879, "over32Pct": 20.6795, "meanAbs": 16.2619 },
+      "panel_559_119_295x403": { "anyDiffPct": 19.9551, "over16Pct": 8.4447, "over32Pct": 6.3963, "meanAbs": 5.7604 },
+      "banner_574_127_255x80": { "anyDiffPct": 69.8365, "over16Pct": 10.7358, "over32Pct": 3.9434, "meanAbs": 4.9917 },
+      "userTagCard_574_223_255x63": { "anyDiffPct": 7.8099, "over16Pct": 6.1142, "over32Pct": 5.6484, "meanAbs": 6.6832 },
+      "statusCard_574_302_255x93": { "anyDiffPct": 6.5116, "over16Pct": 5.861, "over32Pct": 5.3676, "meanAbs": 4.9325 },
+      "groupCard_574_339_255x67": { "anyDiffPct": 5.9599, "over16Pct": 5.4058, "over32Pct": 4.8667, "meanAbs": 3.7057 },
+      "infoGrid_574_415_255x100": { "anyDiffPct": 14.2541, "over16Pct": 11.5371, "over32Pct": 10.1711, "meanAbs": 9.2045 }
+    },
+    "verdict": "The details panel improved from 51.96%/48.93% any/>16 to 19.96%/8.44%, and the tree row now shows the same 33px member avatar. The full page still fails F07 because the web shell, top bar, sidebar and middle tree differ from the native window; the details panel's remaining diff is mainly the photo banner's pixel resampling, the top-right edit/chat icon difference, and group icon glyphs."
+  },
+  "findings": [
+    "P2 2027 PID 66604 still runs the 2026-12-11 08:49 source snapshot and cannot show the new avatar/user-tag card until an allowed restart; this capture used a temporary new-dist server on 2055.",
+    "P2 The user tag is displayed from client_meta_data.tag gated by the server myTeamSpeak id; the native client's token signature verification is not implemented in the web server.",
+    "P3 The original showed '12 minutes ago' while the web refresh showed 'a minute ago'; duplicate-UID reconnects make client_lastconnected unstable. The detail card positions still align.",
+    "P3 The web selected member is a different connection with the same UID, so the native self edit pencil is replaced by a chat bubble. Treating same-UID/same-myTS connections as self would change edit semantics and is not done here.",
+    "P3 The detailed tree row now renders the same 33px avatar; the remaining middle-tree diff is layout/chrome rather than missing avatar content.",
+    "P3 Group icon glyphs (Channel Admin / Server Admin) still use the generic fallback and account for part of the group-card diff."
+  ],
+  "screenshots": {
+    "original": "artifacts/ts6-f07-avatar-user-tag-original-854-20261213.png",
+    "web": "artifacts/ts6-f07-avatar-user-tag-web-2055-20261213.png",
+    "over16": "artifacts/ts6-f07-avatar-user-tag-diff-over16-20261213.png",
+    "heat": "artifacts/ts6-f07-avatar-user-tag-diff-heat-20261213.png",
+    "diffJson": "artifacts/ts6-f07-avatar-user-tag-diff-20261213.json"
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1620/1620 pass, 0 fail",
+    "log": "artifacts/ts6-takeover10-full-test-20261213.log"
+  }
+}

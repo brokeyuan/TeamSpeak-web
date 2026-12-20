@@ -1,0 +1,105 @@
+{
+  "kind": "f08-native-dom-title-multiply-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [
+      982,
+      519
+    ],
+    "dpr": 1.5,
+    "theme": "light",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "before": {
+    "titleOver16": 3792,
+    "tree": {
+      "any": 5.4375,
+      "rawAny": 23.5355,
+      "over16": 3.4989,
+      "over32": 2.5549,
+      "meanAbs": 2.1515
+    },
+    "full": {
+      "any": 14.243,
+      "rawAny": 25.6362,
+      "over16": 7.3587,
+      "over32": 5.4342,
+      "meanAbs": 5.5333
+    }
+  },
+  "exhaustedCanvasLevers": {
+    "weights": "400 4145, 450 3792, 500 3833; 450 is best.",
+    "xPhase": "fillText x=0.3333 gave 4085; x=0 is best.",
+    "size": "Natural 1:1 display gave 4953; the 0.5px downscale is part of the canvas optimum.",
+    "filters": "contrast/brightness grid had no measurable effect on the 30-row raster."
+  },
+  "fix": {
+    "server": "POST /api/native/text with domText:true renders the title in the isolated CEF page on white with opacity:0.999 (grayscale) and the live text colour; returns blend:'multiply' and offsetY.",
+    "client": "public/js/native-title.js uses the captured PNG directly (no canvas round-trip), sets natural CSS width/height, and paints it with mix-blend-mode: multiply. CSS top is 0.3333px.",
+    "why": "White background multiplies to the web card unchanged; the grayscale glyph multiplies to nearly the native colour. Offline this matched the native title at over16=0, mean 2.42 (dy=1)."
+  },
+  "after": {
+    "titleOver16": 3429,
+    "tree": {
+      "any": 5.5,
+      "rawAny": 39.87,
+      "over16": 3.41,
+      "over32": 2.52,
+      "meanAbs": 2.15
+    },
+    "full": {
+      "any": 14.26,
+      "rawAny": 31.25,
+      "over16": 7.33,
+      "over32": 5.42,
+      "meanAbs": 5.53
+    },
+    "sidebar": {
+      "any": 20.508,
+      "over16": 13.7973
+    },
+    "detailsBody": {
+      "any": 11.1836,
+      "over16": 7.5719
+    },
+    "failedRegions": []
+  },
+  "delta": {
+    "titleOver16Pixels": -363,
+    "treeOver16Points": -0.0889,
+    "treeOver32Points": -0.0349,
+    "treeMeanAbs": -0.0015,
+    "fullOver16Points": -0.0287,
+    "rawAnyTradeoff": "tree rawAny 23.5355%->39.87%, full 25.6362%->31.25% because multiply introduces 1-2 unit differences across the whole text patch even where over16 is zero."
+  },
+  "remaining": {
+    "title": "3429 over16 remain; the remaining error is the multiply colour approximation (live colour T times card B / 255) and the DOM-vs-CEF glyph coverage.",
+    "other": "Header icon 1221, scrollbar edge 589. tree rawAny 39.87% is worse than the canvas baseline and is documented as a tradeoff."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1635/1635 pass, 0 fail (this tuning run)",
+    "typecheckLog": "artifacts/ts6-multiply-title-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-title-multiply-tune-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak PID 21992 connected to Primaryuan 9987 read-only",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-title-multiply-layout2-web-982-20261213.png",
+    "measure": "artifacts/ts6-f07-title-multiply-layout2-measure-20261213.json",
+    "gateJson": "artifacts/ts6-f07-title-multiply-layout2-gates-982-20261213.json"
+  },
+  "tuning": {
+    "colorCompensation": "Per-channel T'=T*255/B with B=(169,190,225) made title 3429->3502; reverted.",
+    "layoutPreservation": "Span layout stays 65x19.328 while the image keeps natural 65.333x20; title 3429 and rawAny 39.87 unchanged, so the rawAny increase is the multiply ±1 term, not row layout.",
+    "alignmentGrid": "Left -0.3333/-0.1667/0/+0.1667/+0.3333 = 3452/3429/3429/3429/4007; top 0.25/0.3333/0.4167 all 3429. Current left 0, top 0.3333 is optimal.",
+    "rawAny": "39.87% before and after tuning; no further worsening."
+  }
+}

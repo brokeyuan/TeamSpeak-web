@@ -1,0 +1,772 @@
+#settings-dialog .settings-content:has(> .ts-account-settings-view:not([hidden])) {
+  padding: 0;
+  overflow: hidden;
+}
+
+#settings-dialog .ts-account-settings-view {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  flex: 1 1 auto;
+  align-self: stretch;
+  flex-direction: column;
+  margin: 0;
+  background: var(--ts6-settings-bg);
+}
+
+#settings-dialog .ts-account-settings-view > .tsv-body {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 8px 20px 8px 20px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: auto;
+}
+
+#settings-dialog .ts-account-settings-view > .tsv-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+#settings-dialog .ts-account-settings-view .tsv-readability {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+#settings-dialog .ts-account-settings-view .ts-widget-wrapper {
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 8px 20px;
+  box-sizing: border-box;
+  background: var(--ts6-settings-surface);
+  border: 0;
+  border-radius: 15px;
+}
+
+#settings-dialog .ts-account-settings-view .ts-widget-section-header {
+  display: flex;
+  width: 100%;
+  height: 35px;
+  min-height: 35px;
+  align-items: normal;
+  margin: 4px 10px 4px 0;
+  padding: 0;
+  color: var(--ts6-settings-text);
+  font-weight: 450;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+#settings-dialog .ts-account-settings-view .ts-widget-section-header .title {
+  display: block;
+  margin: 0 0 16px;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 19px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-2fa-header {
+  margin-top: 20px;
+}
+
+#settings-dialog .ts-account-settings-view .ts-card {
+  color: var(--ts6-settings-text);
+  background: var(--ts6-settings-surface);
+  border: 0;
+  border-radius: 15px;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-2fa-card {
+  width: auto;
+  min-height: 56px;
+  margin: 0;
+  padding: 0;
+}
+
+#settings-dialog .ts-account-settings-view .ts-2fa-entries {
+  display: grid;
+  min-height: 56px;
+  grid-template-columns: minmax(0, 1fr) fit-content(50%);
+  column-gap: var(--tsv-padding-h, 10px);
+}
+
+#settings-dialog .ts-account-settings-view .ts-2fa-entry {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding-block: var(--tsv-padding-v, 4px);
+  box-sizing: border-box;
+  align-items: start;
+  row-gap: var(--tsv-padding-v-small, 4px);
+}
+
+#settings-dialog .ts-account-settings-view .ts-2fa-entry__title {
+  grid-area: 1 / 1;
+  max-width: 32ch;
+  color: var(--ts6-settings-text);
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+#settings-dialog .ts-account-settings-view .ts-2fa-entry__info {
+  grid-area: 2 / 1;
+  color: var(--ts6-settings-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+#settings-dialog .ts-account-settings-view .ts-2fa-entry__action {
+  display: flex;
+  height: 1lh;
+  align-items: center;
+  grid-area: 1 / 2;
+  justify-content: flex-end;
+}
+
+#settings-dialog .ts-account-settings-view .tsv-button {
+  color: var(--ts6-settings-text);
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#settings-dialog .ts-account-settings-view .tsv-button-small {
+  display: flex;
+  width: 54px;
+  min-width: 54px;
+  max-width: 54px;
+  height: 30px;
+  min-height: 26px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 14px;
+  box-sizing: border-box;
+  background: transparent;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 18px;
+}
+
+#settings-dialog .ts-account-settings-view .tsv-button-small .tsv-button-content {
+  height: 100%;
+  justify-content: center;
+  line-height: 26px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#settings-dialog .ts-account-settings-view .tsv-button-filled.tsv-is-constructive {
+  color: var(--ts6-settings-text);
+  background: color-mix(in srgb, var(--tsv-accept-color, #05b147) 82%, transparent);
+}
+
+#settings-dialog .ts-account-settings-view .tsv-button-small:hover {
+  background: color-mix(in srgb, var(--tsv-accept-color, #05b147) 92%, transparent);
+}
+
+#settings-dialog .ts-account-settings-view .ts-sign-in-card-root {
+  width: 100%;
+  min-height: 215px;
+  margin: 12px 0 0;
+  padding: 8px 20px;
+  box-sizing: border-box;
+}
+
+#settings-dialog .ts-account-settings-view .ts-sign-in-title {
+  display: block;
+  height: 25.6667px;
+  margin: 0;
+  color: var(--ts6-settings-tint);
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 19px;
+}
+
+#settings-dialog .ts-account-settings-view .ts-sign-in-title-logo {
+  display: inline-block;
+  width: 76px;
+  height: 18px;
+  margin-left: 3px;
+  vertical-align: 4px;
+  color: currentColor;
+}
+
+#settings-dialog .ts-account-settings-view .ts-sign-in-card {
+  display: flex;
+  width: 100%;
+  height: 56px;
+  flex-direction: row;
+  align-items: center;
+  margin: 0 0 16px;
+}
+
+#settings-dialog .ts-account-settings-view .ts-sign-in-card-inner {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+#settings-dialog .ts-account-settings-view .ts-text-input-box {
+  position: relative;
+  width: 100%;
+  min-height: 26px;
+}
+
+#settings-dialog .ts-account-settings-view .ts-text-input-box-inner {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#settings-dialog .ts-account-settings-view .ts-sign-in-card-email {
+  margin-bottom: 4px;
+}
+
+#settings-dialog .ts-account-settings-view .ts-input-wrapper {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 26px;
+}
+
+#settings-dialog .ts-account-settings-view .ts-input {
+  width: 100%;
+  height: 26px;
+  min-height: 26px;
+  padding: 0 var(--tsv-padding-v-small, 4px);
+  box-sizing: border-box;
+  color: var(--ts6-settings-text);
+  background: var(--ts6-settings-bg);
+  border: 1.5px solid transparent;
+  border-radius: 5px;
+  outline: none;
+  font: 400 14px / normal var(--font);
+}
+
+#settings-dialog .ts-account-settings-view .ts-text-input-box-inner.showVisibleToggle .ts-input {
+  padding-right: 32px;
+}
+
+#settings-dialog .ts-account-settings-view .ts-input:hover {
+  border-color: var(--ts6-settings-tint);
+}
+
+#settings-dialog .ts-account-settings-view .ts-input:focus {
+  border-color: var(--ts6-settings-tint);
+  outline: none;
+}
+
+#settings-dialog .ts-account-settings-view .ts-text-input-box-inner.hideDelete .ts-text-input-box-delete,
+#settings-dialog .ts-account-settings-view .ts-text-input-box-inner.hideDisclosure .ts-text-input-box-accept,
+#settings-dialog .ts-account-settings-view .ts-text-input-box-inner.hideReveal .ts-text-input-box-reveal {
+  display: none;
+}
+
+#settings-dialog .ts-account-settings-view .ts-text-input-box-accept,
+#settings-dialog .ts-account-settings-view .ts-text-input-box-delete {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  width: 26px;
+  align-items: center;
+  justify-content: center;
+  color: var(--ts6-settings-tint);
+  cursor: pointer;
+}
+
+#settings-dialog .ts-account-settings-view .ts-text-input-box-accept {
+  right: var(--tsv-padding-h-small, 10px);
+}
+
+#settings-dialog .ts-account-settings-view .ts-text-input-box-delete {
+  right: var(--tsv-padding-h-small, 10px);
+}
+
+#settings-dialog .ts-account-settings-view .ts-text-input-box-accept svg,
+#settings-dialog .ts-account-settings-view .ts-text-input-box-delete svg {
+  width: 22px;
+  height: 22px;
+}
+
+#settings-dialog .ts-account-settings-view .ts-text-input-box-reveal {
+  position: absolute;
+  top: 0;
+  right: var(--tsv-padding-h-small, 10px);
+  display: flex;
+  width: 30px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--ts6-settings-tint);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+#settings-dialog .ts-account-settings-view .ts-text-input-box-reveal svg {
+  display: flex;
+  width: 22px;
+  height: 22px;
+}
+
+#settings-dialog .ts-account-settings-view .tsv-button-hero {
+  display: flex;
+  width: fit-content;
+  min-width: 0;
+  height: var(--tsv-row-height-large, 38px);
+  min-height: var(--tsv-row-height-large, 38px);
+  align-items: center;
+  justify-content: center;
+  margin: 0 var(--tsv-padding-h-small, 10px);
+  padding: 0 calc(var(--tsv-padding-h-large, 16px) + var(--tsv-padding-h, 16px));
+  box-sizing: border-box;
+  color: var(--tsv-font-color, var(--ts6-settings-text));
+  background: var(--hero-button-background, linear-gradient(-45deg, #25eb93 1%, #1c82cc 100%));
+  border: var(--hero-button-border, .5px solid #25eb93);
+  border-radius: var(--tsv-border-radius, 4px);
+  font-size: var(--tsv-font-size-large, 15px);
+  font-weight: 500;
+  line-height: normal;
+  animation: pulse 2s infinite;
+}
+
+#settings-dialog .ts-account-settings-view .tsv-button-hero.disabled,
+#settings-dialog .ts-account-settings-view .tsv-button-hero:disabled {
+  animation: none;
+  opacity: 0.5;
+  cursor: default;
+}
+
+#settings-dialog .ts-account-settings-view .tsv-button-hero:not(.disabled):not(:disabled):hover {
+  filter: brightness(1.05);
+}
+
+#settings-dialog .ts-account-settings-view .ts-text-input-box-warning {
+  display: flex;
+  height: 0;
+  align-items: center;
+  color: #db5959;
+  font-size: 12px;
+  line-height: normal;
+  text-align: left;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+#settings-dialog .ts-account-settings-view .ts-text-input-box-warning-icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  margin-right: 8px;
+}
+
+#settings-dialog .ts-account-settings-view .ts-text-input-box-warning span {
+  overflow-wrap: break-word;
+}
+
+#settings-dialog .ts-account-settings-view .ts-text-input-box.warning .ts-text-input-box-warning {
+  height: auto;
+  margin: 5px 0;
+  visibility: visible;
+  opacity: 1;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-status {
+  margin: -8px 0 8px;
+  color: var(--ts6-settings-danger);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+#settings-dialog .ts-account-settings-view .ts-subtitle {
+  margin-top: 8px;
+  color: var(--ts6-settings-muted);
+  font-size: 13px;
+  line-height: normal;
+}
+
+#settings-dialog .ts-account-settings-view .ts-subtitle p {
+  margin: 8px 0 0;
+}
+
+#settings-dialog .ts-account-settings-view .ts-subtitle p:first-child {
+  margin-top: 0;
+}
+
+#settings-dialog .ts-account-settings-view .ts-subtitle a {
+  color: var(--tsv-link-color, #22658f);
+  text-decoration: none;
+}
+
+#settings-dialog .ts-account-settings-view .ts-subtitle a:hover {
+  text-decoration: underline;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-mobile .ts-card {
+  min-height: 18px;
+}
+
+#settings-dialog .ts-account-settings-view .ts-qr-code {
+  display: flex;
+  justify-content: center;
+  color: var(--ts6-settings-muted);
+}
+
+#settings-dialog .ts-account-settings-view .ts-qr-code p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-badges-card {
+  min-height: 64px;
+}
+
+#settings-dialog .ts-account-settings-view .ts-account-settings-badges-nologin {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--ts6-settings-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+#settings-dialog .ts-account-settings-view .tsv-icon-item-empty {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  color: var(--ts6-settings-text);
+}
+
+#settings-dialog .ts-account-settings-view .tsv-server-info-footer {
+  min-height: 18px;
+}
+
+#settings-dialog .ts-account-settings-view button:focus-visible,
+#settings-dialog .ts-account-settings-view input:focus-visible,
+#settings-dialog .ts-account-settings-view a:focus-visible {
+  outline: 2px solid var(--ts6-settings-tint);
+  outline-offset: 1px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-card {
+  display: grid;
+  width: 100%;
+  min-height: 116px;
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  gap: 10px;
+  border: 1px solid color-mix(in srgb, var(--ts6-settings-muted) 24%, transparent);
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-card[hidden] {
+  display: none;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-heading {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-heading > div {
+  min-width: 0;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-heading strong {
+  display: block;
+  color: var(--ts6-settings-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-heading p {
+  margin: 3px 0 0;
+  color: var(--ts6-settings-muted);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-status {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  color: var(--ts6-settings-text);
+  background: color-mix(in srgb, var(--ts6-settings-tint) 16%, transparent);
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-drop {
+  display: flex;
+  min-width: 0;
+  min-height: 76px;
+  align-items: center;
+  padding: 5px 10px;
+  color: var(--ts6-settings-text);
+  background: color-mix(in srgb, var(--ts6-settings-bg) 72%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--ts6-settings-muted) 48%, transparent);
+  border-radius: 12px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-drop:hover,
+#settings-dialog .ts-account-settings-view .settings-account-avatar-drop:focus-visible {
+  background: color-mix(in srgb, var(--ts6-settings-tint) 10%, var(--ts6-settings-bg));
+  border-color: var(--ts6-settings-tint);
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-drop.is-drag-active {
+  background: color-mix(in srgb, var(--tsv-accept-color, #05b147) 12%, var(--ts6-settings-bg));
+  border-color: var(--tsv-accept-color, #05b147);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tsv-accept-color, #05b147) 42%, transparent);
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-drop:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-preview {
+  position: relative;
+  display: flex;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--ts6-settings-muted);
+  background: color-mix(in srgb, var(--ts6-settings-tint) 12%, transparent);
+  border-radius: 12px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-preview img[hidden],
+#settings-dialog .ts-account-settings-view .settings-account-avatar-placeholder[hidden] {
+  display: none;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-placeholder {
+  width: 30px;
+  height: 30px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-drop-copy {
+  display: grid;
+  min-width: 0;
+  margin-left: 10px;
+  gap: 2px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-drop-copy strong {
+  overflow: hidden;
+  color: var(--ts6-settings-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-drop-copy span {
+  overflow: hidden;
+  color: var(--ts6-settings-muted);
+  font-size: 12px;
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-actions .tsv-button-small {
+  width: auto;
+  min-width: 82px;
+  max-width: none;
+  padding-inline: 12px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-delete {
+  color: var(--ts6-settings-danger);
+  border: 1px solid color-mix(in srgb, var(--ts6-settings-danger) 52%, transparent);
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-delete:hover {
+  color: var(--ts6-settings-danger);
+  background: color-mix(in srgb, var(--ts6-settings-danger) 10%, transparent);
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-progress {
+  display: grid;
+  gap: 4px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-progress[hidden] {
+  display: none;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ts6-settings-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-progress progress {
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  accent-color: var(--tsv-accept-color, #05b147);
+  background: color-mix(in srgb, var(--ts6-settings-muted) 18%, transparent);
+  border: 0;
+  border-radius: 999px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-progress progress::-webkit-progress-bar {
+  background: color-mix(in srgb, var(--ts6-settings-muted) 18%, transparent);
+  border-radius: 999px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-progress progress::-webkit-progress-value {
+  background: var(--tsv-accept-color, #05b147);
+  border-radius: 999px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-message {
+  margin: 0;
+  color: var(--tsv-accept-light-color, var(--tsv-accept-color, #05b147));
+  font-size: 12px;
+  line-height: 17px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-message.is-error {
+  color: var(--tsv-error-light-color, var(--ts6-settings-danger));
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  color: var(--ts6-settings-danger);
+  background: color-mix(in srgb, var(--ts6-settings-danger) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ts6-settings-danger) 28%, transparent);
+  border-radius: 10px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-confirm[hidden] {
+  display: none;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-confirm p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+#settings-dialog .ts-account-settings-view .settings-account-avatar-confirm-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+@media (max-width: 720px) {
+  #settings-dialog .ts-account-settings-view > .tsv-body {
+    padding-right: 8px;
+  }
+
+  #settings-dialog .ts-account-settings-view .ts-widget-wrapper,
+  #settings-dialog .ts-account-settings-view .ts-sign-in-card-root {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  #settings-dialog .ts-account-settings-view .ts-sign-in-card {
+    height: auto;
+    min-height: 86px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #settings-dialog .ts-account-settings-view .tsv-button-hero {
+    width: 100%;
+    margin: 4px 0 0;
+  }
+
+  #settings-dialog .ts-account-settings-view .settings-account-avatar-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #settings-dialog .ts-account-settings-view .settings-account-avatar-actions {
+    justify-content: stretch;
+  }
+
+  #settings-dialog .ts-account-settings-view .settings-account-avatar-actions .tsv-button-small {
+    flex: 1 1 0;
+  }
+
+  #settings-dialog .ts-account-settings-view .settings-account-avatar-confirm {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  #settings-dialog .ts-account-settings-view .settings-account-avatar-confirm-actions .tsv-button-small {
+    flex: 1 1 0;
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "kind": "tooltip-and-matrix-evidence",
+  "date": "2026-12-12",
+  "viewport": {
+    "width": 854,
+    "height": 522,
+    "deviceScaleFactor": 1.25
+  },
+  "originalRestore": {
+    "pid": 33312,
+    "cdp": "http://127.0.0.1:39728",
+    "routeStartup": "/connection8/server2?mode=,Info",
+    "connectedTo": "TS6 Parity VM"
+  },
+  "tooltip": {
+    "original": {
+      "shownAfterMs": 439,
+      "shown": {
+        "found": true,
+        "ariaHidden": "false",
+        "placement": "top",
+        "describedBy": "popper_baveeva3_km1mh6",
+        "target": {
+          "tag": "SPAN",
+          "className": "v-popper--has-tooltip",
+          "rect": [
+            576.26,
+            478.6,
+            250.86,
+            17.6
+          ],
+          "padding": "0px",
+          "borderRadius": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(68, 93, 119)",
+          "fontSize": "13px",
+          "lineHeight": "normal",
+          "whiteSpace": "normal",
+          "position": "static",
+          "transform": "none",
+          "zIndex": "auto",
+          "distance": null
+        },
+        "popper": {
+          "tag": "DIV",
+          "className": "v-popper__popper v-popper--theme-tooltip ts-tooltip v-popper__popper--shown v-popper__popper--show-from",
+          "rect": [
+            642,
+            428,
+            119.03,
+            46.4
+          ],
+          "padding": "0px",
+          "borderRadius": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(26, 26, 26)",
+          "fontSize": "15px",
+          "lineHeight": "normal",
+          "whiteSpace": "pre-line",
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, 642, 428)",
+          "zIndex": "1000001",
+          "distance": null
+        },
+        "chain": [
+          {
+            "tag": "DIV",
+            "className": "v-popper__popper v-popper--theme-tooltip ts-tooltip v-popper__popper--shown v-popper__popper--show-from"
+          },
+          {
+            "tag": "DIV",
+            "className": "v-popper__backdrop"
+          }
+        ],
+        "inner": {
+          "tag": "DIV",
+          "className": "v-popper__inner",
+          "rect": [
+            642,
+            428,
+            119.03,
+            46.4
+          ],
+          "padding": "4px 10px",
+          "borderRadius": "4px",
+          "background": "rgb(201, 217, 229)",
+          "color": "rgb(68, 93, 119)",
+          "fontSize": "13px",
+          "lineHeight": "normal",
+          "whiteSpace": "pre-line",
+          "position": "static",
+          "transform": "none",
+          "zIndex": "auto",
+          "distance": null
+        },
+        "arrow": {
+          "tag": "DIV",
+          "className": "v-popper__arrow-inner",
+          "rect": [
+            696.51,
+            474.6,
+            9.6,
+            4.8
+          ],
+          "padding": "0px",
+          "borderRadius": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(26, 26, 26)",
+          "fontSize": "15px",
+          "lineHeight": "normal",
+          "whiteSpace": "pre-line",
+          "position": "absolute",
+          "transform": "none",
+          "zIndex": "1",
+          "distance": null
+        },
+        "html": "<div id=\"popper_baveeva3_km1mh6\" aria-hidden=\"false\" data-popper-placement=\"top\" class=\"v-popper__popper v-popper--theme-tooltip ts-tooltip v-popper__popper--shown v-popper__popper--show-from\" style=\"position: absolute; transform: translate3d(642px, 428px, 0px);\"><div class=\"v-popper__backdrop\"></div><div class=\"v-popper__wrapper\"><div class=\"v-popper__inner\"><div><div>客户端 ID：5280\n数据库 ID：3</div></div><!----></div><div class=\"v-popper__arrow-container\" style=\"left: 0px;\"><div class=\"v-popper__arrow-outer\"></div><div class=\"v-popper__arrow-inner\"></div></div></div></div>"
+      },
+      "hiddenAfterMs": 3,
+      "hidden": {
+        "found": false,
+        "ariaHidden": null,
+        "placement": null,
+        "describedBy": "popper_baveeva3_km1mh6",
+        "target": {
+          "tag": "SPAN",
+          "className": "",
+          "rect": [
+            576.26,
+            478.6,
+            250.86,
+            17.6
+          ],
+          "padding": "0px",
+          "borderRadius": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(68, 93, 119)",
+          "fontSize": "13px",
+          "lineHeight": "normal",
+          "whiteSpace": "normal",
+          "position": "static",
+          "transform": "none",
+          "zIndex": "auto",
+          "distance": null
+        },
+        "popper": null,
+        "chain": [],
+        "inner": null,
+        "arrow": null,
+        "html": null
+      }
+    },
+    "web": {
+      "shownAfterMs": 538,
+      "shown": {
+        "found": true,
+        "ariaHidden": "false",
+        "placement": "top",
+        "describedBy": "ts-details-tooltip-iz4nu2t1yu",
+        "target": {
+          "tag": "SPAN",
+          "className": "",
+          "rect": [
+            587.22,
+            439,
+            238.56,
+            18
+          ],
+          "padding": "0px",
+          "borderRadius": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(68, 93, 119)",
+          "fontSize": "13px",
+          "lineHeight": "normal",
+          "whiteSpace": "normal",
+          "position": "static",
+          "transform": "none",
+          "zIndex": "auto",
+          "distance": null
+        },
+        "popper": {
+          "tag": "DIV",
+          "className": "ts-details__tooltip-popper v-popper__popper v-popper--theme-tooltip ts-tooltip v-popper__popper--shown v-popper__popper--show-from",
+          "rect": [
+            646.98,
+            387.59,
+            119.03,
+            46.41
+          ],
+          "padding": "0px",
+          "borderRadius": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(26, 26, 26)",
+          "fontSize": "15px",
+          "lineHeight": "normal",
+          "whiteSpace": "pre-line",
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, 646.984, 387.594)",
+          "zIndex": "1000001",
+          "distance": null
+        },
+        "chain": [
+          {
+            "tag": "DIV",
+            "className": "ts-details__tooltip-popper v-popper__popper v-popper--theme-tooltip ts-tooltip v-popper__popper--shown v-popper__popper--show-from"
+          },
+          {
+            "tag": "DIV",
+            "className": "v-popper__backdrop"
+          }
+        ],
+        "inner": {
+          "tag": "DIV",
+          "className": "v-popper__inner",
+          "rect": [
+            646.98,
+            387.59,
+            119.03,
+            46.41
+          ],
+          "padding": "4px 10px",
+          "borderRadius": "4px",
+          "background": "rgb(201, 217, 229)",
+          "color": "rgb(68, 93, 119)",
+          "fontSize": "13px",
+          "lineHeight": "19.2px",
+          "whiteSpace": "pre-line",
+          "position": "static",
+          "transform": "none",
+          "zIndex": "auto",
+          "distance": null
+        },
+        "arrow": {
+          "tag": "DIV",
+          "className": "v-popper__arrow-inner",
+          "rect": [
+            701.5,
+            434,
+            10,
+            5
+          ],
+          "padding": "0px",
+          "borderRadius": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(26, 26, 26)",
+          "fontSize": "15px",
+          "lineHeight": "normal",
+          "whiteSpace": "pre-line",
+          "position": "absolute",
+          "transform": "none",
+          "zIndex": "1",
+          "distance": null
+        },
+        "html": "<div class=\"ts-details__tooltip-popper v-popper__popper v-popper--theme-tooltip ts-tooltip v-popper__popper--shown v-popper__popper--show-from\" id=\"ts-details-tooltip-iz4nu2t1yu\" aria-hidden=\"false\" data-side=\"top\" data-popper-placement=\"top\" style=\"position: absolute; transform: translate3d(646.984px, 387.594px, 0px); --tooltip-arrow-center: 59.515625px;\"><div class=\"v-popper__backdrop\"></div><div class=\"v-popper__wrapper\"><div class=\"v-popper__inner\"><div><div>客户端 ID：5305\n数据库 ID：2731</div></div></div><div class=\"v-popper__arrow-container\"><div class=\"v-popper__arrow-outer\"></div><div class=\"v-popper__arrow-inner\"></div></div></div></div>"
+      },
+      "hiddenAfterMs": 214,
+      "hidden": {
+        "found": false,
+        "ariaHidden": null,
+        "placement": null,
+        "describedBy": null,
+        "target": {
+          "tag": "SPAN",
+          "className": "",
+          "rect": [
+            587.22,
+            439,
+            238.56,
+            18
+          ],
+          "padding": "0px",
+          "borderRadius": "0px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(68, 93, 119)",
+          "fontSize": "13px",
+          "lineHeight": "normal",
+          "whiteSpace": "normal",
+          "position": "static",
+          "transform": "none",
+          "zIndex": "auto",
+          "distance": null
+        },
+        "popper": null,
+        "chain": [],
+        "inner": null,
+        "arrow": null,
+        "html": null
+      }
+    },
+    "match": {
+      "hierarchy": "v-popper__popper > v-popper__backdrop + v-popper__wrapper > v-popper__inner + v-popper__arrow-container{outer,inner}",
+      "size": [
+        119.03,
+        46.41
+      ],
+      "inner": "padding 4px 10px; radius 4px; background rgb(201,217,229); color rgb(68,93,119); font-size 13px",
+      "placement": "top"
+    },
+    "deltas": [
+      "Popper root font-size was 16px in web vs 15px in original; web CSS now sets --tsv-font-size (15px).",
+      "Web arrow is 10x5 CSS px vs original 9.6x4.8.",
+      "Web target gap is 5px vs original ~4.2px in this state.",
+      "Stable hover shows in 372ms in web (350ms configured) and 441ms in original; the parity capture measured 843ms because the pointer was moved immediately after scrollIntoView.",
+      "Web hide fades over 150ms; original removes/aria-hides within a frame.",
+      "memberDetailsNeedRender() now skips full details rebuilds for talking/unread-only clientUpdated frames, so hover no longer replaces the tooltip target."
+    ],
+    "screenshots": [
+      "artifacts/ts6-tooltip-original-854-20261212.png",
+      "artifacts/ts6-tooltip-web-854-20261212.png"
+    ],
+    "stableHover": {
+      "shownAtMs": 372,
+      "replacementsDuringHover": 0,
+      "uidStillConnected": true,
+      "note": "After moving the pointer away for 600ms, hovering the UID span shows the tooltip in 372ms with no details DOM replacement."
+    },
+    "renderFilter": {
+      "fields": "MEMBER_DETAIL_RENDER_FIELDS",
+      "behavior": "skip setWorkspaceItem when only talking/unread/meta fields changed",
+      "test": "scripts/client-details-status.node-test.mjs"
+    },
+    "dismissal": {
+      "escape": true,
+      "pointerdown": true,
+      "scroll": true,
+      "resize": true,
+      "shownAtMs": 375,
+      "note": "Measured on 2044 member details. Scroll dismissal used a 854x380 viewport where the panel overflows (scrollHeight 364 > clientHeight 261)."
+    },
+    "implementation": {
+      "showDelay": "350ms (TOOLTIP_SHOW_DELAY_MS)",
+      "hide": "immediate aria-hidden plus a 150ms fade",
+      "dismissal": "mouseleave, focusout/blur, Escape, outside pointerdown, scroll, resize",
+      "renderFilter": "MEMBER_DETAIL_RENDER_FIELDS keeps tooltip targets stable across talking/unread clientUpdated frames"
+    },
+    "classes": "Both poppers carry v-popper__popper v-popper--theme-tooltip ts-tooltip v-popper__popper--shown v-popper__popper--show-from while visible."
+  },
+  "matrix": {
+    "artifact": "artifacts/ts6-member-state-live-2044-takeover6-zh.json",
+    "passed": true,
+    "themePassed": true,
+    "writableStatesPassed": true,
+    "writableTransitionCount": 8,
+    "parityFailureCount": 0,
+    "blockers": [
+      {
+        "code": "priority-speaker-no-writable-entry",
+        "writableEntryAvailable": false,
+        "reason": "Neither the web protocol nor the original TS6 client UI exposes a writable Priority Speaker command. ServerQuery clientupdate cannot update another online client.",
+        "observedState": {
+          "isPrioritySpeaker": false
+        }
+      }
+    ],
+    "blockingBlockers": [],
+    "transitions": 9,
+    "pageErrors": [],
+    "consoleErrors": [],
+    "cleanup": {
+      "originalClient": {
+        "attempted": true,
+        "startup": {
+          "appAvailable": true,
+          "appTheme": "light",
+          "bodyTheme": "light",
+          "bodyBackgroundColor": "rgb(245, 245, 245)",
+          "route": "/connection8/server2?mode=,Info",
+          "theme": "light",
+          "themeSource": "main.__vue__.currentTheme"
+        },
+        "themeSwitch": {
+          "requestedTheme": "light",
+          "source": "main.__vue__.currentTheme",
+          "before": {
+            "appAvailable": true,
+            "appTheme": "light",
+            "bodyTheme": "light",
+            "bodyBackgroundColor": "rgb(245, 245, 245)",
+            "route": "/connection8/client5302:UVmi7zjyI9w4kbfhMm5Nvyaa83E=",
+            "theme": "light",
+            "themeSource": "main.__vue__.currentTheme"
+          },
+          "routeNavigation": null,
+          "routeRestore": null,
+          "switched": false,
+          "after": {
+            "appAvailable": true,
+            "appTheme": "light",
+            "bodyTheme": "light",
+            "bodyBackgroundColor": "rgb(245, 245, 245)",
+            "route": "/connection8/client5302:UVmi7zjyI9w4kbfhMm5Nvyaa83E=",
+            "theme": "light",
+            "themeSource": "main.__vue__.currentTheme"
+          }
+        },
+        "routeRestore": {
+          "description": "startup route",
+          "route": "/connection8/server2?mode=,Info",
+          "reached": true
+        },
+        "restored": true,
+        "after": {
+          "appAvailable": true,
+          "appTheme": "light",
+          "bodyTheme": "light",
+          "bodyBackgroundColor": "rgb(245, 245, 245)",
+          "route": "/connection8/server2?mode=,Info",
+          "theme": "light",
+          "themeSource": "main.__vue__.currentTheme"
+        }
+      },
+      "querySession": {
+        "closed": true,
+        "resetCount": 2
+      }
+    },
+    "decision": "priority-speaker-no-writable-entry is recorded as a waived blocker and no longer prevents passed (user decision 2026-12-12).",
+    "strictGate": "writableStatesPassed now requires every writable transition to be captured on the original, diff.available, expectedKindsPresentInOriginal, equal status counts and equal status kinds. The takeover6 run reports 8 writable transitions and 0 parity failures."
+  }
+}

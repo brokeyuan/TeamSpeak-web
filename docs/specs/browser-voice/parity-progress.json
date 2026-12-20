@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-12-14T02:46:45+08:00",
+  "baseline": {
+    "msi": "teamspeak-client.msi",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "mainJs": "html/client_ui/main.js",
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537"
+  },
+  "inputCsvSha256": {
+    "components": "0b1ccfc46f4c92e8f4017a88af0a68ca7c3673c586f1cded36fc23f7a6ae1b11",
+    "nativeApi": "aa48fd54be051987ac622b165d56e85419d4bd1b5fbab3b41669a2e520fda905"
+  },
+  "components": {
+    "sourceRows": 814,
+    "canonicalIds": 413,
+    "canonicalEvaluableIds": 331,
+    "canonicalExcludedIds": 82,
+    "broadMappedRows": 430,
+    "broadMappedCanonicalIds": 192,
+    "definitionRows": 217,
+    "broadMappedDefinitionRows": 101,
+    "strictEvidenceCanonicalIds": 13
+  },
+  "nativeApi": {
+    "sourceRows": 338,
+    "canonicalIds": 338,
+    "canonicalEvaluableIds": 308,
+    "canonicalExcludedIds": 30,
+    "broadMappedRows": 103,
+    "strictEvidenceRows": 0
+  },
+  "assets": {
+    "sourceRows": 834,
+    "weakLocatedRows": 499,
+    "exactLocatedRows": 471,
+    "exactLocatedAndStaticallyReferencedRows": 77
+  },
+  "sourceMappingEstimate": {
+    "kind": "equal-weight engineering estimate, not an acceptance percentage",
+    "dimensions": [
+      {
+        "name": "mapped component source rows",
+        "numerator": 430,
+        "denominator": 814,
+        "percent": 52.83
+      },
+      {
+        "name": "mapped canonical components",
+        "numerator": 192,
+        "denominator": 413,
+        "percent": 46.49
+      },
+      {
+        "name": "mapped component definitions",
+        "numerator": 101,
+        "denominator": 217,
+        "percent": 46.54
+      },
+      {
+        "name": "mapped native API rows",
+        "numerator": 103,
+        "denominator": 338,
+        "percent": 30.47
+      },
+      {
+        "name": "exactly located assets",
+        "numerator": 471,
+        "denominator": 834,
+        "percent": 56.47
+      }
+    ],
+    "exactAssetAveragePercent": 46.56,
+    "weakAssetRangePercent": {
+      "minimum": 46.56,
+      "maximum": 47.23
+    }
+  },
+  "strictEvidence": {
+    "componentCanonicalIds": {
+      "passed": 13,
+      "total": 413
+    },
+    "nativeApiRows": {
+      "passed": 0,
+      "total": 338
+    }
+  },
+  "formalParityGates": {
+    "passed": 0,
+    "total": 6,
+    "gates": {
+      "FP-1": "not-passed",
+      "FP-2": "not-passed",
+      "FP-3": "not-passed",
+      "FP-4": "not-passed",
+      "FP-5": "not-passed",
+      "FP-6": "not-passed"
+    }
+  },
+  "knownVisualExactPercent": {
+    "appearanceSettingsDark": 72.09,
+    "appearanceSettingsLight": 79.46,
+    "note": "Exact RGB match for the measured clipped settings panel; this is not whole-client FP-2 completion."
+  },
+  "reproduction": {
+    "command": "node scripts/generate-ts6-parity-inventory.mjs",
+    "canonicalFields": "canonicalParity.components and canonicalParity.nativeApi",
+    "hashFields": "inputCsvSha256, hashes.msiSha256, and hashes.mainJsSha256",
+    "rule": "只复制来源行数、canonical 可判定与排除分母及输入哈希，不把宽泛映射、排除项或结构对应计入 strictEvidence.passed。"
+  },
+  "interpretation": "There is no single defensible overall completion percentage yet. Source mapping, exact asset reuse, formal parity gates, and full-state visual evidence have different denominators. The 46.56-47.23 percent estimate answers engineering source coverage only."
+}

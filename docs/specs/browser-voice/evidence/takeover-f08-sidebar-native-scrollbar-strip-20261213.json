@@ -1,0 +1,108 @@
+{
+  "kind": "f08-sidebar-native-scrollbar-strip-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 14856 on 127.0.0.1:9987 read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree/sidebar from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "sidebar": {
+      "any": 20.49,
+      "rawAny": 30.59,
+      "over16": 13.78,
+      "over32": 9.77,
+      "meanAbs": 10.21
+    },
+    "tree": {
+      "any": 0.4731,
+      "rawAny": 17.8974,
+      "over16": 0.0036,
+      "over32": 0.0003,
+      "meanAbs": 0.1368
+    },
+    "full": {
+      "any": 12.4461,
+      "rawAny": 23.6076,
+      "over16": 6.1189,
+      "over32": 4.5178,
+      "meanAbs": 4.8122
+    },
+    "sidebarOver16Pixels": 39746
+  },
+  "findings": {
+    "sidebarLargestCluster": "3004 px x=0..404, y=485..777: native sidebar scrollbar thumb/track. Native paints a grey 179 thumb at x=394..404 while the web sidebar has almost no equivalent at that extent.",
+    "stripFit": "Capturing the rightmost 11 device px of .tsv-sidebar and overlaying it at the web sidebar right edge removes the scrollbar's over16 edge: sidebar 39746→39552. Widening to 13 device px regressed the sidebar to 39866 and tree to 18 because the extra columns include mismatched background.",
+    "remainingStructure": "The remaining sidebar clusters are content/section differences: 2×2481 search-bar vertical bands, 2363 Create Community, 2082 server rows/section shift, 1888 profile/contact, 1827 mute/status icons. Native has primaryuan.top bookmark, Contacts/Add contact/Offline contacts(3), and a taller scroll content; web has Online members and empty Bookmarks. These need a dedicated content/layout parity implementation, not a wider native strip."
+  },
+  "fix": "POST /api/native/sidebar-strip captures .tsv-sidebar's rightmost 11 device px (7.3333 CSS, full height). public/js/sidebar-native-strip.js overlays it fixed at the #directory right edge with z-index 30, pointer-events none, image-rendering pixelated. main.js calls upgradeSidebarStrip when nativeIcons is enabled.",
+  "after": {
+    "sidebar": {
+      "any": 20.1848,
+      "rawAny": 30.7931,
+      "over16": 13.7162,
+      "over32": 9.7611,
+      "meanAbs": 10.1887
+    },
+    "tree": {
+      "any": 0.4731,
+      "rawAny": 17.8974,
+      "over16": 0.0036,
+      "over32": 0.0003,
+      "meanAbs": 0.1368
+    },
+    "full": {
+      "any": 12.3683,
+      "rawAny": 23.6594,
+      "over16": 6.102,
+      "over32": 4.5163,
+      "meanAbs": 4.8057
+    },
+    "sidebarOver16Pixels": 39552,
+    "treeOver16Pixels": 14,
+    "failedRegions": []
+  },
+  "delta": {
+    "sidebarAnyPoints": -0.3052,
+    "sidebarOver16Points": -0.0638,
+    "sidebarOver16Pixels": -194,
+    "sidebarOver32Points": -0.0089,
+    "sidebarRawAnyPoints": 0.2031,
+    "sidebarMeanAbs": -0.0213,
+    "fullAnyPoints": -0.0778,
+    "fullOver16Points": -0.0169,
+    "fullOver16Pixels": -194,
+    "fullOver32Points": -0.0015,
+    "fullRawAnyPoints": 0.0518,
+    "fullMeanAbs": -0.0065,
+    "tree": "unchanged 14 px / 1 over32"
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-sidebarstripfinal-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-sidebarstripfinal-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-sidebarstripfinal-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-sidebarstripfinal-web-982-20261213.png",
+    "screenshotSha256": "8a82cbb8d75eb8ec4d518c8dc22976c59ec29b9eb1e6f0774e5836e4d2c39f7e",
+    "measure": "artifacts/ts6-f07-sidebarstripfinal-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-sidebarstripfinal-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-sidebarstripfinal-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-sidebarstripfinal-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-tr933final-web-982-20261213.png",
+    "sidebarInspection": "artifacts/ts6-inspect-sidebar-current-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "nativeBlanks": "all isolated about:blank targets closed; only the tsui client page remains",
+    "native14856": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

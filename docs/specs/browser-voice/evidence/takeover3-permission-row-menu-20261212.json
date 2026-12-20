@@ -1,0 +1,344 @@
+{
+  "kind": "permission-row-menu-parity-evidence",
+  "date": "2026-12-12",
+  "original": {
+    "capturedFrom": "tsui://default production-parity client, server header -> 显示权限 -> Server Admin -> granted row",
+    "row": {
+      "text": "num 创建具有最高编解码器质量的频道",
+      "className": "ts-permission-entry tsv-item tsv-no-padding ts-permission-granted",
+      "permissionName": null
+    },
+    "menu": {
+      "className": "ts-context-menu",
+      "rect": {
+        "x": 800.6666870117188,
+        "y": 361,
+        "width": 171.33334350585938,
+        "height": 121.33333587646484
+      },
+      "backgroundImage": "none",
+      "color": "rgb(26, 26, 26)",
+      "font": "450 14px \"Noto Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI Variable Fixed\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+      "items": [
+        {
+          "text": "移除权限",
+          "className": "tsv-item tsv-item-active-secondary tsv-is-destructive tsv-selectable",
+          "rect": {
+            "x": 801.3333740234375,
+            "y": 361.66668701171875,
+            "width": 170,
+            "height": 30
+          },
+          "color": "rgb(230, 25, 25)",
+          "iconName": "delete",
+          "iconClass": "tsv-icon tsv-icon-primary"
+        },
+        {
+          "text": "添加否定标志",
+          "className": "tsv-item tsv-item-active-secondary tsv-selectable",
+          "rect": {
+            "x": 801.3333740234375,
+            "y": 391.66668701171875,
+            "width": 170,
+            "height": 30
+          },
+          "color": "rgb(26, 26, 26)",
+          "iconName": "permission-negate",
+          "iconClass": "tsv-icon tsv-icon-primary tsv-icon-permission-negate"
+        },
+        {
+          "text": "添加跳过标志",
+          "className": "tsv-item tsv-item-active-secondary tsv-selectable",
+          "rect": {
+            "x": 801.3333740234375,
+            "y": 421.66668701171875,
+            "width": 170,
+            "height": 30
+          },
+          "color": "rgb(26, 26, 26)",
+          "iconName": "permission-skip",
+          "iconClass": "tsv-icon tsv-icon-primary tsv-icon-permission-skip"
+        },
+        {
+          "text": "复制权限名称",
+          "className": "tsv-item tsv-item-active-secondary tsv-selectable",
+          "rect": {
+            "x": 801.3333740234375,
+            "y": 451.66668701171875,
+            "width": 170,
+            "height": 30
+          },
+          "color": "rgb(26, 26, 26)",
+          "iconName": "item-copy",
+          "iconClass": "tsv-icon tsv-icon-primary tsv-icon-item-copy"
+        }
+      ]
+    },
+    "screenshot": "artifacts/ts6-original-permission-row-menu-20261212.png",
+    "routeAfter": "/connection8/client4890:11xOUrxL73imG27B+fNwVUxjV3k="
+  },
+  "web": {
+    "capturedFrom": "2044 candidate, temporary server-admin privilege key on isolated 127.0.0.1:19985, Server Information -> 权限组 -> Server Admin -> granted row",
+    "row": {
+      "text": "布尔 Retrieve\\svirtual\\sserver\\sinformation",
+      "className": "ts-permission-entry tsv-item tsv-no-padding ts-permission-granted",
+      "assigned": "true"
+    },
+    "menu": {
+      "className": "workspace-action-menu",
+      "rect": {
+        "x": 873,
+        "y": 502,
+        "width": 172,
+        "height": 122
+      },
+      "items": [
+        {
+          "action": "remove",
+          "text": "移除权限",
+          "className": "is-destructive",
+          "rect": {
+            "x": 874,
+            "y": 503,
+            "width": 170,
+            "height": 30
+          },
+          "color": "rgb(230, 25, 25)",
+          "iconHref": "/ts-icons.svg#delete"
+        },
+        {
+          "action": "negate",
+          "text": "添加否定标志",
+          "className": "",
+          "rect": {
+            "x": 874,
+            "y": 533,
+            "width": 170,
+            "height": 30
+          },
+          "color": "rgb(26, 26, 26)",
+          "iconHref": "/ts-icons.svg#permission_negate"
+        },
+        {
+          "action": "skip",
+          "text": "添加跳过标志",
+          "className": "",
+          "rect": {
+            "x": 874,
+            "y": 563,
+            "width": 170,
+            "height": 30
+          },
+          "color": "rgb(26, 26, 26)",
+          "iconHref": "/ts-icons.svg#permission_skip"
+        },
+        {
+          "action": "copy",
+          "text": "复制权限名称",
+          "className": "",
+          "rect": {
+            "x": 874,
+            "y": 593,
+            "width": 170,
+            "height": 30
+          },
+          "color": "rgb(26, 26, 26)",
+          "iconHref": "/ts-icons.svg#item_copy"
+        }
+      ]
+    },
+    "screenshot": "artifacts/ts6-web-permission-row-menu-20261212.png",
+    "errors": []
+  },
+  "comparison": {
+    "orderOriginal": [
+      "移除权限",
+      "添加否定标志",
+      "添加跳过标志",
+      "复制权限名称"
+    ],
+    "orderWeb": [
+      "移除权限",
+      "添加否定标志",
+      "添加跳过标志",
+      "复制权限名称"
+    ],
+    "iconOriginal": [
+      "delete",
+      "permission-negate",
+      "permission-skip",
+      "item-copy"
+    ],
+    "iconWeb": [
+      "/ts-icons.svg#delete",
+      "/ts-icons.svg#permission_negate",
+      "/ts-icons.svg#permission_skip",
+      "/ts-icons.svg#item_copy"
+    ],
+    "menuRectOriginal": {
+      "x": 800.6666870117188,
+      "y": 361,
+      "width": 171.33334350585938,
+      "height": 121.33333587646484
+    },
+    "menuRectWeb": {
+      "x": 873,
+      "y": 502,
+      "width": 172,
+      "height": 122
+    },
+    "itemHeightOriginal": 30,
+    "itemHeightWeb": 30,
+    "destructiveOriginal": "rgb(230, 25, 25)",
+    "destructiveWeb": "rgb(230, 25, 25)"
+  },
+  "writeBack": {
+    "source": "artifacts/ts6-isolated-server-permissions-results.json",
+    "passed": true,
+    "cleanupPassed": true,
+    "frames": [
+      {
+        "type": "serverPermissionEdit",
+        "requestId": 18,
+        "scope": "serverGroup",
+        "groupId": "320",
+        "edit": {
+          "id": "i_client_talk_power",
+          "value": 23,
+          "negated": true,
+          "skip": false
+        }
+      },
+      {
+        "type": "serverPermissionEdit",
+        "requestId": 20,
+        "scope": "serverGroup",
+        "groupId": "320",
+        "edit": {
+          "id": "i_client_talk_power",
+          "value": 23,
+          "negated": true,
+          "skip": true
+        }
+      },
+      {
+        "type": "serverPermissionEdit",
+        "requestId": 21,
+        "scope": "serverGroup",
+        "groupId": "320",
+        "edit": {
+          "id": "i_client_talk_power",
+          "value": 23,
+          "negated": false,
+          "skip": true
+        }
+      },
+      {
+        "type": "serverPermissionEdit",
+        "requestId": 22,
+        "scope": "serverGroup",
+        "groupId": "320",
+        "edit": {
+          "id": "i_client_talk_power",
+          "value": 23,
+          "negated": false,
+          "skip": false
+        }
+      },
+      {
+        "type": "serverPermissionEdit",
+        "requestId": 23,
+        "scope": "serverGroup",
+        "groupId": "320",
+        "edit": {
+          "id": "i_client_talk_power",
+          "value": 24,
+          "negated": false,
+          "skip": false
+        }
+      },
+      {
+        "type": "serverPermissionEdit",
+        "requestId": 24,
+        "scope": "serverGroup",
+        "groupId": "320",
+        "edit": {
+          "id": "i_client_talk_power",
+          "value": 25,
+          "negated": false,
+          "skip": false
+        }
+      },
+      {
+        "type": "serverPermissionEdit",
+        "requestId": 25,
+        "scope": "serverGroup",
+        "groupId": "320",
+        "edit": {
+          "id": "i_channel_join_power",
+          "value": 31,
+          "negated": false,
+          "skip": false
+        }
+      },
+      {
+        "type": "serverPermissionEdit",
+        "requestId": 26,
+        "scope": "serverGroup",
+        "groupId": "320",
+        "edit": {
+          "id": "i_client_talk_power",
+          "value": null
+        }
+      }
+    ],
+    "note": "Five-step isolated write matrix Add Negate Flag / Add Skip Flag / Remove Negate Flag / Remove Skip Flag / Remove Permission, values stay 23 until the final value change."
+  },
+  "languageFix": {
+    "before": "permission workspaces received normalized tags such as zh-Hans and fell back to COPY.en",
+    "after": "permissionCopyLanguage maps zh-Hans/zh-Hant/zh_Hans to the zh table; web capture is Chinese"
+  },
+  "descriptionLocalization": {
+    "source": "public/permission-labels.json (en/zh, 258 entries) loaded via public/js/permission-labels.js",
+    "before": "server permdesc rendered raw, e.g. Retrievesvirtualsserversinformation",
+    "after": "permission groups workspace resolves localizedPermissionDescription() before rendering",
+    "observedRow": "布尔 ServerQuery：查看虚拟服务器信息",
+    "browserCheck": {
+      "zh": "客户端发言权限",
+      "en": "Client Talk Power",
+      "zhEntries": 258
+    },
+    "screenshot": "artifacts/ts6-web-permission-localized-20261212.png"
+  },
+  "iconPicker": {
+    "canonical": "permission-groups-workspace selects PERMISSION_ROW_ACTIVATION.selectIcon for i_icon_id and calls api.chooseIcon, then saves the chosen id",
+    "legacyServerWorkspace": "server-permissions-workspace now routes row menu Add and the inline add button for valueKind icon through selectPermissionIcon() -> api.chooseIcon",
+    "tests": [
+      "permission-group-model.node-test.mjs",
+      "server-permissions-workspace.node-test.mjs"
+    ]
+  },
+  "layout": {
+    "originalMeasured": {
+      "viewport": 982,
+      "permissions": {
+        "x": 687,
+        "width": 295
+      },
+      "note": "original window viewport 982x518; 1480-wide screenshot shows ~440px (30%)"
+    },
+    "webGrid": "#main-screen[data-server-permissions-open] .layout -> minmax(220px,1fr) minmax(295px,30vw)",
+    "measured": {
+      "at982": {
+        "channels": 416.64,
+        "workspace": 295.36
+      },
+      "at1280": {
+        "channels": 626,
+        "workspace": 384
+      },
+      "at1480Expected": 444
+    },
+    "note": "Reproduces the original 295px panel at the native 982px window and the observed ~30% scaling at wider windows."
+  }
+}

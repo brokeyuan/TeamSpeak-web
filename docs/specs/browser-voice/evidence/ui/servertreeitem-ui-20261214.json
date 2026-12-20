@@ -1,0 +1,135 @@
+{
+  "kind": "canonical-component-ui-verification",
+  "componentId": "component:servertreeitem",
+  "componentName": "server-tree-item",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "nativeSource": {
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      1348067
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRow": 288
+  },
+  "webImplementation": [
+    "public/js/main.js:1150",
+    "public/js/main.js:1185",
+    "server/src/protocol.ts:20"
+  ],
+  "sameState": {
+    "tree": "server tree pane",
+    "genericRows": "channel and client leaves share ts-server-tree-item* structure",
+    "selected": "member Brokeyuan",
+    "currentChannel": "channel 1",
+    "capture": "982x519 DPR1.5 light"
+  },
+  "nativeRows": [
+    {
+      "kind": "channel",
+      "className": "ts-server-tree-item-leaf channel",
+      "rectCss": [
+        280,
+        228,
+        225,
+        44
+      ],
+      "node": "ts-server-tree-item-node",
+      "iconRectCss": [
+        310,
+        239,
+        22,
+        22
+      ],
+      "textRectCss": [
+        342,
+        240.3333,
+        65,
+        19.3333
+      ],
+      "backgroundRectCss": [
+        300,
+        235,
+        195,
+        30
+      ]
+    },
+    {
+      "kind": "client",
+      "className": "ts-server-tree-item-leaf client tsv-animated-icon-on-hover self tsv-active",
+      "rectCss": [
+        280,
+        188,
+        225,
+        40
+      ],
+      "highlightRectCss": [
+        290,
+        189,
+        205,
+        38
+      ]
+    }
+  ],
+  "webRows": [
+    {
+      "kind": "channel",
+      "className": "channel-item ts-server-tree-item-leaf channel",
+      "rectCss": [
+        280,
+        228,
+        389,
+        44
+      ],
+      "nodeRectCss": [
+        290,
+        228,
+        379,
+        44
+      ],
+      "highlightRectCss": [
+        300,
+        235,
+        359,
+        30
+      ]
+    },
+    {
+      "kind": "client",
+      "className": "tree-person client ts-server-tree-item-leaf tsv-active has-native-highlight-caps",
+      "rectCss": [
+        280,
+        188,
+        389,
+        40
+      ],
+      "visibleHighlightCaps": 4
+    }
+  ],
+  "note": "Channel and client leaves share the same native ts-server-tree-item base row/node/icon/text/highlight structure. The web leaves are wider but transparent outside the visible highlight; the visible rows/highlights match in the same-state capture.",
+  "behavior": {
+    "references": [
+      "scripts/tree-selection.node-test.mjs",
+      "scripts/main-client-tree-parity.node-test.mjs",
+      "scripts/workspace-client-item-parity.node-test.mjs",
+      "artifacts/ts6-component-servertreeitem-behavior-20261214.log",
+      "artifacts/ts6-workspace-cross-pane-selection-2027.json",
+      "artifacts/ts6-channel-click-state-2027.json"
+    ],
+    "result": "45/45 Node tests pass; real-TS3 2027 JSONs cover generic row selection/highlight, channel/member click phases and narrow-window behavior."
+  },
+  "visualEvidence": "docs/specs/browser-voice/evidence/visual/component-tsservertreeitem-light-crop-20261214.json",
+  "screenshots": [
+    "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "artifacts/ts6-f07-sidebar-headingpatch1-web-982-20261214.png",
+    "artifacts/canonical/servertree-native-crop-20261214.png",
+    "artifacts/canonical/servertree-web-crop-20261214.png"
+  ],
+  "limitations": [
+    "Only light-theme tree pane in a 400x400 host crop is visually verified.",
+    "Dark theme, hover/drag/animations, collapsed channels and multi-select are outside this slice.",
+    "The web leaf width differs; only visible row/highlight UI is claimed."
+  ]
+}

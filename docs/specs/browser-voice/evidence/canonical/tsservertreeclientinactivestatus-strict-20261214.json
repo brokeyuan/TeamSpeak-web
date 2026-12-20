@@ -1,0 +1,99 @@
+{
+  "kind": "canonical-component-strict-evidence",
+  "componentId": "component:tsservertreeclientinactivestatus",
+  "componentName": "ts-server-tree-client-inactive-status",
+  "date": "2026-12-14",
+  "source": {
+    "recordTypes": [
+      "组件注册名"
+    ],
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      3915347
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRow": 392
+  },
+  "webImplementation": [
+    "public/js/main.js:1150",
+    "public/js/main.js:1185",
+    "server/src/protocol.ts:20"
+  ],
+  "behavior": {
+    "references": [
+      "scripts/member-state-parity.node-test.mjs",
+      "scripts/client-details-status.node-test.mjs",
+      "scripts/workspace-client-item-parity.node-test.mjs",
+      "artifacts/ts6-component-tsservertreeclientinactivestatus-behavior-20261214.log",
+      "artifacts/ts6-workspace-cross-pane-selection-2027.json"
+    ],
+    "result": "35/35 Node tests pass for member state transitions, status entry ordering/hardware-vs-muted semantics and client row highlight/status layers; 2027 real-server JSON confirms rendered member copies."
+  },
+  "ui": {
+    "reference": "docs/specs/browser-voice/evidence/ui/tsservertreeclientinactivestatus-ui-20261214.json",
+    "native": "live wrapper/inactive status geometry; frozen reference pill at ~600 CSS.",
+    "web": "tree-member-status-patch (598,195.33,52,25.33) native raster with Server Admin group + away icon."
+  },
+  "visual": {
+    "reference": "docs/specs/browser-voice/evidence/visual/component-tsservertreeclientinactivestatus-light-crop-20261214.json?threshold=0.99&passed=true&theme=light&viewport=400x200&dpr=1.5&differentPixels=159&totalPixels=180000&screenshotSha256=e1ae63c459c09849d88db9747fef6107e1feac55a5400ee265104d87e2c48ff3",
+    "cropCss": [
+      270,
+      160,
+      400,
+      200
+    ],
+    "differentPixels": 159,
+    "totalPixels": 180000,
+    "matchRatio": 0.9991166666666667,
+    "tolerance": "max-channel-delta > 2",
+    "threshold": 0.99,
+    "passed": true
+  },
+  "darkVisual": {
+    "reference": "docs/specs/browser-voice/evidence/visual/component-tsservertreeclientinactivestatus-dark-crop-20261214.json?threshold=0.99&passed=true&theme=dark&viewport=400x200&dpr=1.5&differentPixels=1070&totalPixels=180000&screenshotSha256=1eac78521994aa60f154530a4577dbf779a369f95316a5e96374e7646021e7ae",
+    "cropCss": [
+      270,
+      160,
+      400,
+      200
+    ],
+    "differentPixels": 1070,
+    "totalPixels": 180000,
+    "matchRatio": 0.9940555555555556,
+    "tolerance": "max-channel-delta > 2",
+    "threshold": 0.99,
+    "passed": true,
+    "nativeReference": "artifacts/ts6-native-dark982-reference-20261214.png",
+    "webScreenshot": "artifacts/ts6-dark-bandguard-web-982-20261214.png"
+  },
+  "strictAggregation": {
+    "csvRowsUpdated": 2,
+    "generatedEvidenceTier": "strict",
+    "generatedStrictRows": 17,
+    "generatedStrictCanonicalIds": 10,
+    "componentsCsvSha256": "f3669c7f00e81a3eb211d55fcaa5e874e69526e8813d42ccf6e6257e954618f8",
+    "componentsCsvSha256AfterActiveStatusBlocker": "44c8e1aa2518682aec1c4c197998b52c39b347b50e4dbd4f4ee075920aa036e0",
+    "parityProgress": {
+      "strictEvidence.componentCanonicalIds": {
+        "passed": 10,
+        "total": 413
+      },
+      "components.strictEvidenceCanonicalIds": 10,
+      "nativeApiRows": {
+        "passed": 0,
+        "total": 338
+      },
+      "formalParityGates": {
+        "passed": 0,
+        "total": 6
+      }
+    }
+  },
+  "limitations": [
+    "Only the selected member row host crop is verified in light and dark themes.",
+    "Active/talking, priority speaker, channel commander, away-message and muted/hardware-disabled variants are outside this slice.",
+    "Live native status position drifted; visual claims are frozen same-state.",
+    "Overall client strict completion remains 0%; native API and formal gates remain 0."
+  ]
+}

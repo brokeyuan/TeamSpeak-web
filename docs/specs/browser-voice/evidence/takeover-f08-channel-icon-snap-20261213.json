@@ -1,0 +1,110 @@
+{
+  "kind": "f08-channel-icon-half-device-snap-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [
+      982,
+      519
+    ],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, locked to 127.0.0.1:9987, stopped after capture",
+    "capture": "Playwright with ignoreDefaultArgs:['--hide-scrollbars']; same UID 11xOUrxL73imG27B+fNwVUxjV3k=, TS6 Parity VM history, local mic muted, remote Brokeyuan selected, self row hidden in tree, pointer at (5,5)"
+  },
+  "problem": {
+    "before": "The 22px channel icon stack is vertically centred on a half-device-pixel boundary at DPR 1.5. CEF snaps the icon raster down to the next device row, while Chrome anti-aliases it. Across the seven visible channel rows the icon region had 1497 over16 pixels.",
+    "beforeIconRegionOver16": 1497,
+    "beforeTree": {
+      "any": 5.7963,
+      "rawAny": 23.9177,
+      "over16": 4.1745,
+      "over32": 3.2731,
+      "meanAbs": 3.0233
+    },
+    "beforeFull": {
+      "any": 14.4067,
+      "rawAny": 25.7977,
+      "over16": 7.6685,
+      "over32": 5.7764,
+      "meanAbs": 5.9512
+    }
+  },
+  "experiments": {
+    "titleText": "The channel title already uses the same byte-identical Noto Sans TTF as the native client, 13px, weight 450, same start/end glyph columns (x=514..609). weight 400/455/460/465/470/480/500, -webkit-font-smoothing antialiased/subpixel/none, text-rendering geometricPrecision/optimizeSpeed, font-variation wght 460/470, text-stroke 0.10/0.15/0.20px, text-shadow 0.25/0.35/0.5px and X/Y half-pixel shifts all left title over16 unchanged or higher; weight 450 and no shift are optimal. The residual is CEF-vs-Blink glyph antialiasing, not a CSS-selectable property.",
+    "iconTransforms": "Translating only .tree-channel-icon: translateY(0.3333px) reduced icon-region over16 1497 -> 336. X translation (+424), negative X (+496), negative Y (+682), combined negative (+999), scale 0.99 (+6) and scale 1.01 (+78) all regressed; only positive Y was retained."
+  },
+  "fix": {
+    "css": "public/css/teamspeak.css: inside the existing @media (min-resolution:1.49dppx) and (max-resolution:1.51dppx) block, .tree-row .channel-item:not(.channel-spacer) .tree-channel-icon { transform: translateY(0.3333px); }",
+    "scope": "Only channel icon stacks at DPR 1.5; other DPRs, member rows, group icons and the server header icon are untouched.",
+    "test": "scripts/bottom-toolbar-native.node-test.mjs asserts the translateY rule."
+  },
+  "after": {
+    "iconRegionOver16": 336,
+    "tree": {
+      "any": 5.2249,
+      "rawAny": 23.2254,
+      "over16": 3.8822,
+      "over32": 3.1563,
+      "meanAbs": 2.9629
+    },
+    "full": {
+      "any": 14.1969,
+      "rawAny": 25.5555,
+      "over16": 7.5228,
+      "over32": 5.6796,
+      "meanAbs": 5.8476
+    },
+    "sidebar": {
+      "any": 20.508,
+      "over16": 13.7973
+    },
+    "detailsBody": {
+      "any": 11.2965,
+      "over16": 7.7084
+    },
+    "failedRegions": []
+  },
+  "delta": {
+    "iconRegionOver16Pixels": -1161,
+    "treeAnyPoints": -0.5714,
+    "treeRawAnyPoints": -0.6923,
+    "treeOver16Points": -0.2923,
+    "treeOver32Points": -0.1168,
+    "treeMeanAbs": -0.0604,
+    "fullAnyPoints": -0.2098,
+    "fullRawAnyPoints": -0.2422,
+    "fullOver16Points": -0.1457,
+    "fullOver32Points": -0.0968,
+    "fullMeanAbs": -0.1036
+  },
+  "remaining": {
+    "titleText": "Channel title text is now the largest in-card source at about 4314 over16 pixels. It is not reducible by font-weight/smoothing/text-rendering/stroke/shadow/subpixel shifts; the glyph columns and font file already match.",
+    "other": "Right-side status/fold icons, the server-header icon (about 2535 header over16 pixels in the current capture, 0.64 of the tree), and about 589 scrollbar-edge pixels remain.",
+    "notClaimed": "tree rawAny 23.2254% and full rawAny 25.5555% are not byte-identical."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1632/1632 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-icon-snap-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-icon-snap-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak client connected to Primaryuan read-only; away=false; no channel switch, permission, ban or Talk Power writes",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-icon-snap-web-982-20261213.png",
+    "measure": "artifacts/ts6-f07-icon-snap-web-measure-20261213.json",
+    "gateJson": "artifacts/ts6-f07-icon-snap-gates-982-20261213.json",
+    "iconSideBySide": "artifacts/ts6-f07-icon-snap-sbs-icons-20261213.png",
+    "iconDiffOver16": "artifacts/ts6-f07-icon-snap-diff-icons-20261213.png"
+  }
+}

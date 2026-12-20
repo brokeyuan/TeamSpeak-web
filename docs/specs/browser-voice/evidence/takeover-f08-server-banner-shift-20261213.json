@@ -1,0 +1,108 @@
+{
+  "kind": "f08-server-banner-background-shift-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 14856 on 127.0.0.1:9987 read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "tree": {
+      "any": 0.4866,
+      "rawAny": 17.6254,
+      "over16": 0.0152,
+      "over32": 0.002,
+      "meanAbs": 0.1388
+    },
+    "full": {
+      "any": 12.4508,
+      "rawAny": 23.5142,
+      "over16": 6.1229,
+      "over32": 4.5184,
+      "meanAbs": 4.8129
+    },
+    "treeOver16Pixels": 60,
+    "treeOver32Pixels": 8,
+    "largestCluster": "x=719, y=193..203: 11 px right edge of the faded server banner"
+  },
+  "findings": {
+    "cause": "x=719 is the right edge of the server-heading ::before banner layer at 12% opacity. CEF paints the banner about one device pixel farther right than Chrome; only the banner background layer was short, not the card or text.",
+    "fit": {
+      "calc50plus01667": 49,
+      "calc50plus03333": 47,
+      "calc50plus04": 47,
+      "calc50plus06667": 83
+    },
+    "decision": "calc(50% + 0.3333px) top is the device-grid-aligned best fit and clears the 11 px column."
+  },
+  "fix": "Inside the DPR 1.5 light-theme media query: :root[data-theme=\"light\"] .channels-panel > .server-heading::before { background-position: calc(50% + 0.3333px) top; }.",
+  "after": {
+    "tree": {
+      "any": 0.4861,
+      "rawAny": 17.7211,
+      "over16": 0.0119,
+      "over32": 0.002,
+      "meanAbs": 0.1388
+    },
+    "full": {
+      "any": 12.4506,
+      "rawAny": 23.5471,
+      "over16": 6.1218,
+      "over32": 4.5184,
+      "meanAbs": 4.8129
+    },
+    "treeOver16Pixels": 47,
+    "treeOver32Pixels": 8,
+    "bannerEdgeOver16": 0,
+    "largestRemainingClusters": [
+      "x=436..442, y=196..202: 10 px heading shadow edge",
+      "x=457..464, y=283: 8 px member top edge",
+      "x=981..985, y=199..202: 5 px heading right corner",
+      "x=444..445, y=203: 2 px",
+      "x=986..987, y=196..197: 2 px",
+      "x=987, y=101..102: 2 px"
+    ],
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.0033,
+    "treeOver16Pixels": -13,
+    "treeOver32Points": 0,
+    "treeOver32Pixels": 0,
+    "treeRawAnyPoints": 0.0957,
+    "treeMeanAbs": 0,
+    "fullOver16Points": -0.0011,
+    "fullOver32Points": 0,
+    "fullRawAnyPoints": 0.0329,
+    "fullMeanAbs": 0,
+    "tradeoff": "Over16 improves but rawAny rises because the 0.3333px banner shift changes many sub-tolerance pixels across the faded banner. The primary gate is over16, so the shift is accepted."
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-bannerfinal-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-bannerfinal-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-bannerfinal-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-bannerfinal-web-982-20261213.png",
+    "screenshotSha256": "b173e1f0554f02abda4d3023455d9a56418e3457e358f795e34e0ed537b063a4",
+    "measure": "artifacts/ts6-f07-bannerfinal-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-bannerfinal-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-bannerfinal-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-bannerfinal-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-scrollcap4-web-982-20261213.png",
+    "inspection": "artifacts/ts6-inspect-x719-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui client page remains",
+    "native14856": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "kind": "f08-channel-left-cap-strip-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 55504 on 127.0.0.1:9987 read-only, --force-device-scale-factor=1.5",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "tree": {
+      "any": 0.5516,
+      "rawAny": 18.1956,
+      "over16": 0.0815,
+      "over32": 0.0434,
+      "meanAbs": 0.1618
+    },
+    "full": {
+      "any": 12.4721,
+      "rawAny": 23.7089,
+      "over16": 6.1448,
+      "over32": 4.5313,
+      "meanAbs": 4.8186
+    },
+    "treeOver16Pixels": 321,
+    "treeOver32Pixels": 171,
+    "largestClusters": [
+      "x=450, y=428..454: 27 px leaf left cap column",
+      "x=435, y=236..262: 27 px group left cap column",
+      "x=450, y=362..388: 27 px leaf left cap column",
+      "x=450, y=560..585: 26 px leaf left cap column",
+      "x=435, y=627..651: 25 px group left cap column",
+      "x=450, y=495..519: 25 px leaf left cap column"
+    ]
+  },
+  "findings": {
+    "cause": "After fitting the left radius, each channel card is still one device column short along the straight part of its left cap. Native fills that column with the solid left gradient stop rgb(169,190,225); Chrome leaves partial coverage (about 200-206,211-216,233-234).",
+    "innerPseudo": "A pseudo inside .ts-server-tree-item-background-no-image is clipped by its overflow and border-radius, so x=450 did not change (321).",
+    "contentStrip": "A strip on .ts-server-tree-item-node-content can paint at the outer column: left 10px, width 0.6667px, solid rgb(169,190,225). Full card height overshot both corners (418); top 12/height 20 was 216; top 14/height 16 is best 183.",
+    "variants": {
+      "top12height20": 216,
+      "top13height18": 197,
+      "top14height16": 183,
+      "top14height18": 195,
+      "top16height12": 213
+    }
+  },
+  "fix": "Inside the DPR 1.5 light-theme media query, make .ts-server-tree-item-node-content position: relative and add ::after at left 10px, top 14px, width 0.6667px, height 16px, background rgb(169,190,225), pointer-events none, z-index 0. The 14/16 box covers only the straight segment between the rounded corners.",
+  "after": {
+    "tree": {
+      "any": 0.5201,
+      "rawAny": 18.1785,
+      "over16": 0.0465,
+      "over32": 0.0257,
+      "meanAbs": 0.1549
+    },
+    "full": {
+      "any": 12.4611,
+      "rawAny": 23.703,
+      "over16": 6.1328,
+      "over32": 4.5252,
+      "meanAbs": 4.8162
+    },
+    "treeOver16Pixels": 183,
+    "treeOver32Pixels": 101,
+    "leftCapOver16": 0,
+    "largestRemainingClusters": [
+      "x=435..445, y=93..103: 23 px server-heading upper-left edge",
+      "x=958..970, y=244..250: 21 px group badge edge",
+      "x=958..970, y=634..640: 21 px group badge edge",
+      "x=958..968, y=247..253: 17 px badge edge",
+      "x=958..968, y=637..643: 17 px badge edge",
+      "x=1019..1029, y=595..599: 14 px scrollbar cap"
+    ],
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.035,
+    "treeOver16Pixels": -138,
+    "treeOver32Points": -0.0177,
+    "treeOver32Pixels": -70,
+    "treeRawAnyPoints": -0.0171,
+    "treeMeanAbs": -0.0069,
+    "fullOver16Points": -0.012,
+    "fullOver32Points": -0.0061,
+    "fullRawAnyPoints": -0.0059,
+    "fullMeanAbs": -0.0024
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-leftcapfinal-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-leftcapfinal-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-leftcapfinal-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-leftcapfinal-web-982-20261213.png",
+    "screenshotSha256": "3bb0c75b44f1d59c1795b6c4236fad789648d6babba8f2936bb5608dda00b174",
+    "measure": "artifacts/ts6-f07-leftcapfinal-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-leftcapfinal-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-leftcapfinal-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-leftcapfinal-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-edgefinal-web-982-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui connection page remains",
+    "native55504": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

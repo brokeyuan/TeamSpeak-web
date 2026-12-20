@@ -1,0 +1,1301 @@
+{
+  "source": "TeamSpeak 6 client_ui/main.analysis.js slash-command registry",
+  "commands": [
+    {
+      "id": "h1",
+      "kind": "block",
+      "keywords": [
+        "heading",
+        "title"
+      ],
+      "iconKey": "icon:FaHeading1",
+      "icon": {
+        "file": "fa_h1.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-h1\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(3,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M0 96L0 416c0 17.7 14.3 32 32 32s32-14.3 32-32l0-128 128 0 0 128c0 17.7 14.3 32 32 32s32-14.3 32-32l0-320c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 128-128 0 0-128c0-17.7-14.3-32-32-32S0 78.3 0 96z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M432.8 68.8C442.3 74.6 448 84.9 448 96l0 288 32 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-128 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l32 0 0-236.2-17.7 8.8c-15.8 7.9-35 1.5-42.9-14.3s-1.5-35 14.3-42.9l64-32c9.9-5 21.7-4.4 31.1 1.4z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "heading",
+        "priority": 10
+      },
+      "insertion": {
+        "text": "# ",
+        "caretOffset": 2
+      },
+      "label": {
+        "en": "Heading 1",
+        "zh": "一级标题"
+      },
+      "description": {
+        "en": "Insert a level 1 heading",
+        "zh": "插入一级标题"
+      }
+    },
+    {
+      "id": "h2",
+      "kind": "block",
+      "keywords": [
+        "heading",
+        "section"
+      ],
+      "iconKey": "icon:FaHeading2",
+      "icon": {
+        "file": "fa_h2.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-h2\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(2,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M32 96l0 320c0 17.7 14.3 32 32 32s32-14.3 32-32l0-128 96 0 0 128c0 17.7 14.3 32 32 32s32-14.3 32-32l0-320c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 128-96 0 0-128c0-17.7-14.3-32-32-32S32 78.3 32 96z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M336 96c0-17.7 14.3-32 32-32l81.1 0c56.8 0 102.9 46.1 102.9 102.9 0 36.9-19.8 71-51.8 89.3l-76.3 43.6c-24.7 14.1-39.9 40.3-39.9 68.7l0 15.5 128 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-160 0c-17.7 0-32-14.3-32-32l0-47.5c0-51.4 27.5-98.8 72.1-124.3l76.3-43.6c12.1-6.9 19.6-19.8 19.6-33.8 0-21.5-17.4-38.9-38.9-38.9L368 128c-17.7 0-32-14.3-32-32z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "heading",
+        "priority": 20
+      },
+      "insertion": {
+        "text": "## ",
+        "caretOffset": 3
+      },
+      "label": {
+        "en": "Heading 2",
+        "zh": "二级标题"
+      },
+      "description": {
+        "en": "Insert a level 2 heading",
+        "zh": "插入二级标题"
+      }
+    },
+    {
+      "id": "h3",
+      "kind": "block",
+      "keywords": [
+        "heading",
+        "section"
+      ],
+      "iconKey": "icon:FaHeading3",
+      "icon": {
+        "file": "fa_h3.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-h3\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(2,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M32 96l0 320c0 17.7 14.3 32 32 32s32-14.3 32-32l0-128 96 0 0 128c0 17.7 14.3 32 32 32s32-14.3 32-32l0-320c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 128-96 0 0-128c0-17.7-14.3-32-32-32S32 78.3 32 96z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M384 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l56 0c26.5 0 48-21.5 48-48s-21.5-48-48-48l-88 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l88 0c61.9 0 112 50.1 112 112 0 31.3-12.9 59.7-33.6 80 20.7 20.3 33.6 48.7 33.6 80 0 61.9-50.1 112-112 112l-88 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l88 0c26.5 0 48-21.5 48-48s-21.5-48-48-48l-56 0z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "heading",
+        "priority": 30
+      },
+      "insertion": {
+        "text": "### ",
+        "caretOffset": 4
+      },
+      "label": {
+        "en": "Heading 3",
+        "zh": "三级标题"
+      },
+      "description": {
+        "en": "Insert a level 3 heading",
+        "zh": "插入三级标题"
+      }
+    },
+    {
+      "id": "h4",
+      "kind": "block",
+      "keywords": [
+        "heading"
+      ],
+      "iconKey": "icon:FaHeading4",
+      "icon": {
+        "file": "fa_h4.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-h4\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(3,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M0 96L0 416c0 17.7 14.3 32 32 32s32-14.3 32-32l0-128 96 0 0 128c0 17.7 14.3 32 32 32s32-14.3 32-32l0-320c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 128-96 0 0-128c0-17.7-14.3-32-32-32S0 78.3 0 96z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M320 64c17.7 0 32 14.3 32 32l0 112c0 8.8 7.2 16 16 16l80 0 0-128c0-17.7 14.3-32 32-32s32 14.3 32 32l0 320c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-128-80 0c-44.2 0-80-35.8-80-80l0-112c0-17.7 14.3-32 32-32z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "heading",
+        "priority": 40
+      },
+      "insertion": {
+        "text": "#### ",
+        "caretOffset": 5
+      },
+      "label": {
+        "en": "Heading 4",
+        "zh": "四级标题"
+      },
+      "description": {
+        "en": "Insert a level 4 heading",
+        "zh": "插入四级标题"
+      }
+    },
+    {
+      "id": "h5",
+      "kind": "block",
+      "keywords": [
+        "heading"
+      ],
+      "iconKey": "icon:FaHeading5",
+      "icon": {
+        "file": "fa_h5.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-h5\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(2,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M32 96l0 320c0 17.7 14.3 32 32 32s32-14.3 32-32l0-128 96 0 0 128c0 17.7 14.3 32 32 32s32-14.3 32-32l0-320c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 128-96 0 0-128c0-17.7-14.3-32-32-32S32 78.3 32 96z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M320 96c0-17.7 14.3-32 32-32l152 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-120 0 0 80 48 0c66.3 0 120 53.7 120 120S498.3 448 432 448l-80 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l80 0c30.9 0 56-25.1 56-56s-25.1-56-56-56l-80 0c-17.7 0-32-14.3-32-32l0-144z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "heading",
+        "priority": 50
+      },
+      "insertion": {
+        "text": "##### ",
+        "caretOffset": 6
+      },
+      "label": {
+        "en": "Heading 5",
+        "zh": "五级标题"
+      },
+      "description": {
+        "en": "Insert a level 5 heading",
+        "zh": "插入五级标题"
+      }
+    },
+    {
+      "id": "h6",
+      "kind": "block",
+      "keywords": [
+        "heading"
+      ],
+      "iconKey": "icon:FaHeading6",
+      "icon": {
+        "file": "fa_h6.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-h6\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(3,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M0 96L0 416c0 17.7 14.3 32 32 32s32-14.3 32-32l0-128 96 0 0 128c0 17.7 14.3 32 32 32s32-14.3 32-32l0-320c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 128-96 0 0-128c0-17.7-14.3-32-32-32S0 78.3 0 96z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M352 160c0-17.7 14.3-32 32-32l64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0c-53 0-96 43-96 96l0 192c0 53 43 96 96 96l32 0c53 0 96-43 96-96l0-48c0-53-43-96-96-96l-32 0c-11.2 0-22 1.9-32 5.5l0-53.5zm0 144c0-17.7 14.3-32 32-32l32 0c17.7 0 32 14.3 32 32l0 48c0 17.7-14.3 32-32 32l-32 0c-17.7 0-32-14.3-32-32l0-48z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "heading",
+        "priority": 60
+      },
+      "insertion": {
+        "text": "###### ",
+        "caretOffset": 7
+      },
+      "label": {
+        "en": "Heading 6",
+        "zh": "六级标题"
+      },
+      "description": {
+        "en": "Insert a level 6 heading",
+        "zh": "插入六级标题"
+      }
+    },
+    {
+      "id": "setext",
+      "kind": "block",
+      "keywords": [
+        "heading",
+        "underline"
+      ],
+      "iconKey": "icon:FaHeading",
+      "icon": {
+        "file": "fa_heading.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-heading\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(4,3) scale(0.03125)\">\n    <path class=\"tsv-icon-base-fill\" d=\"M0 64C0 46.3 14.3 32 32 32l96 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-16 0 0 112 224 0 0-112-16 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l96 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-16 0 0 320 16 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-96 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l16 0 0-144-224 0 0 144 16 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-96 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l16 0 0-320-16 0C14.3 96 0 81.7 0 64z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "heading",
+        "priority": 70
+      },
+      "insertion": {
+        "text": "Section title\n---\n",
+        "caretOffset": 18
+      },
+      "label": {
+        "en": "Setext Heading",
+        "zh": "Setext 标题"
+      },
+      "description": {
+        "en": "Insert a setext-style heading template",
+        "zh": "插入 Setext 风格标题模板"
+      }
+    },
+    {
+      "id": "italic",
+      "kind": "inline",
+      "keywords": [
+        "emphasis"
+      ],
+      "iconKey": "icon:FaItalic",
+      "icon": {
+        "file": "fa_italic.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-italic\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(5,3) scale(0.03125)\">\n    <path class=\"tsv-icon-base-fill\" d=\"M128 64c0-17.7 14.3-32 32-32l192 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-58.7 0-133.3 320 64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 480c-17.7 0-32-14.3-32-32s14.3-32 32-32l58.7 0 133.3-320-64 0c-17.7 0-32-14.3-32-32z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "primary": true,
+        "group": "inline",
+        "priority": 20,
+        "action": "toggleItalic"
+      },
+      "insertion": {
+        "text": "**",
+        "caretOffset": 1
+      },
+      "label": {
+        "en": "Italic",
+        "zh": "斜体"
+      },
+      "description": {
+        "en": "Wrap text with italic markers",
+        "zh": "用斜体标记包裹文本"
+      }
+    },
+    {
+      "id": "bold",
+      "kind": "inline",
+      "keywords": [
+        "strong"
+      ],
+      "iconKey": "icon:FaBold",
+      "icon": {
+        "file": "fa_bold.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-bold\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(5,3) scale(0.03125)\">\n    <path class=\"tsv-icon-base-fill\" d=\"M32 32C14.3 32 0 46.3 0 64S14.3 96 32 96l32 0 0 320-32 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l224 0c70.7 0 128-57.3 128-128 0-46.5-24.8-87.3-62-109.7 18.7-22.3 30-51 30-82.3 0-70.7-57.3-128-128-128L32 32zM288 160c0 35.3-28.7 64-64 64l-96 0 0-128 96 0c35.3 0 64 28.7 64 64zM128 416l0-128 128 0c35.3 0 64 28.7 64 64s-28.7 64-64 64l-128 0z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "primary": true,
+        "group": "inline",
+        "priority": 10,
+        "action": "toggleBold"
+      },
+      "insertion": {
+        "text": "****",
+        "caretOffset": 2
+      },
+      "label": {
+        "en": "Bold",
+        "zh": "粗体"
+      },
+      "description": {
+        "en": "Wrap text with bold markers",
+        "zh": "用粗体标记包裹文本"
+      }
+    },
+    {
+      "id": "strike",
+      "kind": "inline",
+      "keywords": [
+        "delete",
+        "cross out"
+      ],
+      "iconKey": "icon:FaStrikethrough",
+      "icon": {
+        "file": "fa_strikethrough.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-strikethrough\">\n  <g transform=\"translate(3,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M96 157.5c0 24.3 7 47.2 19.1 66.5l142.9 0-44.1-5.5c-30.8-3.8-53.9-30-53.9-61 0-34 27.5-61.5 61.5-61.5L368 96c17.7 0 32-14.3 32-32s-14.3-32-32-32L221.5 32C152.2 32 96 88.2 96 157.5zM112 448c0 17.7 14.3 32 32 32l146.5 0c69.3 0 125.5-56.2 125.5-125.5 0-24.3-7-47.2-19.1-66.5l-142.9 0 44.1 5.5c30.8 3.8 53.9 30 53.9 61 0 34-27.5 61.5-61.5 61.5L144 416c-17.7 0-32 14.3-32 32z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M0 256c0-17.7 14.3-32 32-32l448 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "primary": true,
+        "group": "inline",
+        "priority": 30,
+        "action": "toggleStrikethrough"
+      },
+      "insertion": {
+        "text": "~~~~",
+        "caretOffset": 2
+      },
+      "label": {
+        "en": "Strikethrough",
+        "zh": "删除线"
+      },
+      "description": {
+        "en": "Wrap text with strikethrough markers",
+        "zh": "用删除线标记包裹文本"
+      }
+    },
+    {
+      "id": "underline",
+      "kind": "inline",
+      "keywords": [
+        "plusplus"
+      ],
+      "iconKey": "icon:FaUnderline",
+      "icon": {
+        "file": "fa_underline.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-underline\">\n  <g transform=\"translate(5,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M0 32C0 49.7 14.3 64 32 64l0 160c0 88.4 71.6 160 160 160s160-71.6 160-160l0-160c17.7 0 32-14.3 32-32S369.7 0 352 0L288 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l0 160c0 53-43 96-96 96s-96-43-96-96L96 64c17.7 0 32-14.3 32-32S113.7 0 96 0L32 0C14.3 0 0 14.3 0 32z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M0 480c0-17.7 14.3-32 32-32l320 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 512c-17.7 0-32-14.3-32-32z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "primary": true,
+        "group": "inline",
+        "priority": 40,
+        "action": "toggleUnderline"
+      },
+      "insertion": {
+        "text": "++++",
+        "caretOffset": 2
+      },
+      "label": {
+        "en": "Underline",
+        "zh": "下划线"
+      },
+      "description": {
+        "en": "Wrap text with underline markers",
+        "zh": "用下划线标记包裹文本"
+      }
+    },
+    {
+      "id": "highlight",
+      "kind": "inline",
+      "keywords": [
+        "mark",
+        "highlighted"
+      ],
+      "iconKey": "icon:FaHighlighter",
+      "icon": {
+        "file": "fa_highlighter.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-highlighter\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(2,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M63 410.4c1.5 4.5 4.1 8.7 7.6 12.2l50.7 50.7c3.6 3.6 7.8 6.1 12.2 7.6 11.2 3.8 24.1 1.3 33-7.6l57.4-57.4 71.7 0c15.3 0 29.6-7.2 38.6-19.5l26.3-35.8-177.5-177.5c-11.9 8.8-23.8 17.6-35.7 26.3-12.3 9-19.5 23.4-19.5 38.6l0 71.7c-19.1 19.1-38.2 38.3-57.4 57.4-8.9 8.9-11.5 21.8-7.6 33z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M360.7 360.7L183.3 183.3 420.6 8.4C428 2.9 437 0 446.2 0 457.6 0 468.5 4.5 476.6 12.6l54.8 54.8c8.1 8.1 12.6 19 12.6 30.5 0 9.2-2.9 18.2-8.4 25.6L360.7 360.7zM7 466.3l56-56c1.5 4.5 4.1 8.7 7.6 12.2l50.7 50.7c3.6 3.6 7.8 6.1 12.2 7.6l-24 24c-4.5 4.5-10.6 7-17 7L24 512c-13.3 0-24-10.7-24-24l0-4.7c0-6.4 2.5-12.5 7-17z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "primary": true,
+        "group": "others",
+        "priority": 50
+      },
+      "insertion": {
+        "text": "====",
+        "caretOffset": 2
+      },
+      "label": {
+        "en": "Highlight",
+        "zh": "高亮"
+      },
+      "description": {
+        "en": "Wrap text with highlight markers",
+        "zh": "用高亮标记包裹文本"
+      }
+    },
+    {
+      "id": "sup",
+      "kind": "inline",
+      "keywords": [
+        "power"
+      ],
+      "iconKey": "icon:FaSuperscript",
+      "icon": {
+        "file": "fa_superscript.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-superscript\">\n  <g transform=\"translate(2,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M64 96c0-17.7 14.3-32 32-32l32 0c10.4 0 20.2 5.1 26.2 13.6L240 200.2 325.8 77.6c6-8.6 15.8-13.6 26.2-13.6l32 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-15.3 0-89.6 128 89.6 128 15.3 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-32 0c-10.4 0-20.2-5.1-26.2-13.6L240 311.8 154.2 434.4c-6 8.6-15.8 13.6-26.2 13.6l-32 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l15.3 0 89.6-128-89.6-128-15.3 0c-17.7 0-32-14.3-32-32z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M528.8 4.8C538.3 10.6 544 20.9 544 32l0 128c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l0-80c-11.7 0-23-6.5-28.6-17.7-7.9-15.8-1.5-35 14.3-42.9l32-16c9.9-5 21.7-4.4 31.1 1.4z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "subGroup": "math",
+        "priority": 30
+      },
+      "insertion": {
+        "text": "^^",
+        "caretOffset": 1
+      },
+      "label": {
+        "en": "Superscript",
+        "zh": "上标"
+      },
+      "description": {
+        "en": "Wrap text with superscript markers",
+        "zh": "用上标标记包裹文本"
+      }
+    },
+    {
+      "id": "sub",
+      "kind": "inline",
+      "keywords": [
+        "chemical"
+      ],
+      "iconKey": "icon:FaSubscript",
+      "icon": {
+        "file": "fa_subscript.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-subscript\">\n  <g transform=\"translate(2,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M64 96c0-17.7 14.3-32 32-32l32 0c10.4 0 20.2 5.1 26.2 13.6L240 200.2 325.8 77.6c6-8.6 15.8-13.6 26.2-13.6l32 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-15.3 0-89.6 128 89.6 128 15.3 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-32 0c-10.4 0-20.2-5.1-26.2-13.6L240 311.8 154.2 434.4c-6 8.6-15.8 13.6-26.2 13.6l-32 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l15.3 0 89.6-128-89.6-128-15.3 0c-17.7 0-32-14.3-32-32z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M528.8 292.8c9.4 5.8 15.2 16.1 15.2 27.2l0 128c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l0-80c-11.7 0-23-6.5-28.6-17.7-7.9-15.8-1.5-35 14.3-42.9l32-16c9.9-5 21.7-4.4 31.1 1.4z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "subGroup": "math",
+        "priority": 40
+      },
+      "insertion": {
+        "text": "~~",
+        "caretOffset": 1
+      },
+      "label": {
+        "en": "Subscript",
+        "zh": "下标"
+      },
+      "description": {
+        "en": "Wrap text with subscript markers",
+        "zh": "用下标标记包裹文本"
+      }
+    },
+    {
+      "id": "spoiler",
+      "kind": "inline",
+      "keywords": [
+        "hidden"
+      ],
+      "iconKey": "icon:Hidden",
+      "icon": {
+        "file": "hidden.svg",
+        "markup": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-hidden\">\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M15.89 6.635C16.046 6.738 16.198 6.843 16.346 6.951C17.178 7.556 17.891 8.221 18.454 8.803C18.804 9.175 18.998 9.666 18.998 10.176C18.998 10.252 18.998 10.329 18.994 10.403C18.994 10.809 18.87 11.205 18.639 11.539C17.713 12.832 15.033 16 10.998 16C9.64305 16 8.44005 15.643 7.40605 15.119L8.14705 14.378C8.98605 14.755 9.93905 15 10.998 15C13.991 15 16.142 13.038 17.265 11.708C17.568 11.326 17.551 10.781 17.224 10.419C16.711 9.86 16.01 9.18 15.169 8.569C14.938 8.4 14.695 8.237 14.443 8.082L15.89 6.635ZM5.57405 13.914C4.51505 13.047 3.76405 12.111 3.35305 11.542C3.12205 11.207 2.99805 10.81 2.99805 10.403C2.99805 10.329 2.99805 10.252 3.00105 10.176C3.00105 9.667 3.19605 9.177 3.54505 8.806C4.10505 8.221 4.81805 7.556 5.65005 6.951C7.13105 5.874 8.97905 5 10.998 5C12.019 5 12.997 5.224 13.905 5.584L12.323 7.166C11.895 7.06 11.453 7 10.998 7C9.41705 7 7.98605 7.726 6.82705 8.569C5.98605 9.18 5.28505 9.86 4.77605 10.423C4.45305 10.783 4.43605 11.324 4.73705 11.703C5.12605 12.168 5.64005 12.709 6.27205 13.216L5.57405 13.914Z\" class=\"tsv-icon-base-fill\"/>\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M13.5047 9.02005C13.9357 9.56405 14.1927 10.2521 14.1927 11.0001C14.1927 12.7641 12.7617 14.1951 10.9977 14.1951C10.2497 14.1951 9.56174 13.9381 9.01774 13.5071L10.5247 12.0001C11.3317 11.9851 11.9827 11.3331 11.9977 10.5271L13.5047 9.02005ZM7.86373 11.6251C7.82373 11.4231 7.80273 11.2141 7.80273 11.0001C7.80273 9.23605 9.23373 7.80505 10.9977 7.80505C11.2117 7.80505 11.4207 7.82605 11.6227 7.86605L10.4887 9.00005C9.66773 9.00505 9.00273 9.67005 8.99773 10.4911L7.86373 11.6251Z\" class=\"tsv-icon-base-fill\"/>\n<path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M4.84691 17.241C4.63691 17.032 4.63691 16.692 4.84691 16.482L17.5869 3.741C17.7969 3.531 18.1369 3.531 18.3459 3.741L19.1049 4.5C19.3149 4.709 19.3149 5.049 19.1049 5.259L6.36491 18C6.15491 18.21 5.81491 18.21 5.60591 18L4.84691 17.241Z\" class=\"tsv-icon-base-fill\"/>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "spoiler",
+        "priority": 10,
+        "action": "toggleSpoiler"
+      },
+      "insertion": {
+        "text": "||||",
+        "caretOffset": 2
+      },
+      "label": {
+        "en": "Spoiler",
+        "zh": "剧透"
+      },
+      "description": {
+        "en": "Wrap text in spoiler markers",
+        "zh": "用剧透标记包裹文本"
+      }
+    },
+    {
+      "id": "code",
+      "kind": "inline",
+      "keywords": [
+        "backtick"
+      ],
+      "iconKey": "icon:FaCode",
+      "icon": {
+        "file": "fa_code.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-code\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(2,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M193.2 471.2c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6s-34.7 5-39.6 22l-128 448z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M425.4 137.4c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 150.6 182.6c12.5-12.5 12.5-32.8 0-45.3z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "subGroup": "code",
+        "priority": 10,
+        "action": "toggleInlineCode"
+      },
+      "insertion": {
+        "text": "``",
+        "caretOffset": 1
+      },
+      "label": {
+        "en": "Inline Code",
+        "zh": "行内代码"
+      },
+      "description": {
+        "en": "Insert inline code markers",
+        "zh": "插入行内代码标记"
+      }
+    },
+    {
+      "id": "math",
+      "kind": "inline",
+      "keywords": [
+        "katex",
+        "equation"
+      ],
+      "iconKey": "icon:FaFunction",
+      "icon": {
+        "file": "fa_function.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-function\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(1,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M224 320c0-65.6 19.6-126.7 53.3-177.7 9.8-14.7 29.6-18.8 44.3-9s18.8 29.6 9 44.3C303.7 218.4 288 267.3 288 320s15.7 101.6 42.7 142.3c9.8 14.7 5.7 34.6-9 44.3s-34.6 5.7-44.3-9C243.6 446.7 224 385.6 224 320zM533.3 177.7c-9.8-14.7-5.7-34.6 9-44.3s34.6-5.7 44.3 9C620.4 193.3 640 254.4 640 320s-19.6 126.7-53.3 177.7c-9.8 14.7-29.6 18.8-44.3 9s-18.8-29.6-9-44.3c27-40.7 42.7-89.6 42.7-142.3s-15.7-101.6-42.7-142.3z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M160 0C107 0 64 43 64 96l0 96-32 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l32 0 0 127.5c0 16.1-12 29.8-28 31.8l-7.9 1C10.5 418.4-1.9 434.4 .2 452s18.2 30 35.7 27.8l7.9-1c48-6 84.1-46.8 84.1-95.3l0-127.5 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-32 0 0-96c0-17.7 14.3-32 32-32l32 0c17.7 0 32-14.3 32-32S209.7 0 192 0L160 0zM398.6 241.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l33.4 33.4-33.4 33.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l33.4-33.4 33.4 33.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-33.4-33.4 33.4-33.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-33.4 33.4-33.4-33.4z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "subGroup": "math",
+        "priority": 10
+      },
+      "insertion": {
+        "text": "$$",
+        "caretOffset": 1
+      },
+      "label": {
+        "en": "Inline Math",
+        "zh": "行内数学"
+      },
+      "description": {
+        "en": "Insert inline math markers",
+        "zh": "插入行内数学标记"
+      }
+    },
+    {
+      "id": "link",
+      "kind": "inline",
+      "keywords": [
+        "url",
+        "href"
+      ],
+      "iconKey": "icon:FaLink",
+      "icon": {
+        "file": "fa_link.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-link\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(2,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M427.5 88c-21.4 0-42.2 6.9-59.3 19.4-11.4-11.7-24.4-22.1-38.4-30.7 27-23.6 61.7-36.7 97.7-36.7 82 0 148.5 66.5 148.5 148.5 0 39.4-15.6 77.1-43.5 105l-79.1 79.1c-27.8 27.8-65.6 43.5-105 43.5-82 0-148.5-66.5-148.5-148.5 0-17.9 3.2-35.5 9.4-51.9 4.6-12.4 18.5-18.7 30.9-14.1S259 220 254.4 232.4c-4.2 11.1-6.4 23-6.4 35.2 0 55.5 45 100.5 100.5 100.5 26.6 0 52.2-10.6 71-29.4l79.1-79.1C517.4 240.6 528 215.1 528 188.5 528 133 483 88 427.5 88zm-200 56c-26.6 0-52.2 10.6-71 29.4L77.4 252.5c-18.8 18.8-29.4 44.4-29.4 71 0 55.5 45 100.5 100.5 100.5 21.4 0 42.2-6.9 59.3-19.4 11.4 11.8 24.4 22.1 38.4 30.7-27 23.6-61.7 36.7-97.7 36.7-82 0-148.5-66.5-148.5-148.5 0-39.4 15.6-77.1 43.5-105l79.1-79.1c27.8-27.8 65.6-43.5 105-43.5 82 0 148.5 66.5 148.5 148.5 0 17.9-3.2 35.5-9.4 51.9-4.6 12.4-18.5 18.7-30.9 14.1S317 292 321.6 279.6c4.2-11.1 6.4-23 6.4-35.1 0-55.5-45-100.5-100.5-100.5z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "primary": true,
+        "group": "inline",
+        "priority": 30
+      },
+      "insertion": {
+        "text": "[](https://)",
+        "caretOffset": 1
+      },
+      "label": {
+        "en": "Link",
+        "zh": "链接"
+      },
+      "description": {
+        "en": "Insert an inline link template",
+        "zh": "插入行内链接模板"
+      }
+    },
+    {
+      "id": "reflink",
+      "kind": "inline",
+      "keywords": [
+        "reference"
+      ],
+      "iconKey": "icon:FaLink",
+      "icon": {
+        "file": "fa_link.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-link\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(2,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M427.5 88c-21.4 0-42.2 6.9-59.3 19.4-11.4-11.7-24.4-22.1-38.4-30.7 27-23.6 61.7-36.7 97.7-36.7 82 0 148.5 66.5 148.5 148.5 0 39.4-15.6 77.1-43.5 105l-79.1 79.1c-27.8 27.8-65.6 43.5-105 43.5-82 0-148.5-66.5-148.5-148.5 0-17.9 3.2-35.5 9.4-51.9 4.6-12.4 18.5-18.7 30.9-14.1S259 220 254.4 232.4c-4.2 11.1-6.4 23-6.4 35.2 0 55.5 45 100.5 100.5 100.5 26.6 0 52.2-10.6 71-29.4l79.1-79.1C517.4 240.6 528 215.1 528 188.5 528 133 483 88 427.5 88zm-200 56c-26.6 0-52.2 10.6-71 29.4L77.4 252.5c-18.8 18.8-29.4 44.4-29.4 71 0 55.5 45 100.5 100.5 100.5 21.4 0 42.2-6.9 59.3-19.4 11.4 11.8 24.4 22.1 38.4 30.7-27 23.6-61.7 36.7-97.7 36.7-82 0-148.5-66.5-148.5-148.5 0-39.4 15.6-77.1 43.5-105l79.1-79.1c27.8-27.8 65.6-43.5 105-43.5 82 0 148.5 66.5 148.5 148.5 0 17.9-3.2 35.5-9.4 51.9-4.6 12.4-18.5 18.7-30.9 14.1S317 292 321.6 279.6c4.2-11.1 6.4-23 6.4-35.1 0-55.5-45-100.5-100.5-100.5z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "subGroup": "links",
+        "priority": 10
+      },
+      "insertion": {
+        "text": "[][id]",
+        "caretOffset": 1
+      },
+      "label": {
+        "en": "Reference Link",
+        "zh": "引用式链接"
+      },
+      "description": {
+        "en": "Insert a reference-style link",
+        "zh": "插入引用式链接"
+      }
+    },
+    {
+      "id": "linkdef",
+      "kind": "block",
+      "keywords": [
+        "reference",
+        "definition"
+      ],
+      "iconKey": "icon:FaLink",
+      "icon": {
+        "file": "fa_link.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-link\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(2,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M427.5 88c-21.4 0-42.2 6.9-59.3 19.4-11.4-11.7-24.4-22.1-38.4-30.7 27-23.6 61.7-36.7 97.7-36.7 82 0 148.5 66.5 148.5 148.5 0 39.4-15.6 77.1-43.5 105l-79.1 79.1c-27.8 27.8-65.6 43.5-105 43.5-82 0-148.5-66.5-148.5-148.5 0-17.9 3.2-35.5 9.4-51.9 4.6-12.4 18.5-18.7 30.9-14.1S259 220 254.4 232.4c-4.2 11.1-6.4 23-6.4 35.2 0 55.5 45 100.5 100.5 100.5 26.6 0 52.2-10.6 71-29.4l79.1-79.1C517.4 240.6 528 215.1 528 188.5 528 133 483 88 427.5 88zm-200 56c-26.6 0-52.2 10.6-71 29.4L77.4 252.5c-18.8 18.8-29.4 44.4-29.4 71 0 55.5 45 100.5 100.5 100.5 21.4 0 42.2-6.9 59.3-19.4 11.4 11.8 24.4 22.1 38.4 30.7-27 23.6-61.7 36.7-97.7 36.7-82 0-148.5-66.5-148.5-148.5 0-39.4 15.6-77.1 43.5-105l79.1-79.1c27.8-27.8 65.6-43.5 105-43.5 82 0 148.5 66.5 148.5 148.5 0 17.9-3.2 35.5-9.4 51.9-4.6 12.4-18.5 18.7-30.9 14.1S317 292 321.6 279.6c4.2-11.1 6.4-23 6.4-35.1 0-55.5-45-100.5-100.5-100.5z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "subGroup": "links",
+        "priority": 20
+      },
+      "insertion": {
+        "text": "[id]: https://example.com \"Title\"\n",
+        "caretOffset": 34
+      },
+      "label": {
+        "en": "Link Definition",
+        "zh": "链接定义"
+      },
+      "description": {
+        "en": "Insert a link reference definition",
+        "zh": "插入链接引用定义"
+      }
+    },
+    {
+      "id": "autolink",
+      "kind": "inline",
+      "keywords": [
+        "url",
+        "email"
+      ],
+      "iconKey": null,
+      "icon": null,
+      "toolbar": null,
+      "insertion": {
+        "text": "<>",
+        "caretOffset": 1
+      },
+      "label": {
+        "en": "Autolink",
+        "zh": "自动链接"
+      },
+      "description": {
+        "en": "Insert an automatic angle-bracket link",
+        "zh": "插入尖括号自动链接"
+      }
+    },
+    {
+      "id": "image",
+      "kind": "inline",
+      "keywords": [
+        "media",
+        "alt"
+      ],
+      "iconKey": null,
+      "icon": null,
+      "toolbar": null,
+      "insertion": {
+        "text": "![](https://example.com/image.png)",
+        "caretOffset": 2
+      },
+      "label": {
+        "en": "Image",
+        "zh": "图片"
+      },
+      "description": {
+        "en": "Insert an image template",
+        "zh": "插入图片模板"
+      }
+    },
+    {
+      "id": "image-size",
+      "kind": "inline",
+      "keywords": [
+        "width",
+        "height"
+      ],
+      "iconKey": null,
+      "icon": null,
+      "toolbar": null,
+      "insertion": {
+        "text": "![](image.png | width=300)",
+        "caretOffset": 2
+      },
+      "label": {
+        "en": "Sized Image",
+        "zh": "指定尺寸图片"
+      },
+      "description": {
+        "en": "Insert a sized image template",
+        "zh": "插入指定尺寸图片模板"
+      }
+    },
+    {
+      "id": "quote",
+      "kind": "block",
+      "keywords": [
+        "blockquote"
+      ],
+      "iconKey": "icon:FaBlockquote",
+      "icon": {
+        "file": "fa_block-quote.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-block-quote\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(4,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM128 256c0-17.7 14.3-32 32-32l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M0 256c0-17.7 14.3-32 32-32s32 14.3 32 32l0 160c0 17.7-14.3 32-32 32S0 433.7 0 416L0 256z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "primary": true,
+        "group": "blocks",
+        "priority": 10
+      },
+      "insertion": {
+        "text": "> ",
+        "caretOffset": 2
+      },
+      "label": {
+        "en": "Blockquote",
+        "zh": "块引用"
+      },
+      "description": {
+        "en": "Insert a blockquote marker",
+        "zh": "插入块引用标记"
+      }
+    },
+    {
+      "id": "callout",
+      "kind": "block",
+      "keywords": [
+        "note",
+        "warning",
+        "tip"
+      ],
+      "iconKey": null,
+      "icon": null,
+      "toolbar": null,
+      "insertion": {
+        "text": "> [!NOTE]\n> ",
+        "caretOffset": 12
+      },
+      "label": {
+        "en": "Callout",
+        "zh": "提示块"
+      },
+      "description": {
+        "en": "Insert a callout block template",
+        "zh": "插入提示块模板"
+      }
+    },
+    {
+      "id": "ul",
+      "kind": "block",
+      "keywords": [
+        "bullet",
+        "list"
+      ],
+      "iconKey": "icon:FaListUl",
+      "icon": {
+        "file": "fa_list-ul.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-list-ul\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(3,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M160 96c0-17.7 14.3-32 32-32l288 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32l288 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32l288 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0c-17.7 0-32-14.3-32-32z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M48 144a48 48 0 1 0 0-96 48 48 0 1 0 0 96zM96 256a48 48 0 1 0 -96 0 48 48 0 1 0 96 0zm0 160a48 48 0 1 0 -96 0 48 48 0 1 0 96 0z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "lists",
+        "priority": 10
+      },
+      "insertion": {
+        "text": "- ",
+        "caretOffset": 2
+      },
+      "label": {
+        "en": "Unordered List",
+        "zh": "无序列表"
+      },
+      "description": {
+        "en": "Insert an unordered list item",
+        "zh": "插入无序列表项"
+      }
+    },
+    {
+      "id": "ol",
+      "kind": "block",
+      "keywords": [
+        "numbered",
+        "list"
+      ],
+      "iconKey": "icon:FaListOl",
+      "icon": {
+        "file": "fa_list-ol.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-list-ol\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(3,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M192 96c0-17.7 14.3-32 32-32l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M24 48C10.7 48 0 58.8 0 72S10.7 96 24 96l24 0 0 80-24 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l96 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-24 0 0-104c0-13.3-10.7-24-24-24L24 48zM70 288c-14.3 0-28.2 4.6-39.6 13.2L9.6 316.8c-10.6 8-12.8 23-4.8 33.6s23 12.8 33.6 4.8l20.8-15.6c3.1-2.3 6.9-3.6 10.8-3.6l4.9 0c7.2 0 13.1 5.9 13.1 13.1 0 4.2-2 8.1-5.4 10.6L12.1 411C4.5 416.5 0 425.3 0 434.7 0 450.9 13.1 464 29.3 464l90.7 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-33.2 0 24-17.5c15.8-11.5 25.2-29.9 25.2-49.4 0-33.7-27.4-61.1-61.1-61.1L70 288z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "lists",
+        "priority": 20
+      },
+      "insertion": {
+        "text": "1. ",
+        "caretOffset": 3
+      },
+      "label": {
+        "en": "Ordered List",
+        "zh": "有序列表"
+      },
+      "description": {
+        "en": "Insert an ordered list item",
+        "zh": "插入有序列表项"
+      }
+    },
+    {
+      "id": "task",
+      "kind": "block",
+      "keywords": [
+        "checkbox",
+        "todo"
+      ],
+      "iconKey": "icon:FaListCheck",
+      "icon": {
+        "file": "fa_list-check.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-list-check\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(3,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M160 416c0-17.7 14.3-32 32-32l288 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0c-17.7 0-32-14.3-32-32zM224 96c0-17.7 14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M139.7 69.8c7.6-10.9 5-25.8-5.9-33.4s-25.8-5-33.4 5.9L60.7 98.8 41 79C31.6 69.7 16.4 69.7 7 79S-2.3 103.6 7 113l40 40c5 5 12 7.6 19.1 6.9s13.5-4.3 17.6-10.1l56-80zm0 160c7.6-10.9 5-25.8-5.9-33.4s-25.8-5-33.4 5.9L60.7 258.8 41 239c-9.4-9.4-24.6-9.4-33.9 0S-2.3 263.6 7 273l40 40c5 5 12 7.6 19.1 6.9s13.5-4.3 17.6-10.1l56-80zM64 456a40 40 0 1 0 0-80 40 40 0 1 0 0 80z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "lists",
+        "priority": 30
+      },
+      "insertion": {
+        "text": "- [ ] ",
+        "caretOffset": 6
+      },
+      "label": {
+        "en": "Task List",
+        "zh": "任务列表"
+      },
+      "description": {
+        "en": "Insert a task list item",
+        "zh": "插入任务列表项"
+      }
+    },
+    {
+      "id": "codeblock",
+      "kind": "block",
+      "keywords": [
+        "triple backtick",
+        "fence"
+      ],
+      "iconKey": "icon:FaCode",
+      "icon": {
+        "file": "fa_code.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-code\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(2,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M193.2 471.2c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6s-34.7 5-39.6 22l-128 448z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M425.4 137.4c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 150.6 182.6c12.5-12.5 12.5-32.8 0-45.3z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "primary": true,
+        "group": "blocks",
+        "priority": 20,
+        "action": "toggleCodeBlock"
+      },
+      "insertion": {
+        "text": "```\n\n```",
+        "caretOffset": 4
+      },
+      "label": {
+        "en": "Code Block",
+        "zh": "代码块"
+      },
+      "description": {
+        "en": "Insert a fenced code block template",
+        "zh": "插入围栏代码块模板"
+      }
+    },
+    {
+      "id": "mathblock",
+      "kind": "block",
+      "keywords": [
+        "katex",
+        "equation"
+      ],
+      "iconKey": "icon:FaFunction",
+      "icon": {
+        "file": "fa_function.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-function\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(1,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M224 320c0-65.6 19.6-126.7 53.3-177.7 9.8-14.7 29.6-18.8 44.3-9s18.8 29.6 9 44.3C303.7 218.4 288 267.3 288 320s15.7 101.6 42.7 142.3c9.8 14.7 5.7 34.6-9 44.3s-34.6 5.7-44.3-9C243.6 446.7 224 385.6 224 320zM533.3 177.7c-9.8-14.7-5.7-34.6 9-44.3s34.6-5.7 44.3 9C620.4 193.3 640 254.4 640 320s-19.6 126.7-53.3 177.7c-9.8 14.7-29.6 18.8-44.3 9s-18.8-29.6-9-44.3c27-40.7 42.7-89.6 42.7-142.3s-15.7-101.6-42.7-142.3z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M160 0C107 0 64 43 64 96l0 96-32 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l32 0 0 127.5c0 16.1-12 29.8-28 31.8l-7.9 1C10.5 418.4-1.9 434.4 .2 452s18.2 30 35.7 27.8l7.9-1c48-6 84.1-46.8 84.1-95.3l0-127.5 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-32 0 0-96c0-17.7 14.3-32 32-32l32 0c17.7 0 32-14.3 32-32S209.7 0 192 0L160 0zM398.6 241.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l33.4 33.4-33.4 33.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l33.4-33.4 33.4 33.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-33.4-33.4 33.4-33.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-33.4 33.4-33.4-33.4z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "subGroup": "math",
+        "priority": 20
+      },
+      "insertion": {
+        "text": "$$\n\n$$",
+        "caretOffset": 3
+      },
+      "label": {
+        "en": "Math Block",
+        "zh": "数学块"
+      },
+      "description": {
+        "en": "Insert a fenced math block template",
+        "zh": "插入围栏数学块模板"
+      }
+    },
+    {
+      "id": "mermaid",
+      "kind": "block",
+      "keywords": [
+        "diagram",
+        "flowchart"
+      ],
+      "iconKey": "icon:FaChartDiagram",
+      "icon": {
+        "file": "fa_chart-diagram.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-chart-diagram\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(3,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M40 304l0 48 48 0 0-48c0-22.1 17.9-40 40-40l56 0 48 48 0 40 48 0 0-40 48-48 56 0c22.1 0 40 17.9 40 40l0 48 48 0 0-48c0-48.6-39.4-88-88-88l-56 0-48-48 0-40-48 0 0 40-48 48-56 0c-48.6 0-88 39.4-88 88z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M32 80c0-26.5 21.5-48 48-48l352 0c26.5 0 48 21.5 48 48s-21.5 48-48 48L80 128c-26.5 0-48-21.5-48-48zm0 272l64 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32zm192 0l64 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32zm192 0l64 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "priority": 40
+      },
+      "insertion": {
+        "text": "```mermaid\n\n```",
+        "caretOffset": 11
+      },
+      "label": {
+        "en": "Mermaid Diagram",
+        "zh": "Mermaid 图表"
+      },
+      "description": {
+        "en": "Insert a Mermaid diagram block",
+        "zh": "插入 Mermaid 图表块"
+      }
+    },
+    {
+      "id": "indentcode",
+      "kind": "block",
+      "keywords": [
+        "code",
+        "indent"
+      ],
+      "iconKey": "icon:FaCode",
+      "icon": {
+        "file": "fa_code.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-code\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(2,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M193.2 471.2c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6s-34.7 5-39.6 22l-128 448z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M425.4 137.4c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 150.6 182.6c12.5-12.5 12.5-32.8 0-45.3z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "subGroup": "code",
+        "priority": 20
+      },
+      "insertion": {
+        "text": "    ",
+        "caretOffset": 4
+      },
+      "label": {
+        "en": "Indented Code",
+        "zh": "缩进代码"
+      },
+      "description": {
+        "en": "Insert an indented code line",
+        "zh": "插入缩进代码行"
+      }
+    },
+    {
+      "id": "table",
+      "kind": "block",
+      "keywords": [
+        "columns",
+        "rows"
+      ],
+      "iconKey": "icon:FaTable",
+      "icon": {
+        "file": "fa_table.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-table\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(4,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M48 160l152 0 0 104-152 0 0-104zm0 152l152 0 0 120-136 0c-8.8 0-16-7.2-16-16l0-104zM248 160l152 0 0 104-152 0 0-104zm0 152l152 0 0 104c0 8.8-7.2 16-16 16l-136 0 0-120z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M384 32c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64l-320 0-6.5-.3C25.2 476.4 0 449.1 0 416L0 96C0 60.7 28.7 32 64 32l320 0zM48 312l0 104c0 8.8 7.2 16 16 16l136 0 0-120-152 0zm200 0l0 120 136 0c8.8 0 16-7.2 16-16l0-104-152 0zM48 264l152 0 0-104-152 0 0 104zm200 0l152 0 0-104-152 0 0 104z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "priority": 50
+      },
+      "insertion": {
+        "text": "| Column A | Column B |\n| --- | --- |\n|  | |",
+        "caretOffset": 40
+      },
+      "label": {
+        "en": "Table",
+        "zh": "表格"
+      },
+      "description": {
+        "en": "Insert a markdown table template",
+        "zh": "插入 markdown 表格模板"
+      }
+    },
+    {
+      "id": "hr",
+      "kind": "block",
+      "keywords": [
+        "separator",
+        "horizontal rule"
+      ],
+      "iconKey": "icon:FaDash",
+      "icon": {
+        "file": "fa_dash.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-dash\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(3,3) scale(0.03125)\">\n    <path class=\"tsv-icon-base-fill\" d=\"M0 256c0-17.7 14.3-32 32-32l448 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "priority": 60
+      },
+      "insertion": {
+        "text": "---\n",
+        "caretOffset": 4
+      },
+      "label": {
+        "en": "Thematic Break",
+        "zh": "主题分隔线"
+      },
+      "description": {
+        "en": "Insert a thematic break",
+        "zh": "插入主题分隔线"
+      }
+    },
+    {
+      "id": "details",
+      "kind": "block",
+      "keywords": [
+        "collapsible",
+        "summary"
+      ],
+      "iconKey": "icon:ItemExpand",
+      "icon": {
+        "file": "item_expand.svg",
+        "markup": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-item-expand\">\n<path d=\"M7.5 9L10.9059 12.8925C10.9557 12.9494 11.0443 12.9494 11.0941 12.8925L14.5 9\" stroke-width=\"1.75\" stroke-linecap=\"round\" class=\"tsv-icon-base-stroke\"/>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "spoiler",
+        "priority": 20
+      },
+      "insertion": {
+        "text": ":::details Summary\n\n:::",
+        "caretOffset": 19
+      },
+      "label": {
+        "en": "Details / Summary",
+        "zh": "详情 / 摘要"
+      },
+      "description": {
+        "en": "Insert a details/summary block",
+        "zh": "插入详情/摘要块"
+      }
+    },
+    {
+      "id": "left",
+      "kind": "block",
+      "keywords": [
+        "align",
+        "alignment",
+        "left"
+      ],
+      "iconKey": "icon:FaAlignLeft",
+      "icon": {
+        "file": "fa_align-left.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-align-left\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(4,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M0 64C0 81.7 14.3 96 32 96l224 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 32C14.3 32 0 46.3 0 64zM0 320c0 17.7 14.3 32 32 32l224 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 288c-17.7 0-32 14.3-32 32z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M416 480c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 416c-17.7 0-32 14.3-32 32s14.3 32 32 32l384 0zm0-256c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l384 0z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "subGroup": "align",
+        "priority": 10
+      },
+      "insertion": {
+        "text": ":::left\n\n:::",
+        "caretOffset": 8
+      },
+      "label": {
+        "en": "Align Left",
+        "zh": "左对齐"
+      },
+      "description": {
+        "en": "Insert a left-aligned block",
+        "zh": "插入左对齐块"
+      }
+    },
+    {
+      "id": "center",
+      "kind": "block",
+      "keywords": [
+        "align",
+        "alignment",
+        "center"
+      ],
+      "iconKey": "icon:FaAlignCenter",
+      "icon": {
+        "file": "fa_align-center.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-align-center\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(4,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M96 64c0 17.7 14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L128 32c-17.7 0-32 14.3-32 32zm0 256c0 17.7 14.3 32 32 32l192 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-192 0c-17.7 0-32 14.3-32 32z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M32 480c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 480zm0-256c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 224z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "subGroup": "align",
+        "priority": 20
+      },
+      "insertion": {
+        "text": ":::center\n\n:::",
+        "caretOffset": 10
+      },
+      "label": {
+        "en": "Align Center",
+        "zh": "居中对齐"
+      },
+      "description": {
+        "en": "Insert a centered block",
+        "zh": "插入居中块"
+      }
+    },
+    {
+      "id": "right",
+      "kind": "block",
+      "keywords": [
+        "align",
+        "alignment",
+        "right"
+      ],
+      "iconKey": "icon:FaAlignRight",
+      "icon": {
+        "file": "fa_align-right.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-align-right\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(4,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M160 64c0 17.7 14.3 32 32 32l224 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L192 32c-17.7 0-32 14.3-32 32zm0 256c0 17.7 14.3 32 32 32l224 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-224 0c-17.7 0-32 14.3-32 32z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M32 480c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 480zm0-256c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 224z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "subGroup": "align",
+        "priority": 30
+      },
+      "insertion": {
+        "text": ":::right\n\n:::",
+        "caretOffset": 9
+      },
+      "label": {
+        "en": "Align Right",
+        "zh": "右对齐"
+      },
+      "description": {
+        "en": "Insert a right-aligned block",
+        "zh": "插入右对齐块"
+      }
+    },
+    {
+      "id": "justify",
+      "kind": "block",
+      "keywords": [
+        "align",
+        "alignment",
+        "justify"
+      ],
+      "iconKey": "icon:FaAlignJustify",
+      "icon": {
+        "file": "fa_align-justify.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-align-justify\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(4,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"M0 64C0 81.7 14.3 96 32 96l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 32C14.3 32 0 46.3 0 64zM0 320c0 17.7 14.3 32 32 32l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 288c-17.7 0-32 14.3-32 32z\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M32 480c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 480zm0-256c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 224z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "subGroup": "align",
+        "priority": 40
+      },
+      "insertion": {
+        "text": ":::justify\n\n:::",
+        "caretOffset": 11
+      },
+      "label": {
+        "en": "Justify Block",
+        "zh": "两端对齐块"
+      },
+      "description": {
+        "en": "Insert a justified block",
+        "zh": "插入两端对齐块"
+      }
+    },
+    {
+      "id": "fn",
+      "kind": "inline",
+      "keywords": [
+        "footnote",
+        "reference"
+      ],
+      "iconKey": "icon:FaAsterisk",
+      "icon": {
+        "file": "fa_asterisk.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-asterisk\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(4,3) scale(0.03125)\">\n    <path class=\"tsv-icon-base-fill\" d=\"M224 0c17.7 0 32 14.3 32 32l0 168.6 144-83.1c15.3-8.8 34.9-3.6 43.7 11.7s3.6 34.9-11.7 43.7L288 256 432 339.1c15.3 8.8 20.6 28.4 11.7 43.7s-28.4 20.6-43.7 11.7L256 311.4 256 480c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-168.6-144 83.1c-15.3 8.8-34.9 3.6-43.7-11.7S.7 348 16 339.1L160 256 16 172.9C.7 164-4.5 144.5 4.3 129.1S32.7 108.6 48 117.4L192 200.6 192 32c0-17.7 14.3-32 32-32z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "subGroup": "footnote",
+        "priority": 10
+      },
+      "insertion": {
+        "text": "[^]",
+        "caretOffset": 2
+      },
+      "label": {
+        "en": "Footnote Reference",
+        "zh": "脚注引用"
+      },
+      "description": {
+        "en": "Insert a footnote reference",
+        "zh": "插入脚注引用"
+      }
+    },
+    {
+      "id": "fndef",
+      "kind": "block",
+      "keywords": [
+        "footnote",
+        "definition"
+      ],
+      "iconKey": "icon:FaAsterisk",
+      "icon": {
+        "file": "fa_asterisk.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-asterisk\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(4,3) scale(0.03125)\">\n    <path class=\"tsv-icon-base-fill\" d=\"M224 0c17.7 0 32 14.3 32 32l0 168.6 144-83.1c15.3-8.8 34.9-3.6 43.7 11.7s3.6 34.9-11.7 43.7L288 256 432 339.1c15.3 8.8 20.6 28.4 11.7 43.7s-28.4 20.6-43.7 11.7L256 311.4 256 480c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-168.6-144 83.1c-15.3 8.8-34.9 3.6-43.7-11.7S.7 348 16 339.1L160 256 16 172.9C.7 164-4.5 144.5 4.3 129.1S32.7 108.6 48 117.4L192 200.6 192 32c0-17.7 14.3-32 32-32z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": {
+        "includeInToolbar": true,
+        "group": "others",
+        "subGroup": "footnote",
+        "priority": 20
+      },
+      "insertion": {
+        "text": "[^id]: ",
+        "caretOffset": 7
+      },
+      "label": {
+        "en": "Footnote Definition",
+        "zh": "脚注定义"
+      },
+      "description": {
+        "en": "Insert a footnote definition",
+        "zh": "插入脚注定义"
+      }
+    },
+    {
+      "id": "escape",
+      "kind": "inline",
+      "keywords": [
+        "literal",
+        "backslash"
+      ],
+      "iconKey": null,
+      "icon": null,
+      "toolbar": null,
+      "insertion": {
+        "text": "\\",
+        "caretOffset": 1
+      },
+      "label": {
+        "en": "Escape Character",
+        "zh": "转义字符"
+      },
+      "description": {
+        "en": "Insert an escape prefix",
+        "zh": "插入转义前缀"
+      }
+    },
+    {
+      "id": "entity",
+      "kind": "inline",
+      "keywords": [
+        "ampersand",
+        "html"
+      ],
+      "iconKey": null,
+      "icon": null,
+      "toolbar": null,
+      "insertion": {
+        "text": "&;",
+        "caretOffset": 1
+      },
+      "label": {
+        "en": "HTML Entity",
+        "zh": "HTML 实体"
+      },
+      "description": {
+        "en": "Insert an HTML entity template",
+        "zh": "插入 HTML 实体模板"
+      }
+    },
+    {
+      "id": "url",
+      "kind": "inline",
+      "keywords": [
+        "link",
+        "http"
+      ],
+      "iconKey": "icon:FaLink",
+      "icon": {
+        "file": "fa_link.svg",
+        "markup": "<svg viewBox=\"0 0 22 22\" xmlns=\"http://www.w3.org/2000/svg\" style=\"fill: none\" class=\"tsv-icon-fa-link\">\n<!--! Font Awesome Pro 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2026 Fonticons, Inc. -->\n  <g transform=\"translate(2,3) scale(0.03125)\">\n    <path class=\"tsv-icon-subtitle-fill\" d=\"\"/>\n    <path class=\"tsv-icon-base-fill\" d=\"M427.5 88c-21.4 0-42.2 6.9-59.3 19.4-11.4-11.7-24.4-22.1-38.4-30.7 27-23.6 61.7-36.7 97.7-36.7 82 0 148.5 66.5 148.5 148.5 0 39.4-15.6 77.1-43.5 105l-79.1 79.1c-27.8 27.8-65.6 43.5-105 43.5-82 0-148.5-66.5-148.5-148.5 0-17.9 3.2-35.5 9.4-51.9 4.6-12.4 18.5-18.7 30.9-14.1S259 220 254.4 232.4c-4.2 11.1-6.4 23-6.4 35.2 0 55.5 45 100.5 100.5 100.5 26.6 0 52.2-10.6 71-29.4l79.1-79.1C517.4 240.6 528 215.1 528 188.5 528 133 483 88 427.5 88zm-200 56c-26.6 0-52.2 10.6-71 29.4L77.4 252.5c-18.8 18.8-29.4 44.4-29.4 71 0 55.5 45 100.5 100.5 100.5 21.4 0 42.2-6.9 59.3-19.4 11.4 11.8 24.4 22.1 38.4 30.7-27 23.6-61.7 36.7-97.7 36.7-82 0-148.5-66.5-148.5-148.5 0-39.4 15.6-77.1 43.5-105l79.1-79.1c27.8-27.8 65.6-43.5 105-43.5 82 0 148.5 66.5 148.5 148.5 0 17.9-3.2 35.5-9.4 51.9-4.6 12.4-18.5 18.7-30.9 14.1S317 292 321.6 279.6c4.2-11.1 6.4-23 6.4-35.1 0-55.5-45-100.5-100.5-100.5z\"/>\n  </g>\n</svg>"
+      },
+      "toolbar": null,
+      "insertion": {
+        "text": "https://",
+        "caretOffset": 8
+      },
+      "label": {
+        "en": "Plain URL",
+        "zh": "纯 URL"
+      },
+      "description": {
+        "en": "Insert a plain URL template",
+        "zh": "插入纯 URL 模板"
+      }
+    }
+  ]
+}

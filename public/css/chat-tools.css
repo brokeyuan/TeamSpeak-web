@@ -1,0 +1,817 @@
+/* TS6-native two-row chat composer. Load after the shared chat and theme styles. */
+
+.chat-form.chat-tools-mounted {
+  --ts-chat-tools-surface: #222a3c;
+  --ts-chat-tools-compose-bg: #2b3346;
+  --ts-chat-tools-border: #697a97;
+  --ts-chat-tools-separator: #1d1f20;
+  --ts-chat-tools-text: #c8cace;
+  --ts-chat-tools-bright: #fff;
+  --ts-chat-tools-placeholder: #697a97;
+  --ts-chat-tools-hover: rgb(255 255 255 / 9%);
+  --ts-chat-tools-active: rgb(255 255 255 / 14%);
+  --ts-chat-tools-popover-bg: #2b3346;
+  --ts-chat-tools-field-bg: #202633;
+  --ts-chat-tools-field-border: #697a97;
+  background: var(--panel);
+  border: 0;
+  display: grid;
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 10px;
+  position: relative;
+}
+
+:root[data-theme="light"] .chat-form.chat-tools-mounted {
+  --ts-chat-tools-surface: #ebebeb;
+  --ts-chat-tools-compose-bg: #f5f5f5;
+  --ts-chat-tools-border: #a4bae0;
+  --ts-chat-tools-separator: #bdbdbd;
+  --ts-chat-tools-text: #494949;
+  --ts-chat-tools-bright: #252b33;
+  --ts-chat-tools-placeholder: #445d77;
+  --ts-chat-tools-hover: rgb(37 43 51 / 7%);
+  --ts-chat-tools-active: rgb(37 43 51 / 12%);
+  --ts-chat-tools-popover-bg: #f5f5f5;
+  --ts-chat-tools-field-bg: #fff;
+  --ts-chat-tools-field-border: #b8c5dc;
+}
+
+.ts-chat-input-edit-toolbar {
+  align-items: center;
+  background: var(--ts-chat-tools-surface);
+  border: 1px solid var(--ts-chat-tools-border);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  box-sizing: border-box;
+  color: var(--tsv-icon-base);
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  height: 31px;
+  min-height: 31px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1px 9px;
+  position: relative;
+  scrollbar-width: none;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+.ts-chat-input-edit-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.ts-chat-input-edit-toolbar[hidden],
+.ts-chat-tools-popover[hidden] {
+  display: none !important;
+}
+
+.ts-chat-tools-control {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+  position: relative;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-input-edit-toolbar .ts-chat-input-edit-toolbar-button {
+  align-items: center;
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  font: 500 13px/1 var(--font, "Segoe UI", sans-serif);
+  height: 27px;
+  justify-content: center;
+  min-width: 27.5px;
+  padding: 0 3px;
+  position: relative;
+  inset: auto;
+  right: auto;
+  top: auto;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-input-edit-toolbar .ts-chat-input-edit-toolbar-button:hover {
+  background: var(--ts-chat-tools-hover);
+  color: var(--ts-chat-tools-bright);
+}
+
+.chat-form.chat-tools-mounted .ts-chat-input-edit-toolbar .ts-chat-input-edit-toolbar-button:active {
+  background: var(--ts-chat-tools-active);
+}
+
+.chat-form.chat-tools-mounted .ts-chat-input-edit-toolbar .ts-chat-input-edit-toolbar-button:disabled {
+  cursor: default;
+  opacity: .42;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-input-edit-toolbar .ts-chat-input-edit-toolbar-button:focus-visible,
+.ts-chat-tools-popover button:focus-visible,
+.ts-chat-tools-popover input:focus-visible {
+  outline: 2px solid var(--site-secondary, #2580c3);
+  outline-offset: -1px;
+}
+
+.ts-chat-tools-button-icon {
+  align-items: center;
+  display: inline-flex;
+  height: 16px;
+  justify-content: center;
+  line-height: 1;
+  pointer-events: none;
+  width: 16px;
+}
+
+.ts-chat-tools-button-icon.is-bold { font-weight: 800; }
+.ts-chat-tools-button-icon.is-italic { font-style: italic; font-family: Georgia, serif; font-weight: 700; }
+.ts-chat-tools-button-icon.is-strike { text-decoration: line-through; }
+.ts-chat-tools-button-icon.is-underline { text-decoration: underline; text-underline-offset: 2px; }
+
+.chat-form.chat-tools-mounted .ts-chat-input-edit-toolbar .ts-chat-tools-dropdown-button {
+  gap: 2px;
+  justify-content: flex-start;
+  min-width: 41px;
+  padding: 0 1px 0 5px;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-input-edit-toolbar .ts-chat-tools-more-button {
+  gap: 2px;
+  min-width: 0;
+  padding: 0 5px 0 5px;
+}
+
+.ts-chat-tools-more-label {
+  line-height: 1;
+}
+
+.ts-chat-tools-chevron {
+  color: var(--tsv-font-subtitle-color);
+  align-items: center;
+  display: inline-flex;
+  height: 10px;
+  justify-content: center;
+  pointer-events: none;
+  width: 10px;
+}
+
+.ts-chat-tools-chevron-icon {
+  display: block;
+  height: 10px;
+  width: 10px;
+}
+
+.ts-chat-tools-native-icon {
+  display: block;
+  height: 16px;
+  overflow: visible;
+  width: 16px;
+}
+
+.ts-chat-tools-native-icon .tsv-icon-base-fill {
+  fill: currentColor;
+}
+
+.ts-chat-tools-native-icon .tsv-icon-subtitle-fill {
+  fill: var(--tsv-font-subtitle-color);
+}
+
+.ts-chat-tools-native-icon .tsv-icon-base-stroke {
+  stroke: currentColor;
+}
+
+.ts-chat-tools-native-icon .tsv-icon-subtitle-stroke {
+  stroke: var(--tsv-font-subtitle-color);
+}
+
+.ts-chat-tools-popover {
+  background: var(--ts-chat-tools-popover-bg, #2b3346);
+  border: 1px solid var(--ts-chat-tools-border, #697a97);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 28%);
+  box-sizing: border-box;
+  color: var(--ts-chat-tools-text, #c8cace);
+  font: 13px/1.35 var(--font, "Segoe UI", sans-serif);
+  max-height: min(360px, 60vh);
+  max-width: calc(100vw - 16px);
+  overflow: auto;
+  padding: 5px;
+  position: absolute;
+  bottom: calc(100% - 4px);
+  left: 11px;
+  z-index: 20;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-popover button {
+  bottom: auto;
+  height: auto;
+  left: auto;
+  position: static;
+  right: auto;
+  top: auto;
+}
+
+.ts-chat-tools-menu {
+  min-width: 178px;
+}
+
+.ts-chat-tools-menu-title {
+  color: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  margin: 0;
+  opacity: .7;
+  padding: 4px 8px 6px;
+}
+
+.ts-chat-tools-menu-item {
+  align-items: center;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  gap: 8px;
+  min-height: 29px;
+  padding: 4px 8px;
+  text-align: left;
+  width: 100%;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-menu-item {
+  color: var(--ts-chat-tools-text, #c8cace);
+}
+
+.ts-chat-tools-menu-item:hover,
+.ts-chat-tools-menu-item:focus-visible {
+  background: var(--ts-chat-tools-hover);
+  outline: 0;
+}
+
+.ts-chat-tools-menu-mark {
+  align-items: center;
+  color: inherit;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 700;
+  height: 18px;
+  justify-content: center;
+  width: 18px;
+}
+
+.ts-chat-tools-menu-mark .ts-chat-tools-native-icon {
+  height: 16px;
+  width: 16px;
+}
+
+.ts-chat-tools-emoji-panel {
+  min-width: 222px;
+  right: 11px;
+  left: auto;
+}
+
+.ts-chat-tools-emoji-grid {
+  display: grid;
+  gap: 2px;
+  grid-template-columns: repeat(6, 33px);
+}
+
+.ts-chat-tools-emoji {
+  align-items: center;
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  font: 20px/1 "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  height: 31px;
+  justify-content: center;
+  padding: 0;
+  width: 31px;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-popover .ts-chat-tools-emoji {
+  color: inherit;
+  height: 31px;
+}
+
+.ts-chat-tools-emoji:hover,
+.ts-chat-tools-emoji:focus-visible {
+  background: var(--ts-chat-tools-hover);
+  border-color: var(--ts-chat-tools-border);
+  outline: 0;
+}
+
+.ts-chat-tools-link-panel {
+  box-sizing: border-box;
+  min-width: min(290px, calc(100vw - 16px));
+  padding: 8px;
+  right: 11px;
+  left: auto;
+}
+
+.ts-chat-tools-link-form {
+  display: grid;
+  gap: 8px;
+}
+
+.ts-chat-tools-field {
+  display: grid;
+  gap: 3px;
+}
+
+.ts-chat-tools-field-label {
+  color: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ts-chat-tools-field-input {
+  background: var(--ts-chat-tools-field-bg, #202633) !important;
+  border: 1px solid var(--ts-chat-tools-field-border, #697a97) !important;
+  border-radius: 4px !important;
+  box-sizing: border-box;
+  color: var(--ts-chat-tools-bright, #fff) !important;
+  font: 12px/1.4 var(--font, "Segoe UI", sans-serif);
+  min-height: 29px !important;
+  padding: 4px 7px !important;
+  width: 100%;
+}
+
+.ts-chat-tools-field-input::placeholder {
+  color: var(--ts-chat-tools-placeholder, #8b95a8);
+}
+
+.ts-chat-tools-error {
+  color: var(--site-accent, #df4d4d);
+  font-size: 11px;
+  margin: 0;
+}
+
+.ts-chat-tools-form-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.ts-chat-tools-primary,
+.ts-chat-tools-secondary {
+  appearance: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font: 600 12px/1 var(--font, "Segoe UI", sans-serif);
+  min-height: 28px;
+  padding: 4px 11px;
+}
+
+.ts-chat-tools-primary {
+  background: var(--site-secondary, #1588fa);
+  border: 1px solid var(--site-secondary, #1588fa);
+}
+
+.ts-chat-tools-secondary {
+  background: transparent;
+  border: 1px solid var(--ts-chat-tools-field-border, #697a97);
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-primary {
+  color: #fff;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-secondary {
+  color: var(--ts-chat-tools-text, #c8cace);
+}
+
+.ts-chat-tools-primary:hover { filter: brightness(1.08); }
+.ts-chat-tools-secondary:hover { background: var(--ts-chat-tools-hover); }
+
+.chat-form.chat-tools-mounted .ts-chat-tools-compose {
+  align-items: center;
+  background: var(--ts-chat-tools-compose-bg);
+  border: 1px solid var(--ts-chat-tools-border);
+  border-top-color: var(--ts-chat-tools-separator);
+  border-radius: 0 0 8px 8px;
+  box-sizing: border-box;
+  display: grid;
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr) 30px 32px;
+  min-height: 36px;
+  min-width: 0;
+  padding-right: 0;
+  position: relative;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-input-edit-toolbar[hidden] + .ts-chat-tools-compose {
+  border-top-color: var(--ts-chat-tools-border);
+  border-radius: 8px;
+}
+
+.ts-chat-tools-compose > .ts-chat-autocomplete {
+  border-bottom: var(--tsv-separation-border, 1px solid var(--ts-chat-tools-separator));
+  box-sizing: border-box;
+  color: var(--ts-chat-tools-text, #c8cace);
+  cursor: default;
+  grid-column: 1 / -1;
+  margin: 0;
+  max-height: 300px;
+  overflow: auto;
+  padding: 10px;
+  width: 100%;
+}
+
+.ts-chat-tools-compose > .ts-chat-autocomplete.closed {
+  display: none;
+}
+
+.ts-chat-autocomplete .tsv-list,
+.ts-chat-autocomplete .ts-autocomplete-list {
+  list-style: none;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.ts-chat-autocomplete .ts-autocomplete-list {
+  padding-top: .25em;
+}
+
+.ts-chat-autocomplete .ts-autocomplete-filter {
+  color: var(--site-text-muted, var(--site-text, #a9b5ca));
+  font-size: var(--tsv-font-size, 13px);
+  line-height: 1.35;
+  padding: 0 var(--tsv-padding-h-small, 4px);
+}
+
+.ts-chat-autocomplete .ts-autocomplete-filter span {
+  color: var(--site-text-bright, #fff);
+}
+
+.ts-chat-autocomplete .tsv-item {
+  align-items: center;
+  border-radius: var(--tsv-border-radius, 4px);
+  box-sizing: border-box;
+  color: var(--site-text, #d2d2d2);
+  display: block;
+  min-height: 34px;
+  padding: 4px 6px;
+  position: relative;
+}
+
+.ts-chat-autocomplete .tsv-item-container {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ts-chat-autocomplete .tsv-item-content {
+  align-items: center;
+  display: flex;
+  gap: var(--tsv-padding-h-small, 4px);
+  min-width: 0;
+}
+
+.ts-chat-autocomplete .tsv-item-text {
+  min-width: 0;
+}
+
+.ts-chat-autocomplete .tsv-item-text-additional,
+.ts-chat-autocomplete .tsv-text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ts-chat-autocomplete .tsv-item-text-additional {
+  color: var(--site-text-muted, var(--site-text, #a9b5ca));
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.message-body .md-mention {
+  background: color-mix(in srgb, var(--site-secondary, #1588fa) 16%, transparent);
+  border-radius: 3px;
+  color: var(--site-secondary, #1588fa);
+  padding: 0 2px;
+}
+
+.message-body .md-mention-everyone {
+  font-weight: 600;
+}
+
+.message-body > .ts-chat-message-content-emoji,
+.message-body .ts-chat-message-content-emoji {
+  display: inline-flex;
+  height: 18px;
+  margin: 0 1px;
+  vertical-align: -4px;
+  width: 18px;
+}
+
+.message-body .ts-chat-message-content-emoji img {
+  height: 100%;
+  width: 100%;
+}
+
+.ts-chat-autocomplete .ts-emoji-autocomplete-item {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+}
+
+.ts-chat-autocomplete .ts-chat-message-content-emoji {
+  flex: 0 0 18px;
+  height: 18px;
+  margin: 0 8px 0 0;
+  vertical-align: middle;
+  width: 18px;
+}
+
+.ts-chat-autocomplete .ts-user-autocomplete-item,
+.ts-chat-autocomplete .ts-markdown-snippet-autocomplete-item {
+  cursor: pointer;
+  margin: 0 1px 0 var(--tsv-padding-h-small, 4px);
+  padding: 4px var(--tsv-padding-h-small, 4px);
+}
+
+.ts-chat-autocomplete .ts-user-autocomplete-item.section-end {
+  margin-bottom: var(--tsv-padding-v-large, 8px);
+}
+
+.ts-chat-autocomplete .ts-user-autocomplete-item.section-end::after {
+  background: var(--site-text-muted, var(--site-text, #a9b5ca));
+  bottom: -5px;
+  content: "";
+  height: 1px;
+  left: var(--tsv-padding-h-small, 4px);
+  position: absolute;
+  right: var(--tsv-padding-h-small, 4px);
+}
+
+.ts-chat-autocomplete .ts-user-autocomplete-avatar {
+  border-radius: 50%;
+  flex: 0 0 18px;
+  height: 18px;
+  width: 18px;
+}
+
+.ts-chat-autocomplete .ts-markdown-snippet-row {
+  align-items: baseline;
+  display: flex;
+  gap: var(--tsv-padding-h-minimal, 3px);
+}
+
+.ts-chat-autocomplete .ts-markdown-snippet-command {
+  color: var(--site-text-muted, var(--site-text, #a9b5ca));
+  font-family: var(--tsv-font-family-monospace, "Courier Prime", monospace);
+  white-space: nowrap;
+}
+
+.ts-chat-autocomplete .ts-markdown-snippet-label {
+  font-weight: 500;
+}
+
+.ts-chat-autocomplete .ts-markdown-snippet-icon {
+  --tsv-icon-size: var(--tsv-icon-size-small, 16px);
+  --tsv-icon-base: var(--tsv-font-subtitle-color, var(--site-text-muted, #a9b5ca));
+  --tsv-icon-subtitle: var(--tsv-font-subtitle-color, var(--site-text-muted, #a9b5ca));
+  flex: 0 0 var(--tsv-icon-size);
+  height: var(--tsv-icon-size);
+  width: var(--tsv-icon-size);
+}
+
+.ts-chat-autocomplete .ts-markdown-snippet-icon .tsv-icon-base-fill {
+  fill: var(--tsv-icon-base);
+}
+
+.ts-chat-autocomplete .ts-markdown-snippet-icon .tsv-icon-base-stroke {
+  stroke: var(--tsv-icon-base);
+}
+
+.ts-chat-autocomplete .ts-markdown-snippet-icon .tsv-icon-subtitle-fill {
+  fill: var(--tsv-icon-subtitle);
+}
+
+.ts-chat-autocomplete .ts-markdown-snippet-icon .tsv-icon-subtitle-stroke {
+  stroke: var(--tsv-icon-subtitle);
+}
+
+.ts-chat-autocomplete .ts-markdown-snippet-description {
+  color: var(--site-text-muted, var(--site-text, #a9b5ca));
+}
+
+.ts-chat-autocomplete .ts-emoji-autocomplete-item.selected,
+.ts-chat-autocomplete .ts-user-autocomplete-item.selected,
+.ts-chat-autocomplete .ts-markdown-snippet-autocomplete-item.selected {
+  background: color-mix(in srgb, var(--site-secondary, #1588fa) 16%, var(--panel-raised, #1c2539));
+  color: var(--site-text-bright, #fff);
+}
+
+.message-body mark.ts-chat-markdown-highlight {
+  background: color-mix(in srgb, #f2c94c 42%, transparent);
+  border-radius: 2px;
+  color: inherit;
+  padding: 0 2px;
+}
+
+.message-body .ts-chat-markdown-spoiler {
+  background: currentColor;
+  border-radius: 2px;
+  color: transparent;
+  cursor: pointer;
+  padding: 0 2px;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.message-body .ts-chat-markdown-spoiler:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--site-text, #acacac) 16%, transparent);
+  color: inherit;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-compose > :is(input, textarea) {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-compose > textarea#chat-input {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--ts-chat-tools-bright);
+  font: 14px/1.35 var(--font, "Segoe UI", sans-serif);
+  line-height: 1.35;
+  max-height: 250px;
+  min-height: 34px;
+  overflow-y: hidden;
+  padding: 8px 4px 6px 10px;
+  resize: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-compose > textarea#chat-input::placeholder {
+  color: var(--ts-chat-tools-placeholder);
+  font-family: "Noto Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  opacity: 1;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-compose > textarea#chat-input:is(:hover, :focus) {
+  border-color: transparent;
+  outline: none;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-compose > button {
+  align-items: center;
+  align-self: center;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  height: 32px;
+  justify-content: center;
+  min-width: 0;
+  padding: 0;
+  position: static;
+  right: auto;
+  top: auto;
+  transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-compose > button:focus-visible {
+  outline: 2px solid var(--site-secondary, #2580c3);
+  outline-offset: -1px;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-compose > .ts-chat-tools-emoji-button {
+  color: var(--tsv-icon-base);
+  width: 30px;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-compose > .ts-chat-tools-emoji-button:hover {
+  background: var(--ts-chat-tools-hover);
+  color: var(--ts-chat-tools-bright);
+}
+
+.ts-chat-tools-smile-icon {
+  display: block;
+  height: 20px;
+  width: 20px;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-compose > button[type="submit"],
+.chat-form.chat-tools-mounted .ts-chat-tools-compose > input[type="submit"] {
+  color: var(--tsv-tint);
+  width: 32px;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-compose > button[type="submit"]:hover {
+  background: var(--ts-chat-tools-hover);
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-compose > button[type="submit"] .ui-icon {
+  height: 21px;
+  width: 21px;
+}
+
+.chat-form.chat-tools-mounted .ts-chat-tools-compose:has(#chat-input:placeholder-shown) > button[type="submit"] {
+  opacity: .5;
+}
+
+.ts-chat-input-edit-toolbar:not([hidden]) + .ts-chat-tools-compose > :is(input, textarea) {
+  border-radius: 0;
+}
+
+.ts-chat-tools-visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+@media (max-width: 520px) {
+  .chat-form.chat-tools-mounted {
+    padding: 8px;
+  }
+
+  .ts-chat-input-edit-toolbar {
+    gap: 0;
+    min-height: 31px;
+    padding-inline: 4px;
+  }
+
+  .chat-form.chat-tools-mounted .ts-chat-input-edit-toolbar .ts-chat-input-edit-toolbar-button {
+    min-width: 26px;
+    padding-inline: 4px;
+  }
+
+  .chat-form.chat-tools-mounted .ts-chat-input-edit-toolbar .ts-chat-tools-dropdown-button {
+    min-width: 29px;
+    padding: 0 1px 0 2px;
+  }
+
+  .chat-form.chat-tools-mounted .ts-chat-input-edit-toolbar .ts-chat-tools-more-button {
+    padding-inline: 6px 4px;
+  }
+
+  .ts-chat-tools-emoji-panel,
+  .ts-chat-tools-link-panel,
+  .ts-chat-tools-menu {
+    bottom: calc(100% - 4px);
+    left: 4px;
+    max-height: min(360px, 50vh);
+    max-width: none;
+    min-width: 0;
+    position: absolute;
+    right: 4px;
+    width: auto;
+  }
+
+  .ts-chat-tools-emoji-grid {
+    grid-template-columns: repeat(6, minmax(31px, 1fr));
+  }
+
+  .ts-chat-tools-emoji {
+    width: 100%;
+  }
+
+  .ts-chat-tools-compose > .ts-chat-autocomplete {
+    max-height: min(300px, 45vh);
+  }
+}
+
+@media (max-width: 360px) {
+  .ts-chat-tools-more-label {
+    display: none;
+  }
+
+  .chat-form.chat-tools-mounted .ts-chat-input-edit-toolbar .ts-chat-tools-more-button {
+    min-width: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-form.chat-tools-mounted .ts-chat-input-edit-toolbar .ts-chat-input-edit-toolbar-button,
+  .chat-form.chat-tools-mounted .ts-chat-tools-compose,
+  .chat-form.chat-tools-mounted .ts-chat-tools-compose > button {
+    transition: none;
+  }
+}

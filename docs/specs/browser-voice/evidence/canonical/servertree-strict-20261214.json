@@ -1,0 +1,92 @@
+{
+  "kind": "canonical-component-strict-evidence",
+  "componentId": "component:servertree",
+  "componentName": "server-tree / ServerTree",
+  "date": "2026-12-14",
+  "source": {
+    "recordTypes": [
+      "组件注册名"
+    ],
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      4602260,
+      4181288,
+      4489791
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRows": [
+      287,
+      289
+    ]
+  },
+  "webImplementation": [
+    "public/js/main.js:1150",
+    "public/js/main.js:1185",
+    "server/src/protocol.ts:20"
+  ],
+  "behavior": {
+    "references": [
+      "scripts/tree-selection.node-test.mjs",
+      "scripts/main-client-tree-parity.node-test.mjs",
+      "scripts/workspace-client-item-parity.node-test.mjs",
+      "artifacts/ts6-component-servertree-behavior-20261214.log",
+      "artifacts/ts6-workspace-cross-pane-selection-2027.json",
+      "artifacts/ts6-channel-click-state-2027.json"
+    ],
+    "result": "45/45 Node tests pass; real-TS3 2027 JSONs cover tree selection/highlight, 300ms channel/member click phases, double-click once, switch sound and narrow-window first click."
+  },
+  "ui": {
+    "reference": "docs/specs/browser-voice/evidence/ui/servertree-ui-20261214.json",
+    "native": "9 leaves, 225px row width, channels 44px, selected member Brokeyuan at (280,188,225,40).",
+    "web": "#channel-tree (270,44,417,420), selected member row (280,188,389,40), channel rows 44px; visible rows/highlights aligned."
+  },
+  "visual": {
+    "reference": "docs/specs/browser-voice/evidence/visual/component-servertree-light-crop-20261214.json?threshold=0.99&passed=true&theme=light&viewport=400x400&dpr=1.5&differentPixels=1855&totalPixels=360000&screenshotSha256=c4808aeacd317279684ff99a7ab278792bebf48b5ce76119f6e9f6393e8bf8d1",
+    "cropCss": [
+      270,
+      60,
+      400,
+      400
+    ],
+    "deviceCrop": [
+      405,
+      90,
+      1005,
+      690
+    ],
+    "differentPixels": 1855,
+    "totalPixels": 360000,
+    "matchRatio": 0.9948472222222222,
+    "tolerance": "max-channel-delta > 2",
+    "threshold": 0.99,
+    "passed": true
+  },
+  "strictAggregation": {
+    "csvRowsUpdated": 2,
+    "generatedEvidenceTier": "strict",
+    "generatedStrictRows": 5,
+    "generatedStrictCanonicalIds": 3,
+    "parityProgress": {
+      "strictEvidence.componentCanonicalIds": {
+        "passed": 3,
+        "total": 413
+      },
+      "components.strictEvidenceCanonicalIds": 3,
+      "nativeApiRows": {
+        "passed": 0,
+        "total": 338
+      },
+      "formalParityGates": {
+        "passed": 0,
+        "total": 6
+      }
+    }
+  },
+  "limitations": [
+    "Only light-theme tree pane in a 400x400 host crop is visually verified.",
+    "Dark theme, hover/drag/animations, collapsed channels, multi-select and scroll extremes are outside this slice.",
+    "The web leaf width differs; only visible tree rows/highlights are claimed.",
+    "Overall client strict completion remains 0%; native API and formal gates remain 0."
+  ]
+}

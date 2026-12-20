@@ -1,0 +1,65 @@
+{
+  "kind": "f08-native-dom-glyph-alpha-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [
+      982,
+      519
+    ],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "nativeTargets": "isolated about:blank targets created through Target.createTarget(newWindow:true); all closed after capture"
+  },
+  "findings": {
+    "isolatedSurface": "Target.createTarget(newWindow:true) works on the native CEF client. An isolated about:blank page with the exact Noto Sans TTF renders DOM text reliably; the shared UI page's stale/partial screenshot problem does not occur.",
+    "grayscaleOffline": "Rendering the title with opacity:0.999 forces greyscale AA. Capturing black-on-white and converting alpha = 255 - red, then compositing over the native card background, matched the native title at over16=0 and mean=0.27 (dy=1).",
+    "inPageRegression": "The same DOM alpha frames in the live web page produced title over16 3804 versus 3362 for the canvas frames. The browser canvas round-trip and the 0.5px image downscale remove the offline exactness. The opaque card-colour variant was worse (4597) because it replaced the Chrome card gradient with CEF's.",
+    "fontStateDrift": "Creating isolated surfaces and injecting a 100-900 FontFace into the native page changed the probe line box from 19.328125 (29 device rows) to 19.333333969 (30 rows with ceil). Reloading the native UI cleared the injected face but the recapture still produced 30-row canvas frames and title 3792; the earlier 3362 capture is not reproducible without resetting the native client process/font state."
+  },
+  "decision": "Do not enable the DOM/opaque native frame mode. Keep the canvas frame path and the previously validated member group icon shift; document the native font-state drift as an environment blocker for further title tuning.",
+  "currentRecapture": {
+    "note": "drifted native font state, not a code improvement claim",
+    "titleOver16": 3792,
+    "tree": {
+      "any": 5.45,
+      "rawAny": 23.52,
+      "over16": 3.64,
+      "over32": 2.75,
+      "meanAbs": 2.48
+    },
+    "memberIconsOver16": 1977,
+    "failedRegions": []
+  },
+  "lastValidated": {
+    "note": "from takeover-f08-member-group-icons-20261213.json",
+    "titleOver16": 3362,
+    "tree": {
+      "any": 5.392,
+      "rawAny": 23.5205,
+      "over16": 3.4034,
+      "over32": 2.592,
+      "meanAbs": 2.1257
+    }
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1635/1635 pass, 0 fail (added luminance-alpha contract)",
+    "typecheckLog": "artifacts/ts6-dom-alpha-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-dom-alpha-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak client connected to Primaryuan read-only; all isolated about:blank targets closed",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "artifacts": {
+    "isolatedDomCapture": "C:/Users/Administrator/AppData/Local/Temp/ts-isolated-dom-text-opacity.png",
+    "driftedWeb": "artifacts/ts6-f07-final2-web-982-20261213.png",
+    "driftedMeasure": "artifacts/ts6-f07-final2-measure-20261213.json",
+    "driftedGates": "artifacts/ts6-f07-final2-gates-982-20261213.json"
+  }
+}

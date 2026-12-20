@@ -1,0 +1,916 @@
+{
+  "kind": "member-details-parity-evidence",
+  "date": "2026-12-12",
+  "theme": "light",
+  "originalSnapshots": [
+    "original-info-light.json",
+    "original-info-dark.json",
+    "original-quota-expanded.json"
+  ],
+  "webSnapshots": [
+    "web-client-info-after3-light.json",
+    "web-client-info-after3-dark.json",
+    "web-quota-light.json"
+  ],
+  "reference": "tsui://default/main.css + injected design sheet; template main.pretty.js 71117-71495, TSTransferQuotaInfo 61905-61969, TSSlider 52994-53260",
+  "geometry": {
+    "bannerCard": {
+      "original": {
+        "tag": "div",
+        "classes": [
+          "ts-card",
+          "ts-widget",
+          "ts-widget-break",
+          "full",
+          "no-padding",
+          "tsv-client-banner"
+        ],
+        "rect": {
+          "x": 795,
+          "y": 127,
+          "width": 460,
+          "height": 87
+        },
+        "background": "rgb(201, 217, 229)",
+        "radius": "15px",
+        "padding": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "5px",
+          "4px",
+          "5px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      },
+      "web": {
+        "tag": "div",
+        "classes": [
+          "ts-details__hero",
+          "ts-details__hero--member",
+          "ts-card",
+          "ts-widget",
+          "ts-widget-break",
+          "full",
+          "no-padding",
+          "tsv-client-banner"
+        ],
+        "rect": {
+          "x": 795,
+          "y": 127,
+          "width": 460,
+          "height": 87
+        },
+        "background": "rgb(201, 217, 229)",
+        "radius": "15px",
+        "padding": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "5px",
+          "4px",
+          "5px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      }
+    },
+    "topic": {
+      "original": {
+        "tag": "div",
+        "classes": [
+          "tsv-detail-info-topic"
+        ],
+        "rect": {
+          "x": 795,
+          "y": 127,
+          "width": 430,
+          "height": 87
+        },
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": [
+          "16px",
+          "20px",
+          "16px",
+          "20px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      },
+      "web": {
+        "tag": "div",
+        "classes": [
+          "ts-details__summary",
+          "tsv-detail-info-topic"
+        ],
+        "rect": {
+          "x": 795,
+          "y": 127,
+          "width": 430,
+          "height": 87
+        },
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": [
+          "16px",
+          "20px",
+          "16px",
+          "20px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      }
+    },
+    "avatarStack": {
+      "original": {
+        "tag": "div",
+        "classes": [
+          "tsv-icon",
+          "tsv-icon-stack",
+          "tsv-detail-info-topic-image",
+          "tsv-icon-xlarge",
+          "tsv-show-animated-icon"
+        ],
+        "rect": {
+          "x": 815,
+          "y": 143,
+          "width": 55,
+          "height": 55
+        },
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "10px",
+          "0px",
+          "0px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      },
+      "web": {
+        "tag": "span",
+        "classes": [
+          "ts-details__summary-avatar",
+          "ts-icon-stack",
+          "tsv-icon-xlarge",
+          "tsv-detail-info-topic-image"
+        ],
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      }
+    },
+    "description": {
+      "original": {
+        "tag": "div",
+        "classes": [
+          "ts-textarea-inner",
+          "tsv-server-info-topic-banner",
+          "padding"
+        ],
+        "rect": {
+          "x": 880,
+          "y": 155.5,
+          "width": 234,
+          "height": 30
+        },
+        "background": "rgb(235, 235, 235)",
+        "radius": "10px",
+        "padding": [
+          "4px",
+          "10px",
+          "4px",
+          "10px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      },
+      "web": {
+        "tag": "div",
+        "classes": [
+          "ts-textarea-inner",
+          "tsv-server-info-topic-banner",
+          "padding",
+          "ts-details__compact-topic"
+        ],
+        "rect": {
+          "x": 880,
+          "y": 155.5,
+          "width": 234,
+          "height": 30
+        },
+        "background": "rgb(235, 235, 235)",
+        "radius": "10px",
+        "padding": [
+          "4px",
+          "10px",
+          "4px",
+          "10px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      }
+    },
+    "groupsCard": {
+      "original": {
+        "tag": "div",
+        "classes": [
+          "ts-card",
+          "ts-widget",
+          "ts-widget-break",
+          "full",
+          "tsv-client-info-groups-container"
+        ],
+        "rect": {
+          "x": 795,
+          "y": 339,
+          "width": 460,
+          "height": 67
+        },
+        "background": "rgb(201, 217, 229)",
+        "radius": "15px",
+        "padding": [
+          "8px",
+          "20px",
+          "8px",
+          "20px"
+        ],
+        "margin": [
+          "12px",
+          "5px",
+          "4px",
+          "5px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      },
+      "web": {
+        "tag": "div",
+        "classes": [
+          "ts-card",
+          "ts-widget",
+          "ts-widget-break",
+          "full",
+          "tsv-client-info-groups-container",
+          "ts-details__member-groups"
+        ],
+        "rect": {
+          "x": 795,
+          "y": 230,
+          "width": 460,
+          "height": 72
+        },
+        "background": "rgb(201, 217, 229)",
+        "radius": "15px",
+        "padding": [
+          "8px",
+          "20px",
+          "8px",
+          "20px"
+        ],
+        "margin": [
+          "12px",
+          "5px",
+          "4px",
+          "5px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      }
+    },
+    "quotaCard": {
+      "original": {
+        "tag": "div",
+        "classes": [
+          "ts-card",
+          "ts-widget",
+          "ts-transfer-quota-outer",
+          "ts-widget-break"
+        ],
+        "rect": {
+          "x": 795,
+          "y": 422,
+          "width": 460,
+          "height": 51
+        },
+        "background": "rgb(201, 217, 229)",
+        "radius": "15px",
+        "padding": [
+          "8px",
+          "20px",
+          "8px",
+          "20px"
+        ],
+        "margin": [
+          "12px",
+          "5px",
+          "4px",
+          "5px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      },
+      "web": {
+        "tag": "div",
+        "classes": [
+          "ts-card",
+          "ts-widget",
+          "ts-transfer-quota-outer",
+          "ts-widget-break",
+          "ts-details__transfer-quota"
+        ],
+        "rect": {
+          "x": 795,
+          "y": 318,
+          "width": 460,
+          "height": 51
+        },
+        "background": "rgb(201, 217, 229)",
+        "radius": "15px",
+        "padding": [
+          "8px",
+          "20px",
+          "8px",
+          "20px"
+        ],
+        "margin": [
+          "12px",
+          "5px",
+          "4px",
+          "5px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      }
+    },
+    "gridCard": {
+      "original": {
+        "tag": "div",
+        "classes": [
+          "ts-card",
+          "ts-widget",
+          "full",
+          "no-padding",
+          "transparent",
+          "tsv-server-info-grid",
+          "no-big-card"
+        ],
+        "rect": {
+          "x": 795,
+          "y": 477,
+          "width": 460,
+          "height": 62
+        },
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "15px",
+        "padding": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "5px",
+          "4px",
+          "5px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      },
+      "web": {
+        "tag": "div",
+        "classes": [
+          "ts-card",
+          "ts-widget",
+          "full",
+          "no-padding",
+          "transparent",
+          "tsv-server-info-grid",
+          "no-big-card",
+          "ts-details__info-strip"
+        ],
+        "rect": {
+          "x": 795,
+          "y": 373,
+          "width": 460,
+          "height": 62
+        },
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "15px",
+        "padding": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "5px",
+          "4px",
+          "5px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      }
+    },
+    "gridItem": {
+      "original": {
+        "tag": "div",
+        "classes": [
+          "tsv-server-info-grid-item"
+        ],
+        "rect": {
+          "x": 795,
+          "y": 485,
+          "width": 226,
+          "height": 50
+        },
+        "background": "rgb(245, 245, 245)",
+        "radius": "10px",
+        "padding": [
+          "8px",
+          "10px",
+          "8px",
+          "10px"
+        ],
+        "margin": [
+          "8px",
+          "0px",
+          "4px",
+          "0px"
+        ],
+        "font": [
+          "15px",
+          "normal",
+          "450"
+        ]
+      },
+      "web": null
+    },
+    "footer": {
+      "original": {
+        "tag": "div",
+        "classes": [
+          "tsv-server-info-footer"
+        ],
+        "rect": {
+          "x": 790,
+          "y": 543,
+          "width": 470,
+          "height": 37.333
+        },
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "8px",
+          "0px"
+        ],
+        "font": [
+          "13px",
+          "normal",
+          "450"
+        ]
+      },
+      "web": {
+        "tag": "div",
+        "classes": [
+          "tsv-server-info-footer",
+          "ts-details__meta"
+        ],
+        "rect": {
+          "x": 790,
+          "y": 439,
+          "width": 470,
+          "height": 18
+        },
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "padding": [
+          "0px",
+          "0px",
+          "0px",
+          "0px"
+        ],
+        "margin": [
+          "0px",
+          "0px",
+          "8px",
+          "0px"
+        ],
+        "font": [
+          "13px",
+          "normal",
+          "450"
+        ]
+      }
+    }
+  },
+  "quotaExpanded": {
+    "original": {
+      "card": {
+        "x": 795,
+        "y": 422,
+        "width": 460,
+        "height": 217
+      },
+      "info": {
+        "x": 815,
+        "y": 473,
+        "width": 420,
+        "height": 158
+      },
+      "monthly": {
+        "x": 815,
+        "y": 473,
+        "width": 420,
+        "height": 26
+      },
+      "uploadRow": {
+        "height": 30
+      },
+      "slider": {
+        "height": 36
+      },
+      "segments": 2
+    },
+    "web": {
+      "card": {
+        "x": 795,
+        "y": 318,
+        "width": 460,
+        "height": 217
+      },
+      "info": {
+        "x": 815,
+        "y": 369,
+        "width": 420,
+        "height": 158
+      },
+      "monthly": {
+        "x": 815,
+        "y": 369,
+        "width": 420,
+        "height": 26
+      },
+      "uploadRow": {
+        "height": 30
+      },
+      "slider": {
+        "height": 36
+      },
+      "segments": 2
+    },
+    "note": "The absolute y differs because the web probe shows the own client without the preceding status/group rows; every height and horizontal coordinate matches."
+  },
+  "tokenParity": {
+    "missingLight": 0,
+    "missingDark": 0,
+    "note": "Remaining token differences are notation only (hex vs rgb, case)."
+  },
+  "memberStateMatrix": {
+    "artifact": "artifacts/ts6-member-state-live-2044-takeover3b-zh.json",
+    "theme": "light",
+    "writableStatesPassed": true,
+    "passed": false,
+    "blockers": [
+      {
+        "code": "priority-speaker-no-writable-entry",
+        "writableEntryAvailable": false,
+        "reason": "Neither the web protocol nor the original TS6 client UI exposes a writable Priority Speaker command. ServerQuery clientupdate cannot update another online client.",
+        "observedState": {
+          "isPrioritySpeaker": false
+        }
+      }
+    ],
+    "language": "zh-Hans on both sides for every state",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "states": [
+      {
+        "stateId": "away-on",
+        "active": true,
+        "webKinds": [
+          "away"
+        ],
+        "originalKinds": [
+          "away"
+        ],
+        "webCardRect": {
+          "x": 795,
+          "y": 281,
+          "width": 460,
+          "height": 93
+        },
+        "originalCardRect": {
+          "x": 795,
+          "y": 282,
+          "width": 460,
+          "height": 93
+        },
+        "webRowRects": [
+          {
+            "x": 815,
+            "y": 322,
+            "width": 420,
+            "height": 32
+          }
+        ],
+        "originalRowRects": [
+          {
+            "x": 815,
+            "y": 323,
+            "width": 420,
+            "height": 32
+          }
+        ]
+      },
+      {
+        "stateId": "away-off",
+        "active": false,
+        "webKinds": [],
+        "originalKinds": [],
+        "webCardRect": null,
+        "originalCardRect": null,
+        "webRowRects": [],
+        "originalRowRects": []
+      },
+      {
+        "stateId": "inputMute-on",
+        "active": true,
+        "webKinds": [
+          "inputMuted"
+        ],
+        "originalKinds": [
+          "inputMuted"
+        ],
+        "webCardRect": {
+          "x": 795,
+          "y": 281,
+          "width": 460,
+          "height": 93
+        },
+        "originalCardRect": {
+          "x": 795,
+          "y": 282,
+          "width": 460,
+          "height": 93
+        },
+        "webRowRects": [
+          {
+            "x": 815,
+            "y": 322,
+            "width": 420,
+            "height": 32
+          }
+        ],
+        "originalRowRects": [
+          {
+            "x": 815,
+            "y": 323,
+            "width": 420,
+            "height": 32
+          }
+        ]
+      },
+      {
+        "stateId": "inputMute-off",
+        "active": false,
+        "webKinds": [],
+        "originalKinds": [],
+        "webCardRect": null,
+        "originalCardRect": null,
+        "webRowRects": [],
+        "originalRowRects": []
+      },
+      {
+        "stateId": "outputMute-on",
+        "active": true,
+        "webKinds": [
+          "outputMuted"
+        ],
+        "originalKinds": [
+          "outputMuted"
+        ],
+        "webCardRect": {
+          "x": 795,
+          "y": 281,
+          "width": 460,
+          "height": 93
+        },
+        "originalCardRect": {
+          "x": 795,
+          "y": 282,
+          "width": 460,
+          "height": 93
+        },
+        "webRowRects": [
+          {
+            "x": 815,
+            "y": 322,
+            "width": 420,
+            "height": 32
+          }
+        ],
+        "originalRowRects": [
+          {
+            "x": 815,
+            "y": 323,
+            "width": 420,
+            "height": 32
+          }
+        ]
+      },
+      {
+        "stateId": "outputMute-off",
+        "active": false,
+        "webKinds": [],
+        "originalKinds": [],
+        "webCardRect": null,
+        "originalCardRect": null,
+        "webRowRects": [],
+        "originalRowRects": []
+      },
+      {
+        "stateId": "priority-speaker-blocked",
+        "active": false,
+        "webKinds": [],
+        "originalKinds": [],
+        "webCardRect": null,
+        "originalCardRect": null,
+        "webRowRects": [],
+        "originalRowRects": []
+      },
+      {
+        "stateId": "channelCommander-on",
+        "active": true,
+        "webKinds": [
+          "channelCommander"
+        ],
+        "originalKinds": [
+          "channelCommander"
+        ],
+        "webCardRect": {
+          "x": 795,
+          "y": 281,
+          "width": 460,
+          "height": 93
+        },
+        "originalCardRect": {
+          "x": 795,
+          "y": 282,
+          "width": 460,
+          "height": 93
+        },
+        "webRowRects": [
+          {
+            "x": 815,
+            "y": 322,
+            "width": 420,
+            "height": 32
+          }
+        ],
+        "originalRowRects": [
+          {
+            "x": 815,
+            "y": 323,
+            "width": 420,
+            "height": 32
+          }
+        ]
+      },
+      {
+        "stateId": "channelCommander-off",
+        "active": false,
+        "webKinds": [],
+        "originalKinds": [],
+        "webCardRect": null,
+        "originalCardRect": null,
+        "webRowRects": [],
+        "originalRowRects": []
+      }
+    ]
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1606 pass / 0 fail (12 previously unlisted node tests registered)",
+    "registeredExtra": 12
+  },
+  "knownGaps": [
+    "Per-row group remove button (tsv-action-subtle-destructive) is not implemented in the web client; group management is only available through the + menu.",
+    "Talking avatar uses a static talking layer toggled by is-talking instead of the original multi-frame animated avatar.",
+    "The MyTS fallback card renders 1px shorter than the original because the web font line box is 19px instead of 20px.",
+    "Storage row of the transfer quota card is omitted: the web data source has no per-client stored bytes.",
+    "Live details re-render replaces the DOM, so expand/collapse state is persisted in a module-level set keyed by client id."
+  ]
+}

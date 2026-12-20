@@ -1,0 +1,854 @@
+#settings-dialog .ts-keybinds-settings {
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family:
+    "Noto Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI Variable Fixed",
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol";
+}
+
+:root[data-theme="dark"] #settings-dialog .ts-keybinds-settings {
+  --ts6-settings-text: #fff;
+  --ts6-settings-muted: #697a97;
+  --ts6-keybind-action-tint: #1588fa;
+}
+
+:root[data-theme="light"] #settings-dialog .ts-keybinds-settings {
+  --ts6-settings-text: #1a1a1a;
+  --ts6-settings-muted: #445d77;
+  --ts6-keybind-action-tint: #22658f;
+}
+
+#settings-dialog .ts-keybinds-body {
+  width: 100%;
+  min-height: 0;
+}
+
+#settings-dialog .ts-keybinds-readability {
+  width: 100%;
+}
+
+#settings-dialog .ts-keybinds-widget {
+  width: 100%;
+  margin: 0;
+  padding: 8px 20px;
+  color: var(--ts6-settings-text);
+  background: var(--ts6-settings-surface);
+  border: 0;
+  border-radius: 15px;
+}
+
+#settings-dialog .ts-keybinds-widget + .ts-keybinds-widget {
+  margin-top: 12px;
+}
+
+#settings-dialog .ts-keybinds-widget-header {
+  display: flex;
+  height: 19px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 20px;
+}
+
+#settings-dialog .ts-keybinds-widget-header .title {
+  color: var(--ts6-settings-title);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 19px;
+}
+
+#settings-dialog .ts-keybinds-card {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--ts6-settings-text);
+  background: var(--ts6-settings-surface);
+  border: 0;
+  border-radius: 15px;
+  box-shadow: none;
+}
+
+#settings-dialog .ts-keybinds-exact-card {
+  height: 40px;
+}
+
+#settings-dialog .ts-keybinds-toggle-row {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 40px;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  grid-template-rows: 18px 18px;
+  align-items: start;
+  column-gap: 20px;
+  box-sizing: border-box;
+  padding: 0;
+  color: var(--ts6-settings-text);
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+#settings-dialog .ts-keybinds-toggle-row > span {
+  overflow: hidden;
+  grid-column: 1;
+  grid-row: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#settings-dialog .ts-keybinds-subtitle {
+  margin: 4px 0 0;
+  color: var(--ts6-settings-muted);
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 18px;
+}
+
+#settings-dialog .ts-keybinds-toggle-row > .ts-keybinds-subtitle {
+  overflow: hidden;
+  grid-column: 1;
+  grid-row: 2;
+  padding-right: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#settings-dialog .ts-keybinds-toggle-row input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#settings-dialog .ts-keybinds-toggle-row > .ts-keybinds-switch {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 20px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  box-sizing: border-box;
+  border: 1px solid var(--ts6-settings-muted);
+  border-radius: 14px;
+}
+
+#settings-dialog .ts-keybinds-switch i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: var(--ts6-settings-muted);
+  border-radius: 50%;
+}
+
+#settings-dialog .ts-keybinds-toggle-row input:checked + .ts-keybinds-switch {
+  background: var(--ts6-settings-tint);
+  border-color: var(--ts6-settings-tint);
+}
+
+#settings-dialog .ts-keybinds-toggle-row input:checked + .ts-keybinds-switch i {
+  left: 22px;
+  background: var(--ts6-settings-bg);
+}
+
+#settings-dialog .ts-keybinds-toggle-row input:focus-visible + .ts-keybinds-switch {
+  outline: 2px solid var(--ts6-settings-tint);
+  outline-offset: 2px;
+}
+
+#settings-dialog .ts-keybinds-profile-card {
+  position: relative;
+  height: 60px;
+}
+
+#settings-dialog .ts-keybinds-profile-bar {
+  display: flex;
+  width: 100%;
+  height: 38px;
+  align-items: center;
+  margin: 0 0 4px;
+}
+
+#settings-dialog .ts-keybinds-profile-list {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  height: 38px;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  list-style: none;
+}
+
+#settings-dialog .ts-keybinds-profile-menu {
+  position: absolute;
+  z-index: 25;
+  top: 38px;
+  left: 0;
+  width: var(--kb-profile-row-width, calc(100% - 42px));
+  margin: 4px 0 0;
+  padding: 4px;
+  overflow: hidden;
+  list-style: none;
+  background: var(--ts6-settings-contrast-bg);
+  border: 1px solid var(--ts6-settings-line);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 35%);
+}
+
+#settings-dialog .ts-keybinds-profile-option {
+  height: 38px;
+}
+
+#settings-dialog .ts-keybinds-profile-option-button {
+  display: flex;
+  width: 100%;
+  height: 38px;
+  align-items: center;
+  padding: 0 7px;
+  color: var(--ts6-settings-text);
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#settings-dialog .ts-keybinds-profile-option:hover .ts-keybinds-profile-option-button,
+#settings-dialog .ts-keybinds-profile-option.is-selected .ts-keybinds-profile-option-button {
+  background: var(--ts6-settings-hover);
+}
+
+#settings-dialog .ts-keybinds-profile-cell {
+  display: flex;
+  width: 100%;
+  height: 38px;
+  flex: 0 0 38px;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 6px 5px;
+  color: var(--ts6-settings-text);
+  border-radius: 4px;
+}
+
+#settings-dialog .ts-keybinds-profile-cell.is-active {
+  background: var(--ts6-settings-bg);
+}
+
+#settings-dialog .ts-keybinds-profile-select {
+  display: flex;
+  min-width: 0;
+  height: 26px;
+  flex: 1 1 auto;
+  align-items: center;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+#settings-dialog .ts-keybinds-profile-icon {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  place-items: center;
+}
+
+#settings-dialog .ts-keybinds-profile-icon svg,
+#settings-dialog .ts-keybinds-icon-button svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: currentColor;
+}
+
+#settings-dialog .ts-keybinds-profile-name {
+  min-width: 0;
+  flex: 1 1 auto;
+  margin-left: 10px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#settings-dialog .ts-keybinds-profile-badge {
+  height: 18px;
+  box-sizing: border-box;
+  margin: 0 5px;
+  padding: 0 5px;
+  color: var(--ts6-settings-contrast-bg);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  background: var(--ts6-settings-tint);
+  border-radius: 10px;
+}
+
+#settings-dialog .ts-keybinds-profile-actions {
+  display: flex;
+  height: 26px;
+  flex: 0 0 auto;
+  align-items: center;
+  opacity: 0;
+}
+
+#settings-dialog .ts-keybinds-profile-actions.has-profile-menu {
+  opacity: 1;
+}
+
+#settings-dialog .ts-keybinds-profile-edit {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#settings-dialog .ts-keybinds-profile-cell:hover .ts-keybinds-profile-actions,
+#settings-dialog .ts-keybinds-profile-cell:focus-within .ts-keybinds-profile-actions {
+  opacity: 1;
+}
+
+#settings-dialog .ts-keybinds-profile-cell:hover .ts-keybinds-profile-edit,
+#settings-dialog .ts-keybinds-profile-cell:focus-within .ts-keybinds-profile-edit {
+  opacity: 1;
+  visibility: visible;
+}
+
+#settings-dialog .ts-keybinds-profile-add {
+  height: 26px;
+  flex: 0 0 22px;
+  margin: 0;
+  color: var(--ts6-keybind-action-tint);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 450;
+  line-height: 18px;
+}
+
+#settings-dialog .ts-keybinds-profile-bar-action {
+  display: flex;
+  width: 42px;
+  height: 38px;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+#settings-dialog .ts-keybinds-profile-bar-action.is-activate {
+  width: 50px;
+  flex-basis: 50px;
+}
+
+#settings-dialog .ts-keybinds-profile-activate {
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  color: var(--ts6-settings-tint);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 450;
+  line-height: 22px;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+#settings-dialog .ts-keybinds-profile-delete {
+  width: 22px;
+  height: 26px;
+  color: var(--ts6-keybind-action-tint);
+}
+
+#settings-dialog .ts-keybinds-profile-info {
+  height: 18px;
+  margin: 0;
+}
+
+#settings-dialog .ts-keybinds-profile-cell.is-editing {
+  gap: 10px;
+}
+
+#settings-dialog .ts-keybinds-profile-input {
+  min-width: 0;
+  height: 26px;
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  padding: 2px 8px;
+  color: var(--ts6-settings-title);
+  font: inherit;
+  background: var(--ts6-settings-bg);
+  border: 1px solid var(--ts6-settings-tint);
+  border-radius: 4px;
+  outline: none;
+}
+
+#settings-dialog .ts-keybinds-icon-button {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--ts6-settings-muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+#settings-dialog .ts-keybinds-icon-button:hover,
+#settings-dialog .ts-keybinds-icon-button:focus-visible {
+  color: var(--ts6-settings-title);
+}
+
+#settings-dialog .ts-keybinds-icon-button.is-success,
+#settings-dialog .ts-keybinds-icon-button:has(.ts-keybind-accept-icon) {
+  color: var(--ts6-keybind-success);
+}
+
+#settings-dialog .ts-keybinds-icon-button.is-danger,
+#settings-dialog .ts-keybinds-icon-button:has(.ts-keybind-decline-icon) {
+  color: var(--ts6-keybind-danger);
+}
+
+#settings-dialog .ts-keybinds-icon-button.ts-keybinds-profile-delete {
+  width: 22px;
+  height: 26px;
+  color: var(--ts6-keybind-action-tint);
+}
+
+#settings-dialog .ts-keybinds-profile-bar:has(.ts-keybinds-profile-badge) .ts-keybinds-profile-delete {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#settings-dialog .ts-keybinds-icon-button.ts-keybinds-profile-add {
+  height: 26px;
+  color: var(--ts6-keybind-action-tint);
+}
+
+#settings-dialog .ts-keybinds-bindings-card {
+  height: 324px;
+}
+
+#settings-dialog .ts-keybinds-list {
+  display: block;
+  width: 100%;
+}
+
+#settings-dialog .ts-keybinds-entry {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 24px;
+  grid-template-columns: minmax(0, 1fr) 240px 22px 44px;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 10px;
+  color: var(--ts6-settings-text);
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 18px;
+}
+
+#settings-dialog .ts-keybinds-entry.has-mode {
+  min-height: 30px;
+}
+
+#settings-dialog .ts-keybinds-entry-descriptor {
+  display: flex;
+  min-width: 0;
+  min-height: 24px;
+  height: 24px;
+  grid-column: 1;
+  align-items: center;
+}
+
+#settings-dialog .ts-keybinds-entry-name {
+  min-width: 100px;
+  padding-right: 10px;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 450;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#settings-dialog .ts-keybinds-entry-value {
+  display: contents;
+}
+
+#settings-dialog .ts-keybinds-entry-details {
+  display: flex;
+  min-width: 0;
+  min-height: 24px;
+  grid-column: 2;
+  align-items: center;
+  justify-content: end;
+  color: var(--ts6-settings-muted);
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 18px;
+}
+
+#settings-dialog .ts-keybinds-entry-details.is-unset {
+  grid-column: 2 / 5;
+  visibility: hidden;
+  opacity: 0;
+}
+
+#settings-dialog .ts-keybinds-entry:hover .ts-keybinds-entry-details.is-unset,
+#settings-dialog .ts-keybinds-entry:focus-within .ts-keybinds-entry-details.is-unset {
+  visibility: visible;
+  opacity: 1;
+}
+
+#settings-dialog .ts-keybinds-choose {
+  min-width: 26px;
+  min-height: 26px;
+  margin-right: 5px;
+  padding: 0;
+  color: var(--ts6-settings-tint);
+  font: inherit;
+  font-size: 13px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+#settings-dialog .ts-keybinds-entry-details.is-bound {
+  color: var(--ts6-settings-muted);
+}
+
+#settings-dialog .ts-keybinds-key {
+  margin-right: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-spacing: -.1337em;
+}
+
+#settings-dialog .ts-keybinds-entry-details.is-error {
+  grid-column: 2 / 5;
+  justify-content: end;
+  color: #df5458;
+}
+
+#settings-dialog .ts-keybinds-entry-details.is-recording {
+  color: var(--ts6-settings-tint);
+  font-size: 13px;
+}
+
+#settings-dialog .ts-keybinds-entry-status {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  grid-column: 3;
+  place-items: center;
+  color: var(--ts6-settings-tint);
+}
+
+#settings-dialog .ts-keybinds-entry-status svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+#settings-dialog .ts-keybind-status-recording-base {
+  fill: var(--ts6-settings-contrast-bg);
+}
+
+#settings-dialog .ts-keybind-status-recording-ring {
+  fill: none;
+  stroke: var(--ts6-keybind-recording-error);
+  stroke-width: 1;
+}
+
+#settings-dialog .ts-keybind-status-recording-dot {
+  fill: var(--ts6-keybind-recording-error);
+}
+
+#settings-dialog .ts-keybinds-entry-actions {
+  display: flex;
+  min-width: 44px;
+  height: 26px;
+  grid-column: 4;
+  align-items: center;
+  justify-content: end;
+}
+
+#settings-dialog .ts-keybinds-entry-actions .ts-keybinds-icon-button {
+  height: 26px;
+  color: var(--ts6-keybind-action-tint);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 18px;
+}
+
+#settings-dialog .ts-keybinds-entry-actions .ts-keybinds-icon-button svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+}
+
+#settings-dialog .ts-keybinds-action-slot {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+}
+
+#settings-dialog .ts-keybinds-entry-actions.is-bound {
+  visibility: visible;
+}
+
+#settings-dialog .ts-keybinds-entry:hover .ts-keybinds-entry-actions.is-bound,
+#settings-dialog .ts-keybinds-entry:focus-within .ts-keybinds-entry-actions.is-bound {
+  visibility: visible;
+}
+
+#settings-dialog .ts-keybinds-entry-actions.is-bound .ts-keybinds-add-binding {
+  color: var(--ts6-keybind-action-tint);
+}
+
+#settings-dialog .ts-keybinds-entry-actions.is-bound .ts-keybinds-remove-binding {
+  color: var(--ts6-keybind-action-tint);
+}
+
+#settings-dialog .ts-keybinds-entry-highlight {
+  position: absolute;
+  z-index: -1;
+  inset: 2px 0;
+  background: var(--ts6-settings-card-bg);
+  border-radius: 4px;
+  visibility: hidden;
+}
+
+#settings-dialog .ts-keybinds-entry:hover .ts-keybinds-entry-highlight,
+#settings-dialog .ts-keybinds-entry:focus-within .ts-keybinds-entry-highlight,
+#settings-dialog .ts-keybinds-entry.is-recording .ts-keybinds-entry-highlight {
+  visibility: visible;
+}
+
+#settings-dialog .ts-keybinds-mode-wrap {
+  position: relative;
+  width: 73px;
+  height: 26px;
+  flex: 0 0 73px;
+  box-sizing: border-box;
+  margin: 2px 0 2px 10px;
+}
+
+#settings-dialog .ts-keybinds-mode {
+  position: relative;
+  display: flex;
+  width: 63px;
+  height: 26px;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  margin-left: 5px;
+  padding: 2px 26px 0 4px;
+  color: var(--ts6-settings-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 13px;
+  background: var(--ts6-settings-bg);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#settings-dialog .ts-keybinds-mode > span {
+  min-width: 0;
+  padding-left: 0;
+  word-break: break-all;
+}
+
+#settings-dialog .ts-keybinds-mode > i {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  width: 0;
+  height: 0;
+  box-sizing: border-box;
+  transform: translateY(-50%);
+  border-top: 4px solid var(--ts6-settings-tint);
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+}
+
+#settings-dialog .ts-keybinds-mode:focus-visible {
+  outline: 2px solid var(--ts6-settings-tint);
+  outline-offset: 1px;
+}
+
+#settings-dialog .ts-keybinds-mode-menu {
+  position: absolute;
+  z-index: 20;
+  top: 28px;
+  left: 0;
+  width: 108px;
+  padding: 4px;
+  background: var(--ts6-settings-contrast-bg);
+  border: 1px solid var(--ts6-settings-line);
+  border-radius: 4px;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 28%);
+}
+
+#settings-dialog .ts-keybinds-mode-menu[hidden] {
+  display: none;
+}
+
+#settings-dialog .ts-keybinds-mode-menu button {
+  display: block;
+  width: 100%;
+  height: 26px;
+  padding: 0 8px;
+  color: var(--ts6-settings-text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+#settings-dialog .ts-keybinds-mode-menu button:hover,
+#settings-dialog .ts-keybinds-mode-menu button[aria-selected="true"] {
+  color: var(--ts6-settings-title);
+  background: var(--ts6-settings-hover);
+}
+
+@media (max-width: 1100px) {
+  #settings-dialog .ts-keybinds-entry.has-mode {
+    min-height: 41px;
+  }
+
+  #settings-dialog .ts-keybinds-bindings-card {
+    height: auto;
+  }
+
+  #settings-dialog .ts-keybinds-mode-wrap {
+    width: 60px;
+    height: 36px;
+    flex-basis: 60px;
+  }
+
+  #settings-dialog .ts-keybinds-mode {
+    width: 50px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 900px) {
+  #settings-dialog .ts-keybinds-entry {
+    grid-template-columns: minmax(0, 1fr) minmax(6rem, 10rem) 22px 44px;
+  }
+}
+
+@media (max-width: 720px) {
+  #settings-dialog .ts-keybinds-widget {
+    padding: 6px 12px;
+    border-radius: 12px;
+  }
+
+  #settings-dialog .ts-keybinds-widget + .ts-keybinds-widget {
+    margin-top: 8px;
+  }
+
+  #settings-dialog .ts-keybinds-toggle-row {
+    column-gap: 12px;
+  }
+
+  #settings-dialog .ts-keybinds-toggle-row > .ts-keybinds-subtitle {
+    overflow: hidden;
+    padding-right: 0;
+    text-overflow: ellipsis;
+  }
+
+  #settings-dialog .ts-keybinds-profile-list {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  #settings-dialog .ts-keybinds-bindings-card {
+    height: auto;
+  }
+
+  #settings-dialog .ts-keybinds-entry {
+    min-height: 38px;
+    grid-template-columns: minmax(0, 1fr) 22px 44px;
+    grid-template-rows: auto auto;
+    padding: 3px 8px;
+  }
+
+  #settings-dialog .ts-keybinds-entry.has-mode {
+    min-height: 46px;
+  }
+
+  #settings-dialog .ts-keybinds-entry-descriptor {
+    grid-column: 1 / 4;
+  }
+
+  #settings-dialog .ts-keybinds-entry-details {
+    justify-content: start;
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  #settings-dialog .ts-keybinds-entry-details.is-unset,
+  #settings-dialog .ts-keybinds-entry-details.is-error {
+    grid-column: 1 / 4;
+  }
+
+  #settings-dialog .ts-keybinds-entry-status {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  #settings-dialog .ts-keybinds-entry-actions {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #settings-dialog .ts-keybinds-settings,
+  #settings-dialog .ts-keybinds-settings * {
+    scroll-behavior: auto !important;
+  }
+}

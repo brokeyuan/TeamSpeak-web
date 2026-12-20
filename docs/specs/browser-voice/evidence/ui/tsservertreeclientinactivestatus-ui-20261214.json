@@ -1,0 +1,71 @@
+{
+  "kind": "canonical-component-ui-verification",
+  "componentId": "component:tsservertreeclientinactivestatus",
+  "componentName": "ts-server-tree-client-inactive-status",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "nativeSource": {
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      3915347
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRow": 392
+  },
+  "webImplementation": [
+    "public/js/main.js:1150",
+    "public/js/main.js:1185",
+    "server/src/protocol.ts:20"
+  ],
+  "sameState": {
+    "member": "Brokeyuan",
+    "status": "inactive status pill with Server Admin group icon and away icon",
+    "capture": "982x519 DPR1.5 light"
+  },
+  "nativeStatus": {
+    "liveWrapper": "ts-server-tree-client-status-wrapper (430,196.5,55,23)",
+    "liveInactive": "ts-server-tree-inactive-status (435,196.5,50,23)",
+    "note": "live native status positions drifted from the frozen reference; the frozen reference pill is at ~600 CSS, matching the web native-raster patch."
+  },
+  "webStatus": {
+    "className": "tree-member-status-patch",
+    "rectCss": [
+      598,
+      195.328125,
+      52,
+      25.328125
+    ],
+    "natural": [
+      78,
+      38
+    ],
+    "source": "native status raster",
+    "visible": "light pill with Server Admin group icon and away icon"
+  },
+  "visibleComparison": "artifacts/ts6-inspect-tree-row-status-20261214.png",
+  "behavior": {
+    "references": [
+      "scripts/member-state-parity.node-test.mjs",
+      "scripts/client-details-status.node-test.mjs",
+      "scripts/workspace-client-item-parity.node-test.mjs",
+      "artifacts/ts6-component-tsservertreeclientinactivestatus-behavior-20261214.log",
+      "artifacts/ts6-workspace-cross-pane-selection-2027.json"
+    ],
+    "result": "35/35 Node tests pass for member state transitions, status entry ordering/hardware-vs-muted semantics and client row highlight/status layers; 2027 real-server JSON confirms rendered member copies."
+  },
+  "visualEvidence": "docs/specs/browser-voice/evidence/visual/component-tsservertreeclientinactivestatus-light-crop-20261214.json",
+  "screenshots": [
+    "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "artifacts/ts6-f07-sidebar-headingpatch1-web-982-20261214.png",
+    "artifacts/canonical/tsservertreeitemclient-native-crop-20261214.png",
+    "artifacts/canonical/tsservertreeitemclient-web-crop-20261214.png",
+    "artifacts/ts6-inspect-tree-row-status-20261214.png"
+  ],
+  "limitations": [
+    "Only light-theme inactive status pill in the selected member row host crop is verified.",
+    "Active/talking, priority speaker, channel commander, away-message, muted/hardware-disabled variants and dark theme are outside this slice.",
+    "Live native status position drifted; visual claim is frozen same-state."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "kind": "canonical-component-ui-verification",
+  "componentId": "component:tsserverheader",
+  "componentName": "TSServerHeader",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "nativeSource": {
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      1348238
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRow": 475
+  },
+  "webImplementation": [
+    "public/js/workspace-actions.js:182",
+    "server/src/session.ts:427"
+  ],
+  "sameState": {
+    "header": "server header/banner at top of tree pane",
+    "frozenReferenceText": "TS6 Parity VM",
+    "webText": "TS6 Parity VM",
+    "liveNativeText": "Primaryuan (live state drift; UI structure probe only)",
+    "capture": "982x519 DPR1.5 light"
+  },
+  "nativeHeader": {
+    "className": "ts-server-header",
+    "rectCss": [
+      280,
+      44,
+      225,
+      92
+    ],
+    "bannerClassName": "tsv-view tsv-view-banner",
+    "bannerRectCss": [
+      290,
+      44,
+      205,
+      92
+    ],
+    "text": "Primaryuan (live drift)"
+  },
+  "webHeader": {
+    "className": "server-heading",
+    "rectCss": [
+      290,
+      62,
+      369,
+      74
+    ],
+    "background": "linear-gradient(rgb(201,217,229), rgb(211,213,222))",
+    "borderRadius": "10px 9.3333px 10px 10px",
+    "buttons": [
+      {
+        "cls": "shell-button workspace-server-info",
+        "rectCss": [
+          575,
+          88.25,
+          32,
+          22
+        ]
+      },
+      {
+        "cls": "shell-button server-heading-chat",
+        "rectCss": [
+          607,
+          88.25,
+          32,
+          22
+        ]
+      }
+    ]
+  },
+  "note": "The live native header name drifted to Primaryuan, while the frozen reference and web capture share TS6 Parity VM. The UI structure probe is live; the visual comparison is the frozen same-state. Web heading is wider/lower than the native banner but the visible banner gradient/text/menu pixels match at 99.48% in the 400x400 host crop.",
+  "behavior": {
+    "references": [
+      "scripts/server-host-banner.node-test.mjs",
+      "artifacts/ts6-component-tsserverheader-behavior-20261214.log",
+      "artifacts/ts6-workspace-cross-pane-selection-2027.json"
+    ],
+    "result": "10/10 Node tests pass for native host-banner classes, image container contract, toolbar geometry, 60s refresh floor, scaling modes, ts3image URLs, cache state, HTTPS/executable-scheme policy and load transitions; 2027 real-server screenshot includes the banner in the tree pane."
+  },
+  "visualEvidence": "docs/specs/browser-voice/evidence/visual/component-tsserverheader-light-crop-20261214.json",
+  "screenshots": [
+    "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "artifacts/ts6-f07-sidebar-headingpatch1-web-982-20261214.png",
+    "artifacts/ts6-workspace-cross-pane-selection-2027.png",
+    "artifacts/canonical/tsserverheader-native-crop-20261214.png",
+    "artifacts/canonical/tsserverheader-web-crop-20261214.png"
+  ],
+  "limitations": [
+    "Only light-theme banner host crop is visually verified; dark theme, image banners, editing controls and hover states are outside this slice.",
+    "The live native header text differs from the frozen reference; the visual claim is frozen same-state.",
+    "The web heading width/height differ; only visible banner/text/menu pixels are claimed."
+  ]
+}

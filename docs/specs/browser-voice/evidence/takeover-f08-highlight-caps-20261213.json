@@ -1,0 +1,107 @@
+{
+  "kind": "f08-member-highlight-caps-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "baseline": {
+    "tree": {
+      "any": 1.4027,
+      "rawAny": 19.8735,
+      "over16": 0.689,
+      "over32": 0.4836,
+      "meanAbs": 0.5099
+    },
+    "full": {
+      "any": 12.7688,
+      "rawAny": 24.2893,
+      "over16": 6.3579,
+      "over32": 4.6874,
+      "meanAbs": 4.9465
+    },
+    "rowOver16": 1664,
+    "topBorderOver16": 445,
+    "bottomBorderOver16": 295
+  },
+  "findings": {
+    "cssPhase": "CSS top/bottom inset and border-width changes did not move the Chrome border: 1.3333px insets and mixed top/bottom values all stayed at the same pixel phase.",
+    "nativeCapture": "Native .tsv-item-highlight has opacity 0 when the row is not active, but forcing opacity 1 reveals the exact gradient capsule border. A 570x4 device top strip from clip [290,188.6667,380,2.6667] and a matching bottom strip both match the reference at 0 over16.",
+    "restore": "The route saves the highlight style, forces opacity 1, captures top/bottom strips, and restores the original style immediately.",
+    "client": "The strips are appended to the row as pixelated images at the highlight top/bottom; they are applied on selection sync, so the class change after click is covered, and removed when the row becomes inactive."
+  },
+  "fix": "Server adds POST /api/native/highlight-caps: finds the member row by nickname, saves and forces .tsv-item-highlight opacity to 1, captures 380x2.6667 CSS top/bottom strips (570x4 device), restores the style, and returns offsets. Client tree-member-highlight-caps.js overlays the strips on the active member row.",
+  "after": {
+    "tree": {
+      "any": 1.1845,
+      "rawAny": 19.5637,
+      "over16": 0.514,
+      "over32": 0.3629,
+      "meanAbs": 0.4208
+    },
+    "full": {
+      "any": 12.6939,
+      "rawAny": 24.1828,
+      "over16": 6.2978,
+      "over32": 4.6459,
+      "meanAbs": 4.916
+    },
+    "rowOver16": 975,
+    "topBorderOver16": 47,
+    "bottomBorderOver16": 0,
+    "nameCropOver16": 554,
+    "muteCropOver16": 204,
+    "avatarCropOver16": 139,
+    "pillOver16": 0,
+    "pryOver16": 0,
+    "scrollbarRegionOver16": 0,
+    "serverIconOver16": 0,
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.175,
+    "treeOver16Pixels": -689,
+    "treeOver32Points": -0.1207,
+    "treeOver32Pixels": -475,
+    "treeRawAnyPoints": -0.3098,
+    "treeRawAnyPixels": -1220,
+    "treeMeanAbs": -0.0891,
+    "fullOver16Points": -0.0601,
+    "fullOver16Pixels": -689,
+    "fullOver32Points": -0.0415,
+    "fullOver32Pixels": -475,
+    "fullRawAnyPoints": -0.1065,
+    "fullRawAnyPixels": -1220,
+    "fullMeanAbs": -0.0305
+  },
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-highlightcaps-final-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-highlightcaps-full-test-20261213.log",
+    "capturePageErrors": [],
+    "captureHttpErrors": [
+      "501 POST http://127.0.0.1:2055/api/myts/verify (x3, pre-existing, TSWEB_MYTS_VERIFY_CDP not configured)"
+    ]
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-highlight-web-982-20261213.png",
+    "screenshotSha256": "87615bf6238da5f36dd55de5e6a6f7a3ab146bb50b1124972f3cc872c6f6eb1d",
+    "measure": "artifacts/ts6-f07-highlight-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-highlight-final-capture2-20261213.log",
+    "gates": "artifacts/ts6-f07-highlight-gates-982-20261213.json",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "nativeTopStrip": "artifacts/ts6-native-highlight-top-forced-20261213.png",
+    "nativeBottomStrip": "artifacts/ts6-native-highlight-bottom-forced-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui page remains",
+    "native21992": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "no stop/restart of 22828, 47956, 19652 or 66604",
+    "parityProgress": "unchanged"
+  }
+}

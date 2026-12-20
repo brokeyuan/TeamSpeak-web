@@ -1,0 +1,110 @@
+{
+  "kind": "f08-member-group-icon-offset-refit-on-reproducible-baseline",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [
+      982,
+      519
+    ],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "before": {
+    "note": "restart baseline from takeover-f08-restart-baseline-20261213.json",
+    "titleOver16": 3792,
+    "memberIconsOver16": 2464,
+    "tree": {
+      "any": 5.4524,
+      "rawAny": 23.5225,
+      "over16": 3.6363,
+      "over32": 2.7487,
+      "meanAbs": 2.4839
+    },
+    "full": {
+      "any": 14.2743,
+      "rawAny": 25.6569,
+      "over16": 7.4376,
+      "over32": 5.5385,
+      "meanAbs": 5.6803
+    }
+  },
+  "experiment": {
+    "method": "Transforms on .tree-person-status-icons .ui-icon measured on the reproducible 3792 baseline",
+    "results": {
+      "none": 2058,
+      "translateY(-0.1667px)": 1964,
+      "translateY(-0.3333px)": 1977,
+      "translateY(-0.5px)": 2006,
+      "translateY(+0.3333px)": 2191,
+      "translateX(-0.3333px)": 2147,
+      "translateX(+0.3333px)": 2064
+    },
+    "conclusion": "-0.1667px is the optimum on the fresh-client raster; the previous -0.3333px was calibrated against the non-reproducible 1977 snapshot."
+  },
+  "fix": "public/css/teamspeak.css: .tree-person-status-icons .ui-icon transform changed from translateY(-0.3333px) to translateY(-0.1667px). Test assertion updated.",
+  "after": {
+    "titleOver16": 3792,
+    "memberIconsOver16": 1964,
+    "tree": {
+      "any": 5.423,
+      "rawAny": 23.521,
+      "over16": 3.5093,
+      "over32": 2.5793,
+      "meanAbs": 2.1583
+    },
+    "full": {
+      "any": 14.2388,
+      "rawAny": 25.632,
+      "over16": 7.363,
+      "over32": 5.4437,
+      "meanAbs": 5.5384
+    },
+    "sidebar": {
+      "any": 20.508,
+      "over16": 13.7973
+    },
+    "detailsBody": {
+      "any": 11.1836,
+      "over16": 7.5719
+    },
+    "failedRegions": []
+  },
+  "delta": {
+    "memberIconsOver16Pixels": -500,
+    "treeOver16Points": -0.127,
+    "treeOver32Points": -0.1694,
+    "treeMeanAbs": -0.3256,
+    "fullOver16Points": -0.0746,
+    "fullOver32Points": -0.0948,
+    "fullMeanAbs": -0.1419
+  },
+  "remaining": {
+    "title": "3792 canvas frames on the 30-device-row reproducible raster; 1:1 natural display worsened to 4953, and contrast/brightness had no measurable effect.",
+    "other": "Header icon about 1262 and scrollbar edge about 589 remain. tree rawAny 23.521% and full 25.632% are not byte-identical."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1635/1635 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-member-icon-final-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-member-icon-final-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak PID 21992 connected to Primaryuan 127.0.0.1:9987 read-only; no channel switch, permission, ban or Talk Power writes",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-member-icon-final-web-982-20261213.png",
+    "measure": "artifacts/ts6-f07-member-icon-final-measure-20261213.json",
+    "gateJson": "artifacts/ts6-f07-member-icon-final-gates-982-20261213.json"
+  }
+}

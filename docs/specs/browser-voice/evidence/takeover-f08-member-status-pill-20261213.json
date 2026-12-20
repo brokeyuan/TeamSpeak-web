@@ -1,0 +1,122 @@
+{
+  "kind": "f08-member-status-pill-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "baseline": {
+    "memberIconsOver16Documented": 1964,
+    "pillCropRemeasured": 1953,
+    "iconBoxesOver16": 1054,
+    "rightSectionOver16": 2459,
+    "pillCrop": "CSS [599,196.5,649,219.5] -> device [898,295,974,329], the native status pill",
+    "iconCrops": "CSS [604,199.5,621,216.5] and [627,199.5,644,216.5]",
+    "tree": {
+      "any": 3.7176,
+      "rawAny": 22.0241,
+      "over16": 2.5549,
+      "over32": 2.0709,
+      "meanAbs": 1.7177
+    },
+    "full": {
+      "any": 13.6521,
+      "rawAny": 25.1169,
+      "over16": 7.0343,
+      "over32": 5.2679,
+      "meanAbs": 5.3843
+    }
+  },
+  "nativeSource": {
+    "element": ".ts-server-tree-inactive-status",
+    "rect": [599, 196.5, 50, 23],
+    "background": "rgb(201, 217, 229)",
+    "borderRadius": "7px",
+    "padding": "0px 5px",
+    "margin": "0px 0px 0px 5px",
+    "icons": [
+      { "title": "Server Admin", "rect": [604, 199.5, 17, 17] },
+      { "title": "Channel Admin", "rect": [627, 199.5, 17, 17] }
+    ],
+    "webBefore": "The web rendered the two 17px group icons on the white tree background with no pill: the 50x23 pale-blue background was missing entirely."
+  },
+  "implementation": {
+    "pill": "public/css/teamspeak.css: .tree-person-status-icons:has(.ui-icon) now has padding 0 5px, margin-right 10px (was 15), background rgb(201 217 229), border-radius 7px. The padding/margin pair keeps the icons at x=604/627 while expanding the background to [599,196.5,50,23].",
+    "phase": "Inside the DPR 1.5 media query the status container gets translateY(-0.3333px) and each .ui-icon gets translate(0.1875px, 0.0833px); the effective icon translation is (0.1875,-0.25) CSS px.",
+    "why": "The native pill is 0.5 device px above Chrome's layout raster and the icon artwork needs its own X phase; moving the container alone, or using a pseudo-element pill, measured worse."
+  },
+  "experiments": {
+    "noPill": "Without the pill the two icon boxes were 1054 over16 and the pill crop 1953; the white background under the icons was the dominant source.",
+    "pillOldPhase": "With the pill and the previous translateY(-0.1667px) icon phase: pill 580, icon boxes 440.",
+    "iconY": "-0.5 596/475, -0.3333 579/458, -0.25 561/423, -0.1667 580/440, -0.0833 624/484, 0 674/533, +0.1667 756/615 (pill/icon boxes).",
+    "iconX": "At y=-0.25: x=-0.0833 623/470, 0 561/423, 0.0833 534/396, 0.1667 509/371, 0.2083 502/365, 0.25 519/382.",
+    "containerPhase": "container -0.3333 with icon y +0.0833 gave pill 438 / icons 371; adding icon x 0.1875 gave 426 / 359, the final.",
+    "pseudoPill": "A positioned ::before pill with the container background removed measured 589-593, worse than the container background."
+  },
+  "after": {
+    "pillOver16": 426,
+    "iconBoxesOver16": 359,
+    "rightSectionOver16": 990,
+    "tree": {
+      "any": 3.3961,
+      "rawAny": 21.7244,
+      "over16": 2.1818,
+      "over32": 1.6909,
+      "meanAbs": 1.6042
+    },
+    "full": {
+      "any": 13.5424,
+      "rawAny": 25.0147,
+      "over16": 6.9069,
+      "over32": 5.1384,
+      "meanAbs": 5.348
+    },
+    "failedRegions": []
+  },
+  "delta": {
+    "memberPillOver16": -1527,
+    "iconBoxesOver16": -695,
+    "rightSectionOver16": -1469,
+    "treeOver16Points": -0.3731,
+    "treeOver16Pixels": -1469,
+    "treeOver32Points": -0.38,
+    "treeRawAnyPoints": -0.2997,
+    "treeMeanAbs": -0.1135,
+    "fullOver16Points": -0.1274,
+    "fullRawAnyPoints": -0.1022,
+    "fullMeanAbs": -0.0363
+  },
+  "remaining": {
+    "pill": "426 over16 remain in the pill crop; 359 of them are inside the two 17x17 icon boxes, i.e. the group-icon artwork/AA rather than the background.",
+    "other": "Header icon 872, scrollbar edge about 589 and Latin title over16 208 are unchanged by this round.",
+    "notClaimed": "tree rawAny 21.7244% and full rawAny 25.0147% are improved but not byte-identical."
+  },
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-member-pill-typecheck-20261213.log",
+    "full": "1636/1636 pass, 0 fail, artifacts/ts6-member-pill-full-test-20261213.log",
+    "capturePageErrors": [],
+    "captureHttpErrors": [
+      "501 POST http://127.0.0.1:2055/api/myts/verify (x2, pre-existing, TSWEB_MYTS_VERIFY_CDP not configured)"
+    ]
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-member-pill-web-982-20261213.png",
+    "screenshotSha256": "4b19be5ac4279fc08d9c97907c903c295ed5dc4552b36effe00a770d16473571",
+    "measure": "artifacts/ts6-f07-member-pill-measure-20261213.json",
+    "gates": "artifacts/ts6-f07-member-pill-gates-982-20261213.json",
+    "sideBySide": "artifacts/ts6-member-pill-final-sbs-20261213.png",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui page remains",
+    "native21992": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "no stop/restart of 22828, 47956, 19652 or 66604",
+    "parityProgress": "unchanged"
+  }
+}

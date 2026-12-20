@@ -1,0 +1,75 @@
+{
+  "kind": "f08-server-header-icon-rendering-evidence",
+  "supersededGateMetrics": {
+    "by": "takeover-f08-header-icon-scale-20261213.json",
+    "reason": "The next capture fixed the server icon scale to 55px; latest tree over16 is 7.22% and over32 5.94%."
+  },
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, stopped after capture"
+  },
+  "nativeIcon": {
+    "outerBox": [310, 71.75, 55, 55],
+    "serverImage": [317, 78.75, 41, 41],
+    "whiteHex": "Native white hex extends to roughly x=316.7..358 at the center row and y=76..120, leaving a light-gray ring plus a soft dark shadow outside.",
+    "ringSamples": "At y=90, x=312 the native pixel is rgb(190,198,207); x=314 is rgb(213,222,233); x=316 is rgb(234,237,240); x=320 is white."
+  },
+  "problem": {
+    "before": "The web icon was a 55px white hexagon with only the 18% drop shadow; there was no gray ring, so its white area extended about 9px wider than native.",
+    "iconCropOver16": 35.67,
+    "headerIconOver16Contribution": 3.23,
+    "headerIconMeanAbs": 23.64
+  },
+  "fix": {
+    "css": "public/css/teamspeak.css: .server-heading-icon background is rgb(213 218 224), a ::before layer is inset 3px with white background and the same hex clip, and the outer drop-shadow is 0 2px 4px rgb(0 0 0 / 25%). The 41px server image and hex clip remain unchanged.",
+    "rejected": "A two-ring variant (dark 2px + light 3px + white) improved icon over16 only 28.72%→28.65% but raised tree any 8.92%→9.00%; it was reverted. The single light ring with stronger shadow is the retained variant."
+  },
+  "after": {
+    "iconCropOver16": 28.72,
+    "headerIconOver16Contribution": 2.60,
+    "headerIconMeanAbs": 18.80,
+    "headerOver16": 5.17,
+    "tree": { "any": 8.92, "rawAny": 29.86, "over16": 7.32, "over32": 6.11, "meanAbs": 4.33 },
+    "full": { "any": 15.81, "rawAny": 27.82, "over16": 9.02, "over32": 7.13, "meanAbs": 6.61 },
+    "failedRegions": []
+  },
+  "delta": {
+    "iconCropOver16Points": -6.95,
+    "headerIconOver16Points": -0.63,
+    "treeOver16Points": -0.14,
+    "treeOver32Points": -0.24,
+    "fullOver16Points": -0.05
+  },
+  "remaining": {
+    "header": "card bg 41.60 raw contributor but only 0.15 over16; icon still 2.60 over16; outer 1.75; accessory 0.68; title 0.",
+    "icon": "The retained ring/shadow still differs at the outer antialiased edge and at the logo's white-to-green boundary; a two-ring attempt was worse overall.",
+    "notClaimed": "tree rawAny is still 29.86% and full rawAny 27.82%; this is not byte-identical."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1632/1632 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-header-icon-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-header-icon-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak client running with CDP; connected to Primaryuan",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-header-icon-web-982-20261213.png",
+    "iconSideBySide": "artifacts/ts6-f07-header-icon-final-sbs-20261213.png",
+    "gateJson": "artifacts/ts6-f07-header-icon-gates-982-20261213.json",
+    "measure": "artifacts/ts6-f07-header-icon-measure-final-20261213.json"
+  }
+}

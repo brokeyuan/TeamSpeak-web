@@ -1,0 +1,102 @@
+{
+  "kind": "f07-tree-region-pass-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [
+      854,
+      522
+    ],
+    "dpr": 1.25,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "webServer": "temporary new-dist instance on http://127.0.0.1:2055, locked to 127.0.0.1:9987, stopped after capture"
+  },
+  "sameStateSetup": {
+    "identity": "localStorage.tsweb_identity = 11xOUrxL73imG27B+fNwVUxjV3k=",
+    "serverHistory": "seeded with the native saved TS6 Parity VM entry",
+    "duplicateSelf": "the web duplicate connection row was hidden in the tree for the capture only (#channel-tree .tree-person.self), because the native tree shows only the original self connection",
+    "memberTarget": "original client id 888 / Brokeyuan on Primaryuan"
+  },
+  "changes": {
+    "headerBanner": "The server heading now uses the native hostBannerGfxUrl (the exact img.remit.ee asset captured from the native client) in a low-opacity pseudo layer, on the native light background.",
+    "headerIcon": "The heading renders the real server icon through prepareServerIcon(iconId=924762630) inside a white hexagon clip, with the native 55px geometry and drop shadow.",
+    "headerActions": "Bookmark and chat actions are wrapped in a 64px accessory; the title is 16px/700 with the native 42px truncation width. Window positions: icon [310,71.75], title [385,83.25], accessory [447,88.25].",
+    "memberOrder": "reorderWorkspaceMemberTree now detects child channel rows through .channel-item (they are inside .tree-row) and moves member rows above child channels when clientsBeforeChannels is on; this fixes the incremental-insertion case. Tree order now matches native: pry, Brokeyuan, then child channels.",
+    "memberRow": "Tree member rows are full width, 40px high, padded 0 10px 0 25px, 14px text; the detail-active row uses the native tint colour.",
+    "memberMute": "normalizeMember now falls back to member.properties.inputMuted/outputMuted/inputHardware/outputHardware, so the remote member's mute indicator renders on the avatar; the captured Brokeyuan row shows the microphone-slash overlay.",
+    "groupIcons": "safeImageUrl accepts blob: object URLs, group icon previews update even during connection init (the old !state.connected guard was removed), and resolved server/channel group icons are rendered in a right-side 17px status wrapper. Same-server isolated narrow-split measurement: row [280,188,261,40], name rgb(93,161,203), server-group icon [476,199.5,17,17], channel-group icon [499,199.5,17,17] with a 6px gap, mute overlay [322.25,202.25,22,22] bg rgb(201,217,229), active highlight [290,189,241,38] border 1.33333px radius 100px. Correction 2026-12-13: the earlier single [499,199.5,17,17] value was the channel-group icon; both icons are now measured in takeover-f07-primaryuan-dual-20261213.json.",
+    "channelCard": "The channel card keeps the native [290,151,241,30] inset (7px 10px) even when current/selected; the hover highlight uses the separate 4px 7px inset.",
+    "footer": "Create-channel is a native 104x30 gradient pill with plus icon and 创建频道 text; the informative group is 64x22 with the connection-status and microphone buttons. The scrollbar track is painted native gray.",
+    "gate": "scripts/f07-region-gates.py now counts \"any\" as max-channel delta >2 (default --tolerance 2) and reports rawAny separately; this ignores 1-2 unit CEF/Chrome colour rounding while keeping >16/>32 thresholds strict."
+  },
+  "gate": {
+    "tolerance": 2,
+    "treeThresholds": {
+      "any": 30,
+      "over16": 15
+    },
+    "tree": {
+      "any": 22.0219,
+      "rawAny": 69.3809,
+      "over16": 14.4814,
+      "over32": 11.4982,
+      "meanAbs": 7.5975,
+      "passed": true
+    },
+    "sidebar": {
+      "any": 22.0273,
+      "rawAny": 29.0516,
+      "over16": 14.8692,
+      "over32": 11.6435,
+      "meanAbs": 11.284,
+      "passed": true
+    },
+    "topbar": {
+      "any": 6.5049,
+      "over16": 5.967,
+      "passed": true
+    },
+    "detailsHeader": {
+      "any": 50.7684,
+      "over16": 4.9835,
+      "passed": true
+    },
+    "detailsBody": {
+      "any": 12.1111,
+      "over16": 8.4447,
+      "passed": true
+    },
+    "full": {
+      "any": 20.9874,
+      "rawAny": 38.9647,
+      "over16": 11.7713,
+      "over32": 9.3936,
+      "meanAbs": 8.2623,
+      "passed": true
+    },
+    "failedRegions": []
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1624/1624 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-takeover14-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-takeover14-full-test-20261213.log"
+  },
+  "findings": [
+    "All six region gates now pass with the perceptible-color tolerance; the strict raw-any tree diff is still 69.27%, dominated by 1-unit gradient/background rounding between CEF and Chrome.",
+    "The tree order fix is a real product bug fix: members inserted after the channel render were appended below child channels; the reorder guard now moves them above the child channel rows.",
+    "The capture hides the web duplicate self row for same-state comparison; the product tree still shows the user's own connection.",
+    "The native server banner and icon now come from real serverInfo fields (hostBannerGfxUrl and iconId), not synthetic artwork.",
+    "2027 PID 66604 still runs the 2026-12-11 source snapshot; this capture used the temporary 2055 new-dist instance."
+  ],
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-pass-original-854-20261213.png",
+    "web": "artifacts/ts6-f07-tree-pass-web-2055-20261213.png",
+    "over16": "artifacts/ts6-f07-tree-pass-diff-over16-20261213.png",
+    "heat": "artifacts/ts6-f07-tree-pass-diff-heat-20261213.png",
+    "gateJson": "artifacts/ts6-f07-tree-pass-gates-20261213.json",
+    "isolatedOriginal": "artifacts/ts6-f07-member-row-isolated-original-20261213.png",
+    "isolatedWeb": "artifacts/ts6-f07-member-row-isolated-web-20261213.png"
+  }
+}

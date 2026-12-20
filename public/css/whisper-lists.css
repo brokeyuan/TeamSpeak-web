@@ -1,0 +1,598 @@
+.ts-whisper-lists-popover {
+  position: fixed;
+  z-index: 120;
+  width: 170px;
+  color: var(--site-text-bright, #f3f5f8);
+  background: var(--menu-background, #182234);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--menu-border, #2c394d), 0 10px 28px rgba(0, 0, 0, .32);
+  overflow: hidden;
+}
+
+.ts-whisper-lists-popover.is-editor {
+  width: min(320px, calc(100vw - 8px));
+}
+
+.ts-whisper-menu {
+  width: 100%;
+  max-height: min(78vh, 640px);
+  padding: 0;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.ts-whisper-menu-item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  height: 30px;
+  padding: 0 9px;
+  color: inherit;
+  font: 600 13px/1 var(--font-ui, sans-serif);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.ts-whisper-menu-item:hover,
+.ts-whisper-menu-item:focus-visible,
+.ts-whisper-menu-item.is-selected {
+  background: rgba(255, 255, 255, .075);
+  outline: none;
+}
+
+.ts-whisper-menu-item.is-constructive .whisper-list-icon {
+  color: #188dff;
+}
+
+.whisper-list-icon {
+  width: 18px;
+  height: 18px;
+  color: currentColor;
+}
+
+.ts-whisper-menu-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ts-whisper-editor {
+  display: grid;
+  gap: 9px;
+  padding-bottom: 8px;
+}
+
+.ts-whisper-editor-name {
+  display: grid;
+  gap: 4px;
+  padding: 0 9px;
+  color: var(--site-text-muted, #a9b4c4);
+  font-size: 11px;
+}
+
+.ts-whisper-editor-name input,
+.ts-whisper-editor-field select,
+.ts-whisper-editor-field input {
+  min-width: 0;
+  height: 28px;
+  padding: 0 7px;
+  color: var(--site-text-bright, #f3f5f8);
+  background: rgba(0, 0, 0, .2);
+  border: 1px solid var(--menu-border, #2c394d);
+  border-radius: 4px;
+}
+
+.ts-whisper-editor-name input:focus-visible,
+.ts-whisper-editor-field select:focus-visible,
+.ts-whisper-editor-field input:focus-visible,
+.ts-whisper-apply:focus-visible {
+  border-color: #188dff;
+  outline: 1px solid #188dff;
+  outline-offset: 0;
+}
+
+.ts-whisper-target-tabs {
+  display: grid;
+  grid-template-columns: 1fr 72px;
+  gap: 2px;
+  margin: 0 9px;
+  padding: 2px;
+  background: rgba(0, 0, 0, .22);
+  border: 1px solid var(--menu-border, #2c394d);
+  border-radius: 5px;
+}
+
+.ts-whisper-target-tab {
+  min-width: 0;
+  height: 26px;
+  padding: 0 7px;
+  overflow: hidden;
+  color: var(--site-text-muted, #a9b4c4);
+  font: 600 12px/1 var(--font-ui, sans-serif);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.ts-whisper-target-tab:hover,
+.ts-whisper-target-tab:focus-visible {
+  color: var(--site-text-bright, #f3f5f8);
+  outline: none;
+}
+
+.ts-whisper-target-tab.is-selected {
+  color: var(--site-text-bright, #f3f5f8);
+  background: rgba(255, 255, 255, .11);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .22);
+}
+
+.ts-whisper-editor-field {
+  display: grid;
+  gap: 4px;
+  padding: 0 9px;
+  color: var(--site-text-muted, #a9b4c4);
+  font-size: 11px;
+}
+
+.ts-whisper-editor-field select {
+  color-scheme: dark;
+}
+
+.ts-whisper-editor-summary,
+.ts-whisper-editor-hint {
+  margin: 0;
+  padding: 0 9px;
+  color: var(--site-text-muted, #a9b4c4);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.ts-whisper-editor-status {
+  margin: 0;
+  padding: 0 9px;
+  color: #e4b85b;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.ts-whisper-editor-status.is-success {
+  color: #65ca91;
+}
+
+.ts-whisper-hold,
+.ts-whisper-apply,
+.ts-whisper-delete {
+  min-height: 30px;
+  margin: 0 9px;
+  padding: 5px 8px;
+  color: inherit;
+  font: 600 12px/1 var(--font-ui, sans-serif);
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid var(--menu-border, #2c394d);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.ts-whisper-apply {
+  color: #fff;
+  background: rgba(24, 141, 255, .22);
+  border-color: rgba(69, 165, 255, .52);
+}
+
+.ts-whisper-apply:hover,
+.ts-whisper-apply:focus-visible {
+  background: rgba(24, 141, 255, .34);
+}
+
+.ts-whisper-hold[aria-pressed="true"] {
+  color: #fff;
+  background: var(--ok, #2b9f68);
+  border-color: transparent;
+}
+
+.ts-whisper-delete {
+  color: var(--danger, #e05b63);
+}
+
+@media (pointer: coarse) {
+  .ts-whisper-menu-item { height: 38px; }
+  .ts-whisper-hold,
+  .ts-whisper-apply { min-height: 42px; }
+  .ts-whisper-editor-name input,
+  .ts-whisper-editor-field select,
+  .ts-whisper-editor-field input { height: 38px; }
+  .ts-whisper-target-tab { height: 36px; }
+}
+.ts-whisper-recipients {
+  margin: 0 9px;
+  padding: 3px 0;
+  max-height: 28vh;
+  overflow: auto;
+  list-style: none;
+  border-block: 1px solid rgba(255, 255, 255, .06);
+}
+.ts-whisper-recipients li {
+  display: flex;
+  min-height: 26px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 3px;
+}
+.ts-whisper-recipients li:hover { background: rgba(255, 255, 255, .045); }
+.ts-whisper-recipients li > button {
+  display: grid;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  place-items: center;
+  color: var(--site-text-muted, #a9b4c4);
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.ts-whisper-recipients li > button:hover,
+.ts-whisper-recipients li > button:focus-visible {
+  color: var(--danger, #e05b63);
+  background: rgba(255, 255, 255, .07);
+  outline: none;
+}
+.ts-whisper-recipients .whisper-list-icon { width: 16px; height: 16px; }
+.ts-whisper-recipients span { min-width: 0; overflow-wrap: anywhere; }
+#whisper-lists-btn[hidden] { display: none; }
+
+.settings-whisper-editor-root .ts-whisper-lists-popover {
+  position: static;
+  display: block;
+  width: 100%;
+  max-width: none;
+  color: var(--ts6-settings-text);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.settings-whisper-editor-root .ts-whisper-lists-popover.is-editor {
+  width: 100%;
+}
+
+.settings-whisper-editor-root .ts-whisper-menu {
+  max-height: none;
+  overflow: visible;
+}
+
+.settings-whisper-editor-root .ts-whisper-menu-item {
+  min-height: 32px;
+  color: var(--ts6-settings-text);
+  font: 450 13px/18px var(--font);
+}
+
+.settings-whisper-editor-root .ts-whisper-menu-item:hover,
+.settings-whisper-editor-root .ts-whisper-menu-item:focus-visible,
+.settings-whisper-editor-root .ts-whisper-menu-item.is-selected {
+  background: var(--ts6-settings-hover);
+}
+
+.settings-whisper-editor-root .ts-whisper-editor {
+  gap: 8px;
+  padding: 0;
+}
+
+.settings-whisper-editor-root .ts-whisper-editor-name,
+.settings-whisper-editor-root .ts-whisper-hold {
+  display: none;
+}
+
+.settings-whisper-editor-root .ts-whisper-editor-hint {
+  display: none;
+}
+
+.settings-whisper-editor-root .ts-whisper-editor-name,
+.settings-whisper-editor-root .ts-whisper-editor-field {
+  padding: 0;
+  color: var(--ts6-settings-muted);
+}
+
+.settings-whisper-editor-root .ts-whisper-editor-name input,
+.settings-whisper-editor-root .ts-whisper-editor-field select,
+.settings-whisper-editor-root .ts-whisper-editor-field input {
+  height: 32px;
+  color: var(--ts6-settings-text);
+  background: var(--ts6-settings-bg);
+  border-color: var(--ts6-settings-line);
+  border-radius: 4px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] .settings-whisper-editor-root .ts-whisper-editor-field select {
+  color-scheme: dark;
+}
+
+.settings-whisper-editor-root .ts-whisper-target-tabs {
+  margin: 0;
+  background: var(--ts6-settings-bg);
+  border-color: var(--ts6-settings-line);
+  border-radius: 100px;
+}
+
+.settings-whisper-editor-root .ts-whisper-target-tab {
+  height: 26px;
+  color: var(--ts6-settings-text);
+  font: 450 13px/18px var(--font);
+  border-radius: 100px;
+}
+
+.settings-whisper-editor-root .ts-whisper-target-tab:hover,
+.settings-whisper-editor-root .ts-whisper-target-tab:focus-visible {
+  color: var(--ts6-settings-title);
+}
+
+.settings-whisper-editor-root .ts-whisper-target-tab.is-selected {
+  color: var(--ts6-settings-tint);
+  background: transparent;
+  box-shadow: none;
+}
+
+.settings-whisper-editor-root .ts-whisper-editor-summary,
+.settings-whisper-editor-root .ts-whisper-editor-hint,
+.settings-whisper-editor-root .ts-whisper-editor-status {
+  padding: 0;
+  color: var(--ts6-settings-muted);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.settings-whisper-editor-root .ts-whisper-editor-status.is-success {
+  color: var(--ts6-keybind-success);
+}
+
+.settings-whisper-editor-root .ts-whisper-recipients {
+  margin: 0;
+  border-color: var(--ts6-settings-line);
+}
+
+.settings-whisper-editor-root .ts-whisper-recipients li:hover {
+  background: var(--ts6-settings-hover);
+}
+
+.settings-whisper-editor-root .ts-whisper-hold,
+.settings-whisper-editor-root .ts-whisper-apply {
+  min-height: 30px;
+  margin: 0;
+  color: var(--ts6-settings-text);
+  background: var(--ts6-settings-bg);
+  border-color: var(--ts6-settings-line);
+  border-radius: 4px;
+}
+
+.settings-whisper-editor-root .ts-whisper-apply {
+  color: var(--ts6-settings-title);
+  background: var(--ts6-settings-hover);
+  border-color: var(--ts6-settings-line);
+}
+
+.settings-whisper-editor-root .tsv-segmented-control {
+  display: inline-flex;
+  min-width: 167px;
+  height: var(--tsv-bar-element-height, 26px);
+  align-items: stretch;
+  justify-content: space-between;
+  box-sizing: border-box;
+  color: var(--ts6-settings-text);
+  background: var(--ts6-settings-bg);
+  border-radius: var(--tsv-border-radius, 5px);
+  cursor: pointer;
+  text-align: center;
+}
+
+.settings-whisper-editor-root .tsv-segmented-control .tsv-segmented-button {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--tsv-padding-v-small, 4px);
+  color: var(--ts6-settings-text);
+  background: transparent;
+  border: 0;
+  font-size: 10pt;
+  white-space: nowrap;
+  outline: 0;
+  cursor: pointer;
+}
+
+.settings-whisper-editor-root .tsv-segmented-control .tsv-segmented-button.active {
+  color: var(--ts6-settings-tint);
+  background: transparent;
+}
+
+.settings-whisper-editor-root .tsv-segmented-control .tsv-segmented-button:focus-visible {
+  outline: 2px solid var(--ts6-settings-tint);
+  outline-offset: -2px;
+}
+
+.settings-whisper-editor-root .tsv-segmented-control span {
+  padding: 0 var(--tsv-padding-h-minimal, 3px);
+}
+
+.settings-whisper-editor-root .tsv-segmented-control .tsv-title-with-image {
+  padding-left: var(--tsv-padding-h-minimal, 3px);
+}
+
+.settings-whisper-editor-root .tsv-segment-control-reveal {
+  min-width: 0;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.settings-whisper-editor-root .tsv-whisper-entry-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+}
+
+.settings-whisper-editor-root .tsv-whisper-entry-list .tsv-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 30px;
+  align-items: center;
+  color: var(--ts6-settings-text);
+  background: var(--ts6-settings-bg);
+  border-radius: 5px;
+}
+
+.settings-whisper-editor-root .tsv-whisper-entry-list .tsv-item-container {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.settings-whisper-editor-root .tsv-whisper-entry-list .tsv-item-content {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-whisper-editor-root .tsv-whisper-entry-list .tsv-item-text,
+.settings-whisper-editor-root .tsv-whisper-entry-list .tsv-text-truncate {
+  min-width: 0;
+  overflow: hidden;
+  flex: 1 1 auto;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-whisper-editor-root .tsv-whisper-entry-list .tsv-item-accessory {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding-right: 4px;
+}
+
+.settings-whisper-editor-root .tsv-whisper-entry-list button {
+  color: var(--ts6-settings-text);
+  background: transparent;
+  border: 0;
+}
+
+.settings-whisper-editor-root .settings-whisper-dropzone {
+  min-height: 30px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+}
+
+.settings-whisper-editor-root .settings-whisper-dropzone.dropzone {
+  border-color: var(--ts6-settings-tint);
+  background: color-mix(in srgb, var(--ts6-settings-tint) 8%, transparent);
+}
+
+.settings-whisper-editor-root .settings-whisper-editor-status {
+  margin-top: -4px;
+}
+
+.settings-whisper-editor-root .tsv-item-highlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.settings-whisper-editor-root .tsv-item:is(:hover, :focus-visible, .tsv-selected) > .tsv-item-highlight {
+  background: var(--ts6-settings-hover);
+}
+
+@media (max-width: 720px) {
+  .settings-whisper-editor-root .ts-whisper-lists-popover,
+  .settings-whisper-editor-root .ts-whisper-editor {
+    width: 100%;
+  }
+
+  .settings-whisper-editor-root .tsv-flex-row,
+  .settings-whisper-editor-root .tsv-flex-column-center {
+    width: 100%;
+  }
+
+  .settings-whisper-editor-root .tsv-segmented-control {
+    width: 100%;
+    min-width: 0;
+    margin-top: 6px;
+  }
+}
+
+#channel-tree .ts-server-tree-item-leaf.channel,
+#channel-tree .ts-server-tree-item-leaf.client {
+  --highlight-outline-size: 1.5px;
+  --highlight-outline-color: #ffb700;
+}
+
+#channel-tree .ts-server-tree-item-leaf.client {
+  position: relative;
+  isolation: isolate;
+}
+
+#channel-tree .ts-server-tree-item-leaf:is(
+  .tsv-highlight-whisper-preview,
+  .tsv-highlight-whisper
+) > .tsv-item-highlight {
+  position: absolute;
+  inset: 4px 7px;
+  display: block;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  box-shadow: 0 0 0 var(--highlight-outline-size) var(--highlight-outline-color);
+  opacity: 1;
+  pointer-events: none;
+  z-index: 3;
+  -webkit-mask-box-image-source:
+    -webkit-linear-gradient(left, #000 5px, transparent 120px);
+  -webkit-mask-box-image-outset: 2px;
+}
+
+#channel-tree .ts-server-tree-item-leaf.tsv-highlight-whisper-preview:not(
+  .tsv-selected,
+  .selected
+) > .tsv-item-highlight {
+  --highlight-outline-color: #ffb700;
+}
+
+:root[data-theme="light"]
+  #channel-tree
+  .ts-server-tree-item-leaf.tsv-highlight-whisper-preview:not(
+    .tsv-selected,
+    .selected
+  )
+  > .tsv-item-highlight {
+  --highlight-outline-color: #fb842e;
+}
+
+#channel-tree .ts-server-tree-item-leaf.tsv-highlight-whisper-preview:is(
+  .tsv-selected,
+  .selected
+) > .tsv-item-highlight {
+  --highlight-outline-color: var(--tsv-tint);
+}
+
+#channel-tree .ts-server-tree-item-leaf.tsv-highlight-whisper > .tsv-item-highlight {
+  --highlight-outline-color: rgb(248, 41, 41);
+}

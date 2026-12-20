@@ -1,0 +1,83 @@
+{
+  "kind": "f08-tree-rawany-budget-header-fix-evidence",
+  "supersededGateMetrics": {
+    "by": "takeover-f08-tree-bg-image-20261213.json",
+    "reason": "The light tree background now uses a native-pixel-derived image; tree rawAny fell from 42.31% to 30.03%."
+  },
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, stopped after capture"
+  },
+  "pixelBudget": {
+    "afterHeaderFix": {
+      "treeRawAny": 42.68,
+      "treeAnyOver1": 14.67,
+      "treeOver16": 7.73,
+      "categories": [
+        { "name": "tree background", "pixelShare": 39.20, "rawAnyWithin": 51.24, "rawAnyContribution": 20.09, "over16Contribution": 3.05, "meanAbs": 4.87 },
+        { "name": "server header", "pixelShare": 21.77, "rawAnyWithin": 65.64, "rawAnyContribution": 14.29, "over16Contribution": 1.44, "meanAbs": 4.83 },
+        { "name": "channel card gradient", "pixelShare": 37.85, "rawAnyWithin": 19.23, "rawAnyContribution": 7.28, "over16Contribution": 2.39, "meanAbs": 2.68 },
+        { "name": "scrollbar", "pixelShare": 2.72, "rawAnyWithin": 71.75, "rawAnyContribution": 1.95, "over16Contribution": 1.48, "meanAbs": 34.98 },
+        { "name": "text and icons", "pixelShare": 1.18, "rawAnyWithin": 86.74, "rawAnyContribution": 1.02, "over16Contribution": 0.86, "meanAbs": 64.47 }
+      ]
+    },
+    "diagnosis": {
+      "largestStructural": "The native server header paints its visible card at [290,62,369,74] (10px left/right and 18px top inset), but the web painted the full [280,44,389,92] box. This added an 18px colored strip above the card and 10px colored margins on both sides.",
+      "captureArtifact": "The web capture left the pointer over the clicked member row, so .tree-person:hover applied rgba(32,38,56,0.05) across the row. The native capture had no hover. Moving the pointer away before capture removed this false 10-unit row tint.",
+      "remainingLargest": "After both fixes the largest remaining contribution is the tree background gradient: 20.09 rawAny points, almost entirely balanced +/-1 gradient rounding between CEF and Chrome."
+    }
+  },
+  "changes": {
+    "headerCard": "public/css/client-shell.css: .server-heading top is calc(--ts6-titlebar-height + 18px), left 20px, right 28px, height 74px, radius 8px, margin 0. public/css/teamspeak.css child transforms are now icon/accessory +0.25px and title -1.75px.",
+    "captureState": "The same-state web capture moves the pointer to (5,5) after selecting the member and before the screenshot; this keeps the active row but removes the hover-only tint.",
+    "tests": "bottom-toolbar-native.node-test.mjs asserts the new header card geometry and the panel/tree background split."
+  },
+  "beforeAfter": {
+    "previousCaptureWithHover": {
+      "tree": { "any": 22.41, "rawAny": 51.98, "over16": 13.30, "meanAbs": 7.26 },
+      "full": { "any": 20.45, "rawAny": 35.42, "over16": 11.08, "meanAbs": 7.62 }
+    },
+    "noHoverCapture": {
+      "tree": { "any": 15.78, "rawAny": 47.84, "over16": 13.30, "meanAbs": 6.68 },
+      "full": { "any": 18.17, "rawAny": 34.00, "over16": 11.08, "meanAbs": 7.42 }
+    },
+    "afterHeaderFix": {
+      "tree": { "any": 12.46, "rawAny": 42.31, "over16": 7.64, "over32": 6.36, "meanAbs": 4.63 },
+      "full": { "any": 17.03, "rawAny": 32.10, "over16": 9.13, "over32": 7.21, "meanAbs": 6.71 },
+      "topbar": { "any": 4.97, "over16": 4.67 },
+      "sidebar": { "any": 21.18, "over16": 14.37 },
+      "detailsHeader": { "any": 49.19, "over16": 2.78 },
+      "detailsBody": { "any": 12.07, "over16": 8.47 },
+      "failedRegions": []
+    }
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1632/1632 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-tree-budget-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-tree-budget-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak client relaunched with CDP and connected to Primaryuan; the isolated TS6 Parity VM listener 19985 was not running",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-tree-header-web-982-20261213.png",
+    "headerSideBySide": "artifacts/ts6-f07-tree-header-sbs-20261213.png",
+    "headerDiff": "artifacts/ts6-f07-tree-header-diff-20261213.png",
+    "gateJson": "artifacts/ts6-f07-tree-header-gates-982-20261213.json",
+    "noHoverMeasure": "artifacts/ts6-f07-tree-header-measure-20261213.json"
+  },
+  "notClaimed": "Tree rawAny is still 42.31% and full rawAny 32.10%; this is not byte-identical. The remaining largest item is renderer gradient rounding, not a container mismatch."
+}

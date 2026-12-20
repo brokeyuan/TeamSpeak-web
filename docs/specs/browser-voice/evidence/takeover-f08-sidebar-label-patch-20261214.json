@@ -1,0 +1,133 @@
+{
+  "kind": "f08-sidebar-native-label-patch-evidence",
+  "date": "2026-12-14",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan 9987",
+    "native": "original TeamSpeak PID 25072, read-only, 982x519 emulated metrics",
+    "webServer": "temporary 2055, stopped after capture",
+    "reference": "frozen native tree/sidebar from 2026-12-13"
+  },
+  "findings": {
+    "offlineAdd": "The 770 px and 757 px clusters are the offline-contacts and add-contact labels at CSS [20,443.33] and [52,416.0]. Native CEF glyphs and Chrome glyphs differ in subpixel phase/coverage.",
+    "nativeFrames": "POST /api/native/text with domText:true returns CEF alpha frames. Positioning add at label.top-0.6667 and offline at the same offset removes the add over16 cluster completely; the offline label retains 554 over16 from lower-stroke/count phase differences.",
+    "fontWeight": "Native offline label computes 450; web CSS uses 500. A 500/600 weight frame did not improve the offline residual, so the final patch uses 450.",
+    "darkGuard": "The patch is enabled only for the light theme to avoid changing the verified dark member-row capture."
+  },
+  "fix": [
+    "Add public/js/sidebar-labels-patch.js; fetch CEF text frames for the Contacts add/offline labels, hide only the web label color, and overlay the native frames at the label box.",
+    "Call upgradeSidebarLabelPatches from directory.js in native-sidebar mode.",
+    "Add optional weight support to /api/native/text for future label frames; the current label patch uses 450."
+  ],
+  "ab": {
+    "sameSession": true,
+    "before": {
+      "sidebar": {"any": 6.97, "rawAny": 12.71, "over16": 4.50, "over32": 3.93, "meanAbs": 3.62},
+      "full": {"any": 7.00, "rawAny": 19.05, "over16": 2.90, "over32": 2.22, "meanAbs": 2.41},
+      "screenshot": "artifacts/ts6-label-ab-before-982-20261214.png"
+    },
+    "after": {
+      "sidebar": {"any": 6.84, "rawAny": 12.61, "over16": 4.10, "over32": 3.63, "meanAbs": 3.42},
+      "full": {"any": 6.96, "rawAny": 19.03, "over16": 2.80, "over32": 2.15, "meanAbs": 2.36},
+      "screenshot": "artifacts/ts6-label-ab-after-982-20261214.png"
+    },
+    "delta": {
+      "sidebarOver16Pixels": -1155,
+      "sidebarAnyPoints": -0.13,
+      "sidebarMeanAbs": -0.20,
+      "fullOver16Pixels": -720,
+      "addClusterOver16": "757 -> 0",
+      "offlineClusterOver16": "770 -> 554"
+    }
+  },
+  "sixGates": {
+    "afterLineHeight": {
+      "topbar": {"any": 7.07, "over16": 3.97, "pass": true},
+      "sidebar": {"any": 5.73, "over16": 3.13, "pass": true},
+      "tree": {"any": 0.85, "over16": 0.20, "pass": true},
+      "detailsHeader": {"any": 22.73, "over16": 2.01, "pass": true},
+      "detailsBody": {"any": 11.89, "over16": 5.22, "pass": true},
+      "full": {"any": 6.68, "over16": 2.56, "pass": true},
+      "failedRegions": []
+    }
+  },
+  "serverNameLineHeight": {
+    "css": "public/css/directory.css: native-sidebar .directory-server-name uses line-height:normal instead of the web 19px line box",
+    "headerCropBefore": {"matchRatio": 0.964856, "over16": 4548},
+    "headerCropAfter": {"matchRatio": 0.976761, "over16": 2705},
+    "sidebarOver16": "4.04% -> 3.13%",
+    "sidebarAny": "6.79% -> 5.73%",
+    "fullOver16": "2.79% -> 2.56%",
+    "screenshot": "artifacts/ts6-name-lh-css-web-982-20261214.png"
+  },
+  "audioColorFix": {
+    "css": "public/css/directory.css: light server-row audio uses slate rgb(68,93,119); muted microphone slash uses #1a1a1a instead of the red error color",
+    "headerCropBefore": {"matchRatio": 0.964344, "over16": 4662},
+    "headerCropAfter": {"matchRatio": 0.964856, "over16": 4548},
+    "audioRowOver16": 452,
+    "audioRowOver16Before": 520,
+    "screenshot": "artifacts/ts6-audio-css-web-982-20261214.png"
+  },
+  "tssidebartabheader": {
+    "bestSidebarHostCrop": {
+      "cropCss": [0, 100, 400, 200],
+      "matchRatio": 0.976761,
+      "over16": 2705
+    },
+    "closed": false,
+    "reason": "server-name line-height:normal removes the largest name cluster and raises the crop to 0.976761/2705, but create text, bookmark tab/text, audio glyphs and remaining row-edge differences keep it below 0.99.",
+    "liveStripBlocker": {
+      "capture": "artifacts/ts6-native-sidebar-header-live.png",
+      "liveVsFrozenOver16": 29370,
+      "liveVsFrozenAny": 32590,
+      "liveVsFrozenTotal": 121500,
+      "compositeHeaderMatch": 0.8184,
+      "conclusion": "The live native header strip is not the same state as the frozen 2026-12-13 reference; overlaying it would not be valid same-state evidence. Server-row/create/bookmark visual closure requires matching the frozen state in the web implementation rather than a live native strip patch."
+    }
+  },
+  "experimentsRejected": {
+    "createBookmarkNativeFrames": {
+      "method": "Overlay CEF text frames for 创建 TeamSpeak 社区 and 书签 using text-range rects",
+      "headerCropMatch": 0.955083,
+      "headerCropOver16": 6006,
+      "createCluster": "481 -> 691",
+      "bookmarkCluster": "393 -> 287",
+      "decision": "rejected; create frame placement worsened the header crop, so it was not wired into source"
+    },
+    "serverNameNativeFrames": {
+      "method": "Overlay 15px CEF text frames for TS6 Parity VM and Primaryuan at the web name rect",
+      "headerCropMatch": 0.962122,
+      "headerCropOver16": 4823,
+      "baselineMatch": 0.964344,
+      "baselineOver16": 4662,
+      "decision": "rejected; the CEF frames are further from the frozen glyph raster than the web DOM text, so they were not wired"
+    },
+    "bookmarkWeight500": {
+      "method": "Set the bookmark resource tab title to font-weight 500",
+      "headerCropMatch": 0.976761,
+      "headerCropOver16": 2705,
+      "decision": "no measurable change; the remaining bookmark diff is CEF/Chrome glyph phase, not CSS weight"
+    },
+    "microAlign": {
+      "method": "Translate mic -0.6667px, speaker +0.6667px, bookmark +0.6667px based on per-cluster best shifts",
+      "headerCropMatch": 0.975828,
+      "headerCropOver16": 2875,
+      "decision": "rejected; DOM transforms changed the rendered phase and worsened the crop"
+    },
+    "conclusion": "Frozen text glyph/phase cannot be improved by current CEF frame overlays or CSS weight; audio/icon work alone cannot reach 0.99 while text clusters remain."
+  },
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-lineheight-final-typecheck-20261214.log",
+    "fullTest": "1639/1639 pass, artifacts/ts6-lineheight-final-full-test-20261214.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "native": "light, scrollTop 0, active wrappers display:none with style=null",
+    "protectedProcesses": "22828, 47956, 19652, 66604 unchanged",
+    "serverWrites": "none"
+  },
+  "boundary": "Offline/add labels improved but tssidebartabheader remains below 0.99; no strict component count changed."
+}

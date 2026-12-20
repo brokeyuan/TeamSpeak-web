@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Identity import</title>
+  </head>
+  <body>
+    <p id="status">Importing the isolated test identity…</p>
+    <script type="module">
+      import {
+        activeIdentity,
+        readIdentityStore,
+        upsertIdentity,
+        writeIdentityStore,
+      } from "/js/identity-store.js";
+
+      const status = document.querySelector("#status");
+      try {
+        const response = await fetch("http://127.0.0.1:19117/identity");
+        if (!response.ok) throw new Error(`Identity transfer returned HTTP ${response.status}.`);
+        const identity = (await response.text()).trim();
+        if (!identity) throw new Error("Identity transfer returned an empty value.");
+        const next = upsertIdentity(
+          readIdentityStore(window.localStorage),
+          { identity, name: "Parity Agent" },
+          { select: true },
+        );
+        const written = writeIdentityStore(window.localStorage, next);
+        const current = activeIdentity(written);
+        status.textContent = current?.identity === identity
+          ? `Imported ${identity.length} identity characters.`
+          : "Identity could not be stored.";
+      } catch (error) {
+        status.textContent = String(error?.message || error);
+      }
+    </script>
+  </body>
+</html>

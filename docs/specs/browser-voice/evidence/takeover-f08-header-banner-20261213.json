@@ -1,0 +1,93 @@
+{
+  "kind": "f08-server-header-banner-budget-evidence",
+  "supersededGateMetrics": {
+    "by": "takeover-f08-header-icon-20261213.json",
+    "reason": "The next capture fixed the header icon ring/shadow; latest tree over16 is 7.32% and over32 6.11%."
+  },
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, stopped after capture"
+  },
+  "headerBudgetBefore": {
+    "headerRawAny": 64.57,
+    "headerOver16": 6.59,
+    "categories": [
+      { "name": "card background/banner", "rawAnyContribution": 42.34, "over16Contribution": 0.96, "meanAbs": 2.28 },
+      { "name": "title", "rawAnyContribution": 8.87, "over16Contribution": 0.0, "meanAbs": 0.55 },
+      { "name": "icon", "rawAnyContribution": 6.10, "over16Contribution": 3.21, "meanAbs": 23.73 },
+      { "name": "outer clearance", "rawAnyContribution": 4.06, "over16Contribution": 1.75, "meanAbs": 4.01 },
+      { "name": "accessory", "rawAnyContribution": 3.20, "over16Contribution": 0.68, "meanAbs": 17.01 }
+    ]
+  },
+  "diagnosis": {
+    "largest": "Card background/banner was the largest header contribution (42.34 header points).",
+    "specific": "The native header banner image starts at the card top; the web pseudo-element was positioned at center 18px. The native top 20-24px was 5-6 units lighter, while rows below y=86 converged with the web.",
+    "fix": "public/css/teamspeak.css: .server-heading::before background-position changed from center 18px to center top. The base hostBannerGfxUrl, 12% opacity, 100% auto sizing and card radius remain unchanged."
+  },
+  "headerBudgetAfter": {
+    "headerRawAny": 63.78,
+    "headerAnyOver1": 19.52,
+    "headerOver16": 5.81,
+    "categories": [
+      { "name": "card background/banner", "rawAnyContribution": 41.60, "anyOver1Contribution": 9.72, "over16Contribution": 0.15, "meanAbs": 0.84 },
+      { "name": "title", "rawAnyContribution": 8.87, "over16Contribution": 0.0, "meanAbs": 0.55 },
+      { "name": "icon", "rawAnyContribution": 6.06, "over16Contribution": 3.23, "meanAbs": 23.64 },
+      { "name": "outer clearance", "rawAnyContribution": 4.06, "over16Contribution": 1.75, "meanAbs": 4.01 },
+      { "name": "accessory", "rawAnyContribution": 3.20, "over16Contribution": 0.68, "meanAbs": 17.01 }
+    ]
+  },
+  "beforeAfter": {
+    "before": {
+      "tree": { "any": 12.46, "rawAny": 30.03, "over16": 7.63, "over32": 6.35, "meanAbs": 4.57 },
+      "full": { "any": 17.03, "rawAny": 27.88, "over16": 9.13, "over32": 7.21, "meanAbs": 6.69 }
+    },
+    "after": {
+      "tree": { "any": 8.92, "rawAny": 29.86, "over16": 7.46, "over32": 6.35, "meanAbs": 4.42 },
+      "full": { "any": 15.81, "rawAny": 27.82, "over16": 9.07, "over32": 7.21, "meanAbs": 6.64 },
+      "topbar": { "any": 4.97, "over16": 4.67 },
+      "sidebar": { "any": 21.18, "over16": 14.37 },
+      "detailsHeader": { "any": 49.19, "over16": 2.78 },
+      "detailsBody": { "any": 12.07, "over16": 8.47 },
+      "failedRegions": []
+    }
+  },
+  "delta": {
+    "treeAnyPoints": -3.54,
+    "treeRawAnyPoints": -0.17,
+    "treeOver16Points": -0.17,
+    "fullAnyPoints": -1.22,
+    "fullRawAnyPoints": -0.06,
+    "fullOver16Points": -0.06
+  },
+  "remaining": {
+    "largestHeader": "Card background/banner still contributes 41.60 header rawAny points, but mean delta fell from 2.28 to 0.84 and >16 from 0.96 to 0.15; the remainder is mostly ±1 gradient/banner rounding.",
+    "largestVisible": "Icon contributes 3.23 header >16 points (white hexagon/server icon antialiasing), title 0, accessory 0.68.",
+    "notClaimed": "tree rawAny is still 29.86% and full 27.82%; this is not byte-identical."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1632/1632 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-header-banner-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-header-banner-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak client running with CDP; connected to Primaryuan",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-header-banner-web-982-20261213.png",
+    "gateJson": "artifacts/ts6-f07-header-banner-gates-982-20261213.json",
+    "dom": "artifacts/ts6-f07-header-dom-20261213.json"
+  }
+}

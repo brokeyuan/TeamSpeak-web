@@ -1,0 +1,2071 @@
+{
+  "source": "teamspeak-client.msi main.analysis.js native changelog",
+  "extractedFrom": "E:/Workspace/.cache/ts6-msi-extract-20261205/TeamSpeak/html/client_ui/main.analysis.js",
+  "entries": [
+    {
+      "version": "6.0.0-beta5.1 - Foundation III",
+      "date": "2026-11-04T16:00:00.000Z",
+      "widgets": [
+        {
+          "style": "PLAIN_TEXT",
+          "entries": [],
+          "info": "This hotfix addresses a few issues reported by users since the Foundation III release, including Wayland minimizing, several macOS streaming problems, distorted playback and other small issues. Additionally, X11 hotkeys now work on Wayland via XWayland, and mermaid diagrams render faster with pele.run."
+        },
+        {
+          "style": "NEW_FEATURES",
+          "entries": [
+            "X11 hotkeys can now be used on Wayland when running via XWayland. The hotkey backend can be chosen per hotkey."
+          ]
+        },
+        {
+          "style": "FIXES",
+          "entries": [
+            "Fixed not being able to minimize the app on some Wayland systems",
+            "Fixed a gray screen when streaming the TeamSpeak window on macOS",
+            "Fixed macOS crash when streaming a camera",
+            "Fixed macOS showing the screensharing indicator when dismissing the screenshare system dialog",
+            "Fixed distorted playback on some SteelSeries devices",
+            "Fixed notification output device not honoring the selected general playback device",
+            "Fixed Windows switching to hands-free mode when our playback stream was tagged as GameChat",
+            "Fixed not being able to record TeamSpeak audio in third-party apps in some cases",
+            "Fixed ts3file attachments in chat being stuck *In Progress* indefinitely in some cases",
+            "Fixed not being able to pin streams in popout windows",
+            "Fixed copying single-line content from chat also including the surrounding markup",
+            "Fixed the talking indicator not being visible in fullscreen streams",
+            "Fixed various minor issues in the PulseAudio backend"
+          ]
+        },
+        {
+          "style": "CHANGES",
+          "entries": [
+            "Replaced mermaid.js with pele.run for rendering mermaid diagrams, which is faster and has a smaller footprint",
+            "Added *Local Recording* to the client context menu as well"
+          ]
+        }
+      ],
+      "changes": []
+    },
+    {
+      "version": "6.0.0-beta5 - Foundation III",
+      "date": "2026-10-07T16:00:00.000Z",
+      "widgets": [
+        {
+          "style": "PLAIN_TEXT",
+          "entries": [],
+          "info": "Foundation III brings direct calls and video together. It introduces 1:1 direct calls with a new call action bar, chat events and the usual sound processing from servers. A completely reworked call and screen-share layouting engine with Picture in Picture support and improved fullscreen behavior that allows settings or context menus. \n\nScreen-sharing also gains multi-application audio capture on Windows, Linux and macOS, single-stream popouts, better A/V sync and a more robust P2P connection handling. On Linux, global hotkeys now work on Wayland on all major Portal-Backends. Finally, we also introduce multitrack local recording with a dedicated recording view. We also introduce smaller new features, like channel file transfers supporting drag-and-drop of large files, 2FA recovery codes, reworked virtual list for severely increased performance and new streaming defaults for nearly all encoders for better quality and performance. The whole client also received a broad round of audio, stability and performance fixes."
+        },
+        {
+          "style": "NEW_FEATURES",
+          "entries": [
+            "Added **1:1 direct calls**: incoming-call dialogs, call action bar, live talk indicators, mute controls, quick start buttons to start streaming, notification settings and popout support",
+            "Added **multitrack local recording** with per-speaker tracks, a master mix, a timeline view with waveforms and mixer, configurable output folder and mode, and pause/resume",
+            "Added hotkeys and configurable sound notifications for starting, stopping, pausing and resuming local recordings",
+            "Added a recording indicator in the servertree, connection activity and server context menu",
+            "Added **global hotkey support on Linux Wayland** (GlobalShortcuts portal for KDE/GNOME, Hyprland `.conf`/Lua binds, Vicinae and the `xx-hotkey-v1` protocol)",
+            "Added support for dragging & dropping files larger than 5MB into channel file transfer",
+            "Added 2FA recovery codes and redesigned the 2FA flows",
+            "Added a \"missing permission\" hint where the channel description would appear if viewing it is not allowed",
+            "Added configurable ICE UDP port range in the Developer Tools"
+          ]
+        },
+        {
+          "style": "STREAMING",
+          "entries": [
+            "Added **multi-application audio capture** on Windows (Windows 10 22H2 or later), Linux and macOS: pick the applications to capture audio from, with per-application volume",
+            "Added macOS popout support",
+            "Added single-stream popouts support",
+            "Added Picture in Picture: focus one stream while keeping the others as draggable corner tiles (hold *Shift* for a placement preview)",
+            "Added reworked fullscreen mode with context-menu support and call action bar support",
+            "Added a reworked call and screen-share grid with a new row/block solver, pagination and a focus view, synced across popouts",
+            "Improved A / V sync between streams (requires beta5+ clients on both ends)",
+            "Improved encoder tuning for low latency, a safer and quicker keyframe requests, live bitrate updates on macOS VideoToolbox, more robust QSV encoding",
+            "Improved speed of the source and application catalogues and their thumbnails"
+          ]
+        },
+        {
+          "style": "IMPROVEMENTS",
+          "entries": [
+            "Improved virtual-list performance and improved scroll anchoring behavior",
+            "Improved chat code-block highlighting and embed rendering performance",
+            "Improved Opus FEC by driving redundancy from measured talker packet loss",
+            "Improved shutdown speed and reliability",
+            "Improved the updater and added atomic-update support for updating on macOS",
+            "Reduced memory usage of the embedded browser"
+          ]
+        },
+        {
+          "style": "FIXES",
+          "entries": [
+            "Fixed screen-share audio distorting and crackling over time",
+            "Fixed fast, smeared microphone audio on capture interfaces reporting more than two channels (Windows)",
+            "Fixed capture and playback failing to start on single-clock USB interfaces (e.g. Focusrite Scarlett) when default sample rates differ (Windows)",
+            "Fixed memory corruption and crash when a device changes audio format to or from WAVE_FORMAT_EXTENSIBLE (Windows)",
+            "Fixed crashes when switching playback devices and during audio teardown",
+            "Fixed Windows audio device enumeration issues",
+            "Fixed push-to-talk not working while an elevated Windows game has focus for per-machine installs",
+            "Fixed a startup deadlock caused by notification sounds",
+            "Fixed BT.709 color transform not being used when converting BGRA/NV12/YUV420 frames",
+            "Fixed not being able to reconnect to a stream in some cases",
+            "Fixed stream not stopping correctly when closing the capture via the system indicator (Linux)",
+            "Fixed potential crash when stopping a stream in a popout",
+            "Fixed P2P screen-shares hanging in Connecting or kicking users after a connection loss",
+            "Fixed large P2P offers being silently dropped after ICE restarts or codec changes",
+            "Fixed one stalled viewer freezing a shared-encoder screen-share for every viewer",
+            "Fixed stream timeouts being too strict",
+            "Fixed queued downloads hanging forever, concurrent downloads of the same file dropping each other, deadlocks when uploading multiple files and umlauts in file transfers",
+            "Fixed silent failure when a server's well-known lookup returns no endpoint",
+            "Fixed editing messages in encrypted chats not being applied correctly when clearing the tschat cache (or using a fresh profile)",
+            "Fixed chat messages not being saved in some cases",
+            "Fixed CTRL+B (and other stylings) not working correctly in the editor in some cases",
+            "Fixed hotkey recording issues and styling",
+            "Fixed launching external applications on Linux blocking the main process in some cases (e.g. opening files from chat)",
+            "Fixed shadowed `.desktop` entries being revived on Linux after the rename",
+            "Fixed resize-observer loop in the chat input causing unnecessary CPU load",
+            "Fixed the recording icon animation causing permanent CPU load",
+            "Fixed appearance settings servertree not rendering and server icon overflow in snapshot previews",
+            "Fixed stale content views when switching between multiple servers",
+            "Fixed archived contacts presence and duplicates in contact list categories",
+            "Fixed number inputs ignoring default values and clamping or applying clamping live",
+            "Fixed not showing the message context menu when clicking beside a message",
+            "Fixed the device picker not showing the correct device in some cases",
+            "Fixed the audio stream setting showing a wrong value or not being reactive across windows",
+            "Fixed crashes on shutdown, including when closing the client while streaming",
+            "Fixed crash when the server sends hints in the wrong order",
+            "Fixed noisy sounds and toasts for benign permission errors",
+            "Fixed several minor design and layout issues throughout the client"
+          ]
+        },
+        {
+          "style": "CHANGES",
+          "entries": [
+            "Increased the minimum macOS version to 12.0",
+            "Updated Chromium to 151.0.7922.76"
+          ]
+        }
+      ],
+      "changes": []
+    },
+    {
+      "version": "6.0.0-beta4.1 - Foundation II Hotfix",
+      "date": "2026-05-18T16:00:00.000Z",
+      "widgets": [
+        {
+          "style": "PLAIN_TEXT",
+          "entries": [],
+          "info": "This hotfix addresses a few issues reported by users since the Foundation II release, including macOS shutdown routine, chat-cache saving, CEF log spam and country tooltips not matching the shown country flags in some cases. Additionally, we added multiline BBCode support."
+        },
+        {
+          "style": "NEW_FEATURES",
+          "entries": [
+            "`[markdown]` added multiline BBCode support (but multi-line tags must start/end at line beginning)"
+          ]
+        },
+        {
+          "style": "FIXES",
+          "entries": [
+            "Fixed shutdown on macOS not working correctly in some cases",
+            "Fixed not saving the chat-cache in some cases, leading to longer connection times",
+            "Fixed extraenous logging for some CEF-Warnings - fixed root causes and reduced log spam",
+            "Fixed country tooltips not matching the shown country flags in some cases"
+          ]
+        },
+        {
+          "style": "CHANGES",
+          "entries": []
+        }
+      ],
+      "changes": []
+    },
+    {
+      "version": "6.0.0-beta4 - Foundation II",
+      "date": "2026-04-27T16:00:00.000Z",
+      "widgets": [
+        {
+          "style": "PLAIN_TEXT",
+          "entries": [],
+          "info": "Foundation II builds on Foundation I with a sharper focus on communication and usability. It delivers a fully redesigned rich-text editor with live preview, richer Markdown-style formatting, slash commands, a new toolbar, and support for tables, math (KaTeX), Mermaid diagrams, images, references, and more.\n\nBeyond editing, it adds server snapshots for simpler migration and backups, plus audio capture on macOS. It also improves rendering, copy/paste, HTML import behavior, and streaming defaults for better quality and performance. The chat/servertree rendering has also seen massive performance improvements averaging 3x, but sometimes more than 400x. As with every Foundation release, Foundation II rounds things out with broad stability fixes across streaming, platform edge cases, and overall client reliability."
+        },
+        {
+          "style": "NEW_FEATURES",
+          "entries": [
+            "Added server-snapshot support for easier server migrations and backups: Even without query, you can now create and restore server-snapshots including channels, permissions and more via the server context menu",
+            "Added audio-capture support on macOS",
+            "Added a new & overhauled Rich-Text-Editor with Markdown-Esque syntax, live-preview, vastly more formatting options and more",
+            "Added new Editor-Toolbar with visibility options to allow for easier access to formatting options",
+            "Added Slash-Commands like `/bold` for quick formatting without leaving the keyboard",
+            "Added Zoom+Pan support for Diagrams and Images",
+            "Added Fullscreen support for lightbox content",
+            "Added Undo/Redo support to the editor",
+            "Added hardware driver (CUDA/AMF/QSV) pre-check to not start faulty drivers for the actual codec-check",
+            "Added auto-focus on own client when creating temporary channels",
+            "Added support for ts3image:// images in `[IMG]` tags that are hosted on S3 filetransfer (e.g. communities)",
+            "`[markdown]` added Heading + Setext Heading support",
+            "`[markdown]` added support for ordered and unordered lists",
+            "`[markdown]` added support for checklists",
+            "`[markdown]` added support for underline styling",
+            "`[markdown]` added support for super/subscript",
+            "`[markdown]` added support for indented codeblocks",
+            "`[markdown]` added support for Inline & Block Math, using [KaTeX](https://katex.org/) for rendering",
+            "`[markdown]` added support for Link References, Link Reference Definitions, Autolinks",
+            "`[markdown]` added support for escaping markdown characters with `\\`",
+            "`[markdown]` added support for embedding Images, with sizing options",
+            "`[markdown]` added support for blockquotes & callouts",
+            "`[markdown]` added support for more codeblock languages and improved the look & feel of codeblocks",
+            "`[markdown]` added support for tables",
+            "`[markdown]` added support for mermaid diagrams, using [Mermaid](https://mermaid.ai) for rendering",
+            "`[markdown]` added support for thematic breaks / horizontal rules",
+            "`[markdown]` added support for details/summary blocks",
+            "`[markdown]` added support for footnote definitions and footnote references",
+            "`[markdown]` added support for HTML Entities",
+            "`[markdown]` added support for the full legacy BBCode syntax"
+          ]
+        },
+        {
+          "style": "IMPROVEMENTS",
+          "entries": [
+            "Improved default NVENC, AMF, QSV settings for better quality and performance",
+            "Improved Copy & Paste Handling of Client-Rich Text, as well as Importing external HTML content to Markdown",
+            "Improved pinned message and reply message previews and expand behavior",
+            "Improved message rendering performance & caching (**3x** in most cases, for 10k+ message chats improvements **>400x**)",
+            "Improved QSV decoder/encoder instantiation to be more resilient to more diverse devices and system configurations"
+          ]
+        },
+        {
+          "style": "FIXES",
+          "entries": [
+            "Fixed application freeze when switching codec support & hardware-acceleration settings in some cases",
+            "Fixed potential crash when up/downloading icons to/from S3 storage",
+            "Fixed on pulseaudio sources without a description set",
+            "Fixed preview & stream being blank on macOS in some rare cases",
+            "Fixed client not shutting down correctly in some cases when streaming on macOS",
+            "Fixed viewer-limit not being enforced correctly",
+            "Fixed stream-privacy setting not being enforeced correctly in some cases",
+            "Fixed crash when receiving a denied join response for a stream that was left already",
+            "Fixed streamer not receiving viewer join request removals in some cases",
+            "Fixed NVENC overshooting max bitrate when increasing FPS while being live",
+            "Fixed QSV encoding of AV1 not working correctly in some cases and throwing `Invalid FrameType:0` errors",
+            "Fixed CUVID decoding not being properly initialized in some cases",
+            "Fixed YouTube embeds showing `Error 153`",
+            "Fixed not being able to unban users in global chats",
+            "Fixed drag-and-drop of files not working when hovering over attachments in chats",
+            "Fixed multi-selection aborting when clicking the multi-selection notification",
+            "Fixed not showing a settings entry when opening/closing the settings page and clicking repeatedly on a subpage",
+            "Fixed crash when closing a P2P stream connection during connection update/setup",
+            "Fixed crash when download directory is not properly set on windows user profiles",
+            "Fixed crash when removing multiple windows system notifications at once in some cases",
+            "Fixed not being able to switch hotkey modes",
+            "Fixed not being able to resend stuck messages and being in a soft-lock when editing a stuck message",
+            "Fixed not being able to change the permission to pin messages in group chats",
+            "Fixed regional indicator emojies being sorted wrong and in the flags category rather than in symbols",
+            "Fixed repeating spacers not filling the width of the servertree in some cases",
+            "Fixed not showing channel group name in servertree if the group has no icon (and the show in servertree permission is set)",
+            "Fixed not removing channel group icon from servertree when removed from the permissions",
+            "Fixed not providing feedback for failed icon uploads",
+            "Fixed not being able to reconnect directly when being kicked/temp-banned from a server",
+            "Fixed audio playback on macOS not working in some cases",
+            "Fixed not saving application state and settings when closing the client via OS shutdown",
+            "Fixed offering OpenH264 on macOS, but this is not needed anymore with the use of Videotoolbox and FFmpeg",
+            "Fixed not prefering system libva on linux, which blocks newer VAAPI + drivers from being used and thus blocking hardware-acceleration on newer Linux systems",
+            "Fixed VAAPI driver paths not considering multiarch linux systems correctly",
+            "Fixed potential crashes for AMF AV1 decoding and improved live rate-limiting updates for AMF AV1 streams as well as default encoding parameters"
+          ]
+        },
+        {
+          "style": "CHANGES",
+          "entries": [
+            "Updated Chromium to 146.0.7680.0",
+            "Updated FFmpeg to 8.1"
+          ]
+        }
+      ],
+      "changes": []
+    },
+    {
+      "version": "6.0.0-beta3.4",
+      "date": "2025-12-10T16:00:00.000Z",
+      "widgets": [
+        {
+          "style": "PLAIN_TEXT",
+          "entries": [],
+          "info": "This hotfix addresses issues with chat-attachments and message migration from beta3.2 and earlier clients. Users can now successfully view and download chat-attachments sent by older clients in channel chats, ensuring a seamless transition to the new save format. Additionally, we resolved a rare crash that occurred when unfocusing the client while viewing a GIF from a chat-attachment."
+        },
+        {
+          "style": "IMPROVEMENTS",
+          "entries": [
+            "Added chat-message migration from beta3.2 and earlier to the new save format",
+            "Added support to view/download chat-attachments sent by beta3.2 and earlier clients in channel chats"
+          ]
+        },
+        {
+          "style": "FIXES",
+          "entries": [
+            "Fixed rare crash when unfocusing the client when viewing a GIF from an chat-attachment"
+          ]
+        }
+      ],
+      "changes": []
+    },
+    {
+      "version": "6.0.0-beta3.3",
+      "date": "2025-12-08T16:00:00.000Z",
+      "widgets": [
+        {
+          "style": "PLAIN_TEXT",
+          "entries": [],
+          "info": "This minor update mainly focuses on fixing various issues reported by **you** (__thanks__!) since the Foundation I release. Most importantly we fixed not being able to download files, edge-case crashes on some Windows systems and VAAPI not working as intended for encoding on multi-arch Linux systems. Furthermore, we improved the updater's reliability and error-tolerance to ensure smooth updates in the future."
+        },
+        {
+          "style": "STREAMING",
+          "entries": [
+            "Added configurable Audio Bitrate to improve audio quality for streams",
+            "Improved VAAPI hardware-acceleration detection and handling on Linux systems",
+            "Fixed Noise-Suppression cutting out low-volume stream audio in some cases"
+          ]
+        },
+        {
+          "style": "NEW_FEATURES",
+          "entries": [
+            "Added `XDG_DOWNLOAD_DIR` support for Linux systems to determine the default download location in user or system-wide configurations"
+          ]
+        },
+        {
+          "style": "IMPROVEMENTS",
+          "entries": [
+            "Improved updater error-tolerance and added fallback mechanisms in case of failed patches",
+            "Improved streaming indicator in servertree and added Open-Chat action on click",
+            "Improved servertree scrolling & rendering performance and improved scroll position behavior when the tree changes outside the current view",
+            "Improved icon rendering performance, improving overall client performance",
+            "Added notice about hotkeys potentially not working when running the client under Wayland",
+            "Added missing translations for all languages",
+            "Added pointer indicator to more clickable elements"
+          ]
+        },
+        {
+          "style": "FIXES",
+          "entries": [
+            "Fixed not being able to download any files due to a pathing issue",
+            "Fixed potential crashes on startup for systems with 0patch or similar software installed",
+            "Fixed potential crash when using pulseaudio devices (Linux only) without a proper description set, affecting e.g. ALVR users",
+            "Fixed sending files with Markdown-Tokens in the filename breaking when sent in channel chats",
+            "Fixed sharing file transfer URLs with whitespace characters or similar in the file path breaking the link",
+            "Fixed not capturing & forwarding startup arguments to the restarted client after updating",
+            "Fixed leaving a paused stream still showing the paused state",
+            "Fixed paused state of streams not being propagated correctly to viewers in some cases",
+            "Fixed connect-on-startup not working for a newly created bookmark",
+            "Fixed showing hidden streams in the servertree overlay",
+            "Fixed showing __Poked you__ in host notifications",
+            "Fixed badge names not being centered in some cases",
+            "Fixed exiting fullscreen mode unexpectedly when another (non fullscreen) stream is closed",
+            "Fixed middle-click autoscrolling not being enabled on Linux",
+            "Fixed channel banners sometimes not being shown until hover, also now support SVG/AVIF formats"
+          ]
+        },
+        {
+          "style": "CHANGES",
+          "entries": [
+            "Enabled Sandboxing for Windows clients again",
+            "Updated Chromium to 143.0.7499.0"
+          ]
+        }
+      ],
+      "changes": []
+    },
+    {
+      "version": "6.0.0-beta3.2 - Foundation I Hotfix 2",
+      "date": "2025-10-16T16:00:00.000Z",
+      "widgets": [
+        {
+          "style": "PLAIN_TEXT",
+          "entries": [],
+          "info": "This hotfix addresses several issues with special characters in file paths, which block the client start and affect file transfer operationson some machines. On Windows, specifically resolves issues when running TeamSpeak under user accounts with names containing special characters."
+        },
+        {
+          "style": "FIXES",
+          "entries": [
+            "Fix UTF-8 encoded string handling in filepaths for cache/settings creation and file-transfer operations"
+          ]
+        }
+      ],
+      "changes": []
+    },
+    {
+      "version": "6.0.0-beta3.1 - Foundation I Hotfix",
+      "date": "2025-10-15T16:00:00.000Z",
+      "widgets": [
+        {
+          "style": "PLAIN_TEXT",
+          "entries": [],
+          "info": "The Hotfix release includes several important crash fixes, especially on Windows. Additionally, we improved the startup time by making the initialization of FFmpeg hardware backends fully asynchronous."
+        },
+        {
+          "style": "IMPROVEMENTS",
+          "entries": [
+            "Improved startup time by adding fully asynchronous loading/testing of FFmpeg hardware backends"
+          ]
+        },
+        {
+          "style": "FIXES",
+          "entries": [
+            "Fixed Client crash when chat-services are temporarily unavailable",
+            "Fixed Client crash when using incomplete or corrupt AMD iGPU drivers",
+            "Fixed potential crash-on-startup for some Windows-machines",
+            "Fixed potential crash-on-shutdown on some Windows-machines and when initializing FFmpeg hardware backends"
+          ]
+        }
+      ],
+      "changes": []
+    },
+    {
+      "version": "6.0.0-beta3 - Foundation I",
+      "date": "2025-10-13T16:00:00.000Z",
+      "widgets": [
+        {
+          "style": "PLAIN_TEXT",
+          "entries": [],
+          "info": "The Foundation I Update introduces many __**performance and memory usage**__ improvements. We introduce __**GPU Hardware-Acceleration via FFmpeg**__ (__you can bring your own if you want!__) speeding up your streams and freeing up system resources. You can tinker with advanced settings allowing you to tailor en/decoding settings to your machine. Furthermore __**vastly reduced memory usage**__, a __**new rendering system for streams**__, __**OpenH264 support**__, __**true P2P streaming with single-encoding**__ and __**Linux-Wayland support**__ will improve your daily experience with TeamSpeak. Additionally, you can now __**secure your account with 2FA**__ and benefit from __**more Quality of Life features**__ and enhancements. As usual, a round of bug fixes and improvements is also included."
+        },
+        {
+          "style": "STREAMING",
+          "entries": [
+            "Added FFmpeg hardware-acceleration for streams, supporting AMD AMF, Intel QSV and NVIDIA NVENC",
+            "Added support for Pipewire Capturing under Wayland",
+            "Added new stream rendering system",
+            "Added support for OpenH264",
+            "Added support for P2P streaming with single-encoding, saving resources when streaming to multiple users",
+            "Added dynamic codec selection for streams, automatically choosing the best codec for your viewers",
+            "Added connection info for inbound streams",
+            "Added more in-depth statistics for outbound streams",
+            "Added support to start focused application via hotkey on Linux",
+            "Added new auto-focus behavior that can be manually overwritten - focuses a single screenshare when in a meeting-like group",
+            "Added support to hide own, inactive or individual video streams",
+            "Added support to stream on Mac"
+          ]
+        },
+        {
+          "style": "NEW_FEATURES",
+          "entries": [
+            "Added support for Two-Factor-Authentication - secure your account with an additional layer of security",
+            "Added drag-and-drop support for activities in the sidebar",
+            "Added support to preserve the order of restored activities after client restarts",
+            "Added support to search for users and their custom nicknames inside the group info",
+            "Added support to auto-connect to a bookmark on startup with the microphone muted"
+          ]
+        },
+        {
+          "style": "IMPROVEMENTS",
+          "entries": [
+            "Improved auto-focus behavior of a streaming sessions with only one screenshare, allowing you to unfocus it again",
+            "Improved loading time of group info in large groups",
+            "Improved loading time of **@mentions** in large groups",
+            "Improved memory usage of chat members, emojis and translations - __**reductions of 90% in some cases**__",
+            "Improved spacings & design of compact chats",
+            "Improved design of small outbound streams in the servertree overlay",
+            "Improved caching on the account page to reduce pop-in of data",
+            "Improved error messages when logging in to myTS fails",
+            "Improved default chat permissions to allow everyone to start video streaming in new group chats",
+            "Improved design of changelog entries",
+            "Improved unified look of drag-and-drop actions for activities, contacts, rooms and badges"
+          ]
+        },
+        {
+          "style": "FIXES",
+          "entries": [
+            "Fixed stream notifications being shown on startup",
+            "Fixed not being able to connect to some servers when existing server activities were present",
+            "Fixed '__Is this your Server__' dialog not being closeable",
+            "Fixed audio issues when leaving streams",
+            "Fixed not being able to login when pasting credentials using mouse-only",
+            "Fixed not showing the first-launch tour and setup",
+            "Fixed being able to close the client while transfers are running",
+            "Fixed '__Recent Server Events__'-dialog overlaying the sidebar",
+            "Fixed not setting linux window-metadata correctly",
+            "Fixed not applying last used quality settings when using the '__Stream current focus application__'-hotkey",
+            "Fixed stream overlay spanning the whole servertree",
+            "Fixed not showing a warning for greylisted servers",
+            "Fixed fetching unknown language files in some cases",
+            "Fixed issue with some toggles not working on first try",
+            "Fixed application hanging in some cases when rapidly changing audio-support of streams",
+            "Fixed start-stream dialog not closing in some cases after going live",
+            "Fixed not being able to rejoin a stream after client restart",
+            "Fixed stream join request not being shown when switching between stream and info view",
+            "Fixed showing stream notifications on startup",
+            "Fixed potentially switching the audio-enabled server when changing audio settings",
+            "Fixed always using the highest possible camera resolution and not saving the user-specified resolution",
+            "Fixed audio device list not being updated on linux pulseaudio backends",
+            "Fixed not saving capture device when switching it from the recovery overlay in the servertree",
+            "Fixed not potentially showing all community servers on the dashboard",
+            "Fixed audio meter showing jittery and incorrect values",
+            "Fixed being able to connect to an empty server via dashboard",
+            "Fixed not being able to capture some fullscreen borderless games",
+            "Fixed '__Minimize to Tray__' permanently hiding stream popouts",
+            "Fixed not restoring audio settings for rejoined streams",
+            "Fixed not displaying kick or ban information for streams",
+            "Fixed channel banners possibly 'sliding in' when switching between two server views",
+            "Fixed app icon not rendering on Linux Wayland",
+            "Fixed auto-complete highlighting having wrong background color in matrix chats"
+          ]
+        },
+        {
+          "style": "CHANGES",
+          "entries": [
+            "Updated Chromium to 140.0.7339.0"
+          ]
+        },
+        {
+          "style": "PLAIN_TEXT",
+          "entries": [],
+          "info": "**Note:** This release includes [FFmpeg](http://ffmpeg.org) licensed under [LGPLv3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html). Please see __About__ ➡ __Open Source Licenses__ for more information about the libraries we use and their licensing. Also, feel free to compile your own version of FFmpeg and replace the existing FFmpeg libraries - make sure to use compatible versions and creating a backup first! The source, build instructions and more information can be found on our [GitHub](https://github.com/teamspeak/conan-ffmpeg). Happy streaming!"
+        }
+      ],
+      "changes": []
+    },
+    {
+      "version": "6.0.0-beta2",
+      "date": "2025-01-20T16:00:00.000Z",
+      "changes": [
+        "Screen share – you can now seamlessly share your screen with others",
+        "Client design overhaul – a refreshed, sleek look that enhances the overall experience",
+        "Communities – directly purchase your own TeamSpeak server through myTS",
+        "Servers purchased through communities can be added to the Public Server Directory",
+        "Added font family option in dev settings for custom client fonts",
+        "Added channel user previews with avatars when a channel is collapsed",
+        "Added translations for server provided error messages",
+        "Added new languages [Español (México), Polski, Português (Brazil)]",
+        "Fixed share URL not working if the default channel is not on the root level",
+        "Fixed zooming being possible with ctrl+wheel",
+        "Fixed the emoji picker being slow to open due to rendering all rows at the start",
+        "Fixed Push-To-Talk leaving incorrect state when releasing right when switching servers",
+        "Fixed idle time resetting on all servers when connecting to or disconnecting from a server",
+        "Fixed crash when uploading files with unicode characters in filename",
+        "Fixed uploading files to server via drag and drop corrupting the file in some cases",
+        "Fixed channel showing disconnected icon after changing the parent of a channel",
+        "Fixed Hide in Taskbar dropdown being too small for the text",
+        "Fixed remote apps triggered key presses being the wrong way around",
+        "Fixed not playing error sounds when errors happened in some situations",
+        "Fixed frequently used emojis breaking in some cases",
+        "Fixed title bar mute icons showing wrong icon in rare cases",
+        "Fixed file transfers ending up in the wrong channel when uploading many files and switching to view a different channel right away",
+        "Fixed language change triggering UAC prompt on Windows when client is installed in protected locations",
+        "Many, many (like really many) various other bug fixes and improvements"
+      ]
+    },
+    {
+      "version": "5.0.0-beta77",
+      "date": "2023-12-11T16:00:00.000Z",
+      "changes": [
+        "Added jump to button to search results",
+        "Added file transfer drag and drop support for files < 5 MB",
+        "Added file transfer drag and drop support for folders",
+        "Added tooltip to emojis showing the emoji code",
+        "Added YouTube Shorts embed",
+        "Added discovery button to bookmark section",
+        "Added channel chat to the activity area on TS3 servers as well",
+        "Added Client List to server context menu in the sidebar",
+        "Added translations for Serbian, Spanish and Chinese",
+        "Show Enable microphone in the context menu of server connections",
+        "Fixed dashboard input on Mac being too large",
+        "Fixed show more in the changelog overlapping the changelog on the dashboard",
+        "Fixed reactions disappearing when editing a message",
+        "Fixed categories moving around when a scrollbar appears in the sidebar",
+        "Fixed cursor being in the wrong position when pasting text in some cases",
+        "Fixed not being able to download files in some situations",
+        "Fixed replies to big messages being cut off",
+        "Fixed file browser not showing the correct date on legacy servers",
+        "Fixed horizontal scroll bar appearing unnecessarily",
+        "Fixed delete file / folder warning asking for deleting files when selecting folders and vice versa",
+        "Fixed shared server tooltips being cut off",
+        "Fixed reaction overview not showing the emoji reacted with",
+        "Fixed translations for removing chats",
+        "Fixed not being able to attach files on some servers",
+        "Fixed the wrong server being selected on startup when using auto connect and having multiple server connections",
+        "Fixed showing the wrong microphone icon on top of the server tree if the microphone is hardware muted",
+        "Fixed not being able to drag and drop sidebar section",
+        "Fixed title bar mute buttons getting out of sync in some cases",
+        "Fixed drag and drop chat overlay being misaligned when the chat section is very small",
+        "Fixed sidebar showing expand indicator when it would not do anything because the client window is too small",
+        "Fixed client not closing correctly after having connected to some servers",
+        "Fixed mute icons in activity being lost after having lost connection to the server",
+        "Fixed colors in slim mode being different than full mode",
+        "Fixed client failing to login when already logged in on another device",
+        "Fixed user context menu not opening in chats, when connected to some servers that have query clients connected",
+        "Fixed a bunch of translation related errors",
+        "Fixed channel chat mention menu erroneously showing loading users",
+        "Fixed settings not closing in some scenarios on some systems",
+        "Fixed user filter not resetting correctly in create group chat dialog",
+        "Removed expander from the sidebar when all tabs are in a single section",
+        "Removed check for updates button on the dashboard",
+        "Changed visuals of the sidebar and tweaked the extended click area for expanding and collapsing sections",
+        "Changed tooltip of title bar mute icons to not mention ALT on mac",
+        "Changed monospace font to Consolas if available",
+        "Translate some more texts"
+      ]
+    },
+    {
+      "version": "5.0.0-beta76",
+      "date": "2023-10-24T16:00:00.000Z",
+      "changes": [
+        "Added multiple translations to missed areas (Jump To, Reply in Quick Actions, ...)",
+        "Added lazy loading of group chat members",
+        "Added collapsible tabs in the sidebar",
+        "Added hardware mute status to the mute buttons in the activities area, which now activate the microphone",
+        "Added translations for French and Russian",
+        "Improved performance of the member list of chats",
+        "Changed the dashboard styling and widgets",
+        "Fixed cache path being incorrect",
+        "Fixed multi-selection of clients not working in some cases when sorting client before sub-channels",
+        "Fixed inconsistencies and missed features in the changelog for beta75",
+        "Fixed priority speaker icon being too small",
+        "Fixed input field being available for archived chats",
+        "Fixed appearance settings not loading correctly when the system language is not German or English",
+        "Fixed not being able to close settings when no audio devices are present",
+        "Fixed selection not selecting every message when attempting to select very quickly",
+        "Fixed imprecise Chromium version in about dialog",
+        "Fixed incorrect spacing when auto-resize of the activity section is enabled",
+        "Fixed incorrect group being selected in emoji picker",
+        "Fixed feature description being truncated when no users are ignored",
+        "Fixed blank screen when banned by the server rather than a client",
+        "Fixed server tab closing when selecting another activity after having been kicked/banned",
+        "Fixed custom category for contacts not being saved correctly in all cases",
+        "Fixed adding a hotkey for a whisper list not working in non-english translations",
+        "Fixed filename being the file-contents when pasting an image using the contextmenu",
+        "Fixed icon for the running application missing in the task bar on some Linux distributions",
+        "Fixed collapsing/expanding replies leaving empty space behind",
+        "Fixed URL containing brackets not being parsed correctly",
+        "Fixed message attachments not being rendered properly in chat-search in some cases",
+        "Fixed not being able to paste into several input fields via context-menu",
+        "Fixed pasting via shortcut not using the correct filename"
+      ]
+    },
+    {
+      "version": "5.0.0-beta75",
+      "date": "2023-10-05T16:00:00.000Z",
+      "changes": [
+        "Added double click to rename own client",
+        "Added pressing F2 in server tree to rename currently selected channel, also works for own client",
+        "Added german translation, contribute at https://translate.tmspk.net",
+        "Added presence information to contacts in member lists of group chats",
+        "Added error sound for insufficient permissions",
+        "Added host message in event log",
+        "Added auto-saving of a bookmark password when prompted",
+        "Added syncing for contact nicknames, categories and notification settings",
+        "Changed the sorting and look of settings categories",
+        "Changed placement of behavior settings into other categories",
+        "Changed location of \"x results found\" in search results",
+        "Improved error messages when dragging a file that is too large to attach via drag and drop",
+        "Improved pasting of HTML content into the chat input",
+        "Improved chat re-rendering performance",
+        "Improved pasting of codeblocks",
+        "Improved copy & paste of chat messages into the chat input",
+        "Fixed potential CVE-2023-4863 vulnerability",
+        "Fixed chat history not showing Emojis",
+        "Fixed activities reordering when disconnecting from a server",
+        "Fixed incorrect spacing between search input and first result as well as between the result location and result text",
+        "Fixed potential error when opening server side chats",
+        "Fixed erroneously putting emojis in input when accepting emoji suggestions",
+        "Fixed Leave Room being an option in channel chats",
+        "Fixed client closing in rare cases when connecting to a server",
+        "Fixed server connections established before chat is connected not being shared",
+        "Fixed client attempting the same upload multiple times in some circumstances",
+        "Fixed pinned message context menu not closing when it should",
+        "Fixed change nickname context menu not working in some situations",
+        "Fixed server share not working correctly when a connection is established before chat is connected",
+        "Fixed nickname already in use showing up more than intended",
+        "Fixed drag and drop highlighting not working correctly in some situations",
+        "Fixed missing tooltips for room categories",
+        "Fixed email input getting cleared after a failed login attempt",
+        "Fixed back button on the away window",
+        "Fixed missing spectator line in some situations",
+        "Fixed a missing tooltip for the current channel chat",
+        "Fixed wrong icon for the changelog",
+        "Fixed url click handler in the chat",
+        "Fixed some issues with the auto connect feature",
+        "Fixed the TeamSpeak tour showing up when it should not",
+        "Fixed chat-syncing being blocked when fetching usernames",
+        "Fixed freeze when duplicating bookmarks inside folders",
+        "Fixed jump-to-last-read being shown in pinned messages overview",
+        "Fixed auto-scrolling stopping when a large message is being deleted",
+        "Fixed invalid recovery keys being accepted",
+        "Fixed triggering a notification when creating a folder in file transfer or when the file browser is still open",
+        "Fixed crash when (un-)ignoring users",
+        "Fixed channel topic not being saved when instantly applying changes",
+        "Fixed file not being able to upload when a finished entry exists in the history",
+        "Fixed file-list not refreshing when an upload got retried",
+        "Fixed edits not being applied correctly in some cases",
+        "Fixed PTT being stuck when switching to another server and releasing the hotkey"
+      ]
+    },
+    {
+      "version": "5.0.0-beta74",
+      "date": "2023-05-08T16:00:00.000Z",
+      "changes": [
+        "Fixed client being unresponsive if chat services are unavailable",
+        "Fixed erroneously replacing emoji text with an image when Rich Text Editing is disabled",
+        "Fixed crash when attempting to connect while not being able to resolve DNS",
+        "Fixed Open Extension directory not working correctly",
+        "Fixed File dialog filters not working correctly",
+        "Fixed Save Image button moving out of frame with long filenames",
+        "Fixed shared servers still being shown after closing the client",
+        "Fixed changed avatars of users sometimes not updating locally",
+        "Fixed a few error messages not showing up correctly",
+        "Improved multiple files with the same name being attached to a chat. The client will append _n to the file name instead of overwriting the previous file",
+        "Improved handling of chat attachments, client will no longer offer download action if the file was previously downloaded and still exists",
+        "Shorten long filenames for chat attachments for display in the UI",
+        "Revamped the user experience when setting / changing your Avatar",
+        "Changed the look of file attachments in chats",
+        "Changed priority for search results, now prioritizes possible TeamSpeak server connection results",
+        "Changed the order of users in the invite to room dialog, now displays users that can be invited at the top",
+        "Changed OS X to macOS again"
+      ]
+    },
+    {
+      "version": "5.0.0-beta73",
+      "date": "2023-03-20T16:00:00.000Z",
+      "changes": [
+        "Fixed avatar not updating in presence bar in some situations",
+        "Fixed not being able to connect to chat in some situations",
+        "Invites from non existing / unreachable servers will be added to the ignore list",
+        "Fixed potential crash when moving homebase",
+        "Fixed replies to old messages being rendered incorrectly",
+        "Fixed edit message pencil disappearing behind chat message in bubble mode when resizing the client",
+        "Fixed the improve identity dialog not showing when connecting to a TS3 server using an identity with insufficient security level",
+        "Fixed File Transfer Info showing an infinite loading animation",
+        "Fixed empty file transfer channels on legacy servers showing an error instead of the \"no files\" information",
+        "Fixed collapsed sidebar not restoring the previous width when expanding",
+        "Fixed some Unicode 14.0 Emojis not being available",
+        "Fixed appending to files that already exist in the download location when downloading files from chat",
+        "Fixed \"This user is ignored\" warning popping up erroneously when adding contacts",
+        "Fixed drag and drop not working for moving or creating channels",
+        "Fixed not being able to drop files onto already uploaded files in the channel file browser",
+        "Fixed not being able to delete privilege keys",
+        "Fixed erroneously showing \"Upload File\" when dragging client elements onto chat",
+        "Fixed not being able to load pinned messages and replies in some cases",
+        "Improved performance of the Emoji-Picker",
+        "Change default window metrics, increasing default window size by 25%, increase default server tree width by 48%",
+        "Change the \"option\" to reset the tour into a link to perform the action",
+        "Added ability to search for locally saved messages, either per-room or globally",
+        "Added support to input Emojis from the Windows Emoji Picker",
+        "Added an option to automatically load the image preview for images sent in chats",
+        "Update Chromium version to 109.1.18"
+      ]
+    },
+    {
+      "version": "5.0.0-beta72",
+      "date": "2022-12-18T16:00:00.000Z",
+      "changes": [
+        "Fixed a crash that some people randomly experienced when using their system",
+        "Fixed Linux client not offering file dialogs",
+        "Fixed Manage Server section being shown while editing the server",
+        "Fixed room name not being shown when receiving an invite",
+        "Fixed an issue that could result in a contact being on your contact list twice",
+        "Added a warning to the QR Code that it is NOT to be shared"
+      ]
+    },
+    {
+      "version": "5.0.0-beta71",
+      "date": "2022-11-27T16:00:00.000Z",
+      "changes": [
+        "Fixed copy & pasting adjacent emojis not working",
+        "Fixed triple-click text selection not working properly in detailed chats",
+        "Fixed zero-width backtick in Windows 11's default font",
+        "Fixed toggling codeblocks causing characters to be removed",
+        "Fixed not being able to start a selection near the quick action menu",
+        "Fixed Arrow-Up moving the cursor when using it to edit the last sent message",
+        "Fixed ESC deleting chat input when aborting auto-completion",
+        "Fixed direct chats not being properly flagged when moving homebase",
+        "Fixed old chats potentially not being marked as archived when moving homebase",
+        "Fixed reactions being rendered for deleted messages",
+        "Fixed logging a warning about volume modifier when it should not",
+        "Fixed various issues when using rich text editor",
+        "Fixed error loading chat when creating a room",
+        "Fixed not having kick / ban options in some situations",
+        "Fixed mentions not behaving correctly in channel chat",
+        "Fixed a crash processing hotkeys. Hotkeys might break but client should not crash",
+        "Fixed an issue causing messages to get stuck in pending state",
+        "Fixed channel chat on new server versions not working correctly in some instances",
+        "Fixed unknown file types not opening on Windows, now opens the folder instead if no registered application could be found",
+        "Fixed invalid permission check when uploading to channel chat on newer server versions",
+        "Fixed chat events overlapping other events",
+        "Fixed chat history not being ordered as expected",
+        "Fixed incorrect URL being created when copying links for uploaded files that contained spaces in their file name",
+        "Fixed timestamps in YouTube URLs being ignored in embedded player",
+        "Fixed several causes of reported crashes",
+        "Fixed not always opening the correct chat using UI elements",
+        "Overhauled appearance settings and adjusted alignment in different areas of the client",
+        "Overhauled server detail pages, unifying their layout and moving less common pages to a dedicated manage section",
+        "Updated icons in different areas and the application icon",
+        "Updated channel banner layout, making it larger and independent of its sub channel level",
+        "Updated Chromium version to 106.1.1",
+        "Updated dependencies",
+        "Added ability to create an account within the client",
+        "Added ability to search for emojis inside the picker",
+        "Added icon picker to the permissions page for selecting group icons",
+        "Added support for message reactions",
+        "Added ability to close the emoji picker using ESC",
+        "Added ability to jump to messages",
+        "Added message placeholders in unloaded areas",
+        "Added tooltip to chat scrollbar with the timestamp of the target event",
+        "Added lazy-loading to emojis and avatars",
+        "Added support for showing updated license agreements",
+        "Added support for chat rooms to have an icon and banner",
+        "Added support for managing temporary server passwords",
+        "Added an introductory guide to the client",
+        "Added collapsible sidebar feature, offering an icon only mode",
+        "Improved performance in chats",
+        "Improved performance of the chat quick-actions menu",
+        "Improved privacy of tschat logging",
+        "Improved experience while moving homebase",
+        "Improved visibility of distinct mute states while using multiple server connections",
+        "Improved performance while resizing the sidebar",
+        "Changed location of QR code, show placeholder when not logged in",
+        "Changed server events order, showing new events at the bottom like it is in chats",
+        "Room names may no longer contain leading / trailing or duplicate whitespace",
+        "Removed highlighting from inline-code"
+      ]
+    },
+    {
+      "version": "5.0.0-beta70",
+      "date": "2022-06-07T16:00:00.000Z",
+      "changes": [
+        "Fixed an issue that caused global messages to not work on legacy servers",
+        "Fixed overlapping notifications when the server shuts down",
+        "Fixed channel chat on newer server versions not working correctly in some circumstances",
+        "Fixed UI still showing deleted GIFs",
+        "Fixed Linux client not starting with the correct parameters upon update",
+        "Fixed clients not having information about chat accounts on legacy servers (to be removed once TS5 servers are publicly available)",
+        "Fixed Mac client occasionally not uploading or downloading files correctly",
+        "Fixed notifications popping up when set to DnD",
+        "Fixed missing popup for pokes on legacy servers",
+        "Fixed PTT no longer working when the server disconnects and you connect to a second server without closing the disconnected one",
+        "Fixed server being shown in mention list on newer server versions",
+        "Fixed drag and drop replacing UI in some circumstances",
+        "Fixed pinned messages not being shown as deleted in some cases",
+        "Updated Chromium version to 100.0.24",
+        "Updated Twemoji to version 14.0.2",
+        "Improved paste behavior and whitespace stripping",
+        "Improved performance of code highlighting in code blocks or inline code",
+        "Improved performance of markdown parsing in the rich text editor",
+        "Improved markdown highlighting when using the rich text editor",
+        "Improved user feedback for direct and channel chats on newer server versions",
+        "Reworked homebase setup dialog",
+        "Added support for Windows 11's default font",
+        "Added notification when changing homebase",
+        "Added some Mac specific eye candy",
+        "Added support for editing messages",
+        "Added support for replying to other messages",
+        "Added support for jumping to a message if it is currently loaded",
+        "Added ability to retry decryption if a message cannot be decrypted",
+        "Added quick action menu for message interactions",
+        "Changed default for \"Enable Microphone when switching servers\" to be disabled",
+        "Changed behavior when connecting to a full channel, client will now attempt to reconnect to the default channel instead of failing to connect"
+      ]
+    },
+    {
+      "version": "5.0.0-beta69",
+      "date": "2022-05-01T16:00:00.000Z",
+      "changes": [
+        "Fixed incorrect icon naming when uploading icons",
+        "Fixed showing typing indicator for ignored users",
+        "Fixed things breaking when not having internet connection at client start",
+        "Fixed ts3image:// not working correctly in channel description and server/channel banners",
+        "Fixed users not being correctly ignored when ignored on newer server versions",
+        "Fixed ignored user list not showing correctly in some cases",
+        "Fixed unread counter in channel chat on new server versions",
+        "Fixed room discovery search not working correctly when searching for specific terms",
+        "Fixed the need to have a bookmark to your homebase",
+        "Fixed using the same file transfer permissions for all connections to that server on new server versions",
+        "Fixed the UI not showing the correct file transfer error message in some scenarios",
+        "Fixed not being able to cancel file transfers from sub folders on new server versions",
+        "Fixed configured speed limits for file transfers on new server versions not being applied correctly in all cases",
+        "Fixed \"Open Image\" not working correctly for images with non-ascii characters in the file name",
+        "Fixed configured file transfer speed limits not separating uploads and downloads correctly",
+        "Fixed typing indicator being shown for users that are not actually able to write messages",
+        "Fixed file transfer not working correctly when the channel has a password and the user does not have b_ft_ignore_password permission",
+        "Fixed not being able to see typing indicators for other people typing in a room that you have no permission to send messages in",
+        "Fixed being able to disable notifications for channel chats on new server versions",
+        "Fixed avatar deletion of other clients local server avatar not working correctly",
+        "Fixed active tab in sidebar changing when resizing the side bar",
+        "Fixed a UI freeze that could happen when using homebase",
+        "Search result list is scrollable when search returns too many items to fit in client window",
+        "Added support for ts3image:// to be used for files uploaded to channels on newer server versions",
+        "Added copy file url and support ts3file urls on newer server versions",
+        "Added feedback when the user is flooding when attempting to perform actions",
+        "Added ability to mask password input fields where applicable",
+        "Added mark as read option to chat context menus",
+        "Added ability to encrypt private chat rooms",
+        "Added detection for Windows 11",
+        "Added support for server local chat on new server version",
+        "Added support for custom server shutdown message",
+        "Added support for showing global messages sent via query to all users",
+        "Added error feedback when moving homebase",
+        "Improved user feedback when creating room",
+        "Improved AGC",
+        "Removed extra tooltip in edit server context menu entry",
+        "Removed the requirement for beta access, client is now open beta",
+        "Removed the hamburger menu left of the search bar and replace it with a button that opens the dashboard",
+        "Changed encryption context menu to be only available for admins unless the encryption is enabled",
+        "Changed maximum number of file attachments to 10",
+        "Combined Chat context menu which just opens the global private chat if available, falls back to local otherwise"
+      ]
+    },
+    {
+      "version": "5.0.0-beta68.1",
+      "date": "2022-02-06T16:00:00.000Z",
+      "changes": [
+        "Fixed possible crash while logging in"
+      ]
+    },
+    {
+      "version": "5.0.0-beta68",
+      "date": "2022-02-01T16:00:00.000Z",
+      "changes": [
+        "Changed the number of giphy attachments that can be sent to 1 at a time",
+        "Added information about file transfer quota usage to server, channel and clients",
+        "Added new configuration options for server edit on newer server versions",
+        "Added a note about file size limit when using drag and drop",
+        "Added indicator when chat connection is offline",
+        "Added sent message history and allow scrolling through them via Up/Down arrow keys",
+        "Added a warning when attempting to close the client while file transfers are still running",
+        "Added a typing indicator when people type in chat",
+        "Fixed room discovery not updating correctly",
+        "Fixed bookmarks using the wrong name in some cases",
+        "Fixed not being able to read encrypted chats after using fallback on your account",
+        "Fixed potential crash starting the client",
+        "Fixed bookmark icons being gone after client restart",
+        "Fixed not being able to set server avatar in some scenarios",
+        "Fixed download of 0 byte files",
+        "Fixed unread count in channel chat",
+        "Fixed non-ascii characters not displaying correctly when used as a hotkey",
+        "Fixed some styling being incorrectly applied to buttons",
+        "Fixed crash when closing the client while file transfers are still active",
+        "Improved file transfer error messages in case of system errors",
+        "Improved encryption handling for chats"
+      ]
+    },
+    {
+      "version": "5.0.0-beta67",
+      "date": "2021-11-30T16:00:00.000Z",
+      "changes": [
+        "Fixed images pasted into chat not having a proper file name in some scenarios",
+        "Fixed an issue where channel chat could show a different nickname than server tree",
+        "Fixed not showing an error when changing your nickname on a server failed",
+        "Fixed a minor issue in Linux desktop file",
+        "Fixed an issue with open private chat not working correctly",
+        "Fixed context menus not opening correctly in some cases",
+        "Fixed not loading the current theme file from disk when refreshing themes",
+        "Fixed missing multi select menu",
+        "Fixed a crash on Linux / Mac",
+        "Fixed icon cache not being used in some cases",
+        "Fixed wrong / missing error codes when uploading files in some scenarios",
+        "Fixed opening random chats when double clicking own client",
+        "Fixed an issue creating folders",
+        "Fixed an issue with room discovery not updating when switching modes",
+        "Fixed an issue requiring a client restart after removing an audio device",
+        "Fixed settings not updating when the system audio devices changed",
+        "Fixed several issues with ignored users",
+        "Fixed bookmarks having a broken icon when cache was cleared",
+        "Fixed not showing some permissions",
+        "Fixed not being able to upload files via drag and drop",
+        "Fixed directories having a slash at the end",
+        "Fixed not detecting insufficient permissions for file transfer on new server versions",
+        "Fixed wrong error code when uploading avatars on new server versions",
+        "Fixed retrying a failed upload not working on new server versions",
+        "Fixed not loading icons when connecting to new server versions for the first time, or after cache was cleared",
+        "Improved error reporting in filetransfer on new server versions",
+        "Added loading indicator to server icon view",
+        "Added default myteamspeak.com server when adding contacts",
+        "Reduced the priority speaker icon size",
+        "Removed animation from talk power request icon when client is not in focus",
+        "Removed pin and delete message option from context menu for events",
+        "Updated chromium"
+      ]
+    },
+    {
+      "version": "5.0.0-beta66",
+      "date": "2021-10-26T16:00:00.000Z",
+      "changes": [
+        "Added support for pasting teamspeak:// links into the search bar",
+        "Added support for using teamspeak:// links as bookmark address",
+        "Added drag and drop support to add a group chat to an existing category",
+        "Added support for removing a contact / room category with drag and drop",
+        "Added unread indicator for collapsed contact / room categories",
+        "Added external URL warning for all non-teamspeak.com URLs",
+        "Added information about connection time to connection info of clients",
+        "Added away message, microphone and speaker status information to client info panel",
+        "Added persistent channel chats on new server versions",
+        "Added the ability to host your own chat server with new server versions",
+        "Added support for creating invite links",
+        "Added ability to move your chat account to a self hosted TeamSpeak server",
+        "Added support for sending files into channel chats on new server versions",
+        "Fixed pinned messages not being shown as chat message",
+        "Fixed read indicator not being sent while having the chat opened and focused",
+        "Fixed bookmark sorting breaking sometimes",
+        "Fixed bookmark's default channel not being saved correctly sometimes",
+        "Fixed message grouping",
+        "Fixed potentially creating multiple start menu entries",
+        "Fixed icons scaling in channel / server info panel",
+        "Fixed event log for kicks and bans that did not specify a reason message",
+        "Fixed \"user left your channel\" being shown when user was kicked, banned or disconnected",
+        "Fixed not selecting the active client when multi selecting. Should behave as expected now",
+        "Fixed collapse state for contact / room categories getting lost",
+        "Fixed channel join / leave messages being twice as big as intended sometimes",
+        "Fixed an issue where sometimes messenger state would be invisible without user interaction",
+        "Fixed use privilege key input field not having keyboard focus",
+        "Fixed teamspeak:// links not working properly in some cases",
+        "Fixed client not gaining focus when clicking teamspeak:// links in a different application",
+        "Fixed not showing all channels in icon manager when setting channel icon using the context menu",
+        "Fixed away message not updating when pressing enter in the input field",
+        "Fixed not showing channel chat in some rare cases",
+        "Fixed status buttons not showing proper state when disconnected",
+        "Fixed not showing chat view when clicking an activity that previously had a different view selected",
+        "Fixed shared server tooltip not being visible in some cases",
+        "Fixed a rare case in which exiting the client could be delayed",
+        "Fixed PTT not working correctly in some rare cases",
+        "Fixed custom status message not being limited. Limit is now 100 characters",
+        "Fixed display of some third party licenses",
+        "Fixed archived contacts not being displayed with some specific combination of application settings",
+        "Fixed not having focus on privilege key text input",
+        "Fixed context menus showing headers without actions",
+        "Fixed empty context menu being displayed in some cases",
+        "Fixed chat not being available right away when getting access while the client is running",
+        "Improved user-specific context menus in chats",
+        "Improved timestamps in bubble chat",
+        "Improved system notification popup and sounds",
+        "Changed the support URL in about dialog",
+        "Changed activity group indicator",
+        "Updated log format",
+        "Massive internal changes to adjust for new server versions and upcoming features",
+        "Installer: Offer to install the client for the current user only, rather than system wide"
+      ]
+    },
+    {
+      "version": "5.0.0-beta65.1",
+      "date": "2021-09-22T16:00:00.000Z",
+      "changes": [
+        "Reduced likelihood of running into flood protections"
+      ]
+    },
+    {
+      "version": "5.0.0-beta65",
+      "date": "2021-09-20T16:00:00.000Z",
+      "changes": [
+        "Added ability to encrypt private chats with other contacts",
+        "Fixed editing the default channel on the server without making any changes"
+      ],
+      "info": [
+        "Encryption can be enabled in the context menu of a contact. If you experience issues with encrypted chats please let us know and provide log files. Remove a contact and add them again (and don't enable encryption again) to resolve issues in the meantime."
+      ]
+    },
+    {
+      "version": "5.0.0-beta64",
+      "date": "2021-09-14T16:00:00.000Z",
+      "changes": [
+        "Fixed unread counter not appearing for channel chat",
+        "Fixed not showing mentions, emojis and spoilers properly in Windows notifications",
+        "Fixed channel chat not giving an unread indicator in the activities",
+        "Fixed rare crash on connect",
+        "Fixed teamspeak:// links in channel description not working",
+        "Added drag and drop support to add a contact to an existing category",
+        "Added use privilege key option again which went AWOL",
+        "Added separation line below audio test record option",
+        "Added custom away status feature",
+        "Remove notification bell pulse effect when client is not in focus to reduce GPU load with current Nvidia drivers",
+        "Updated chromium"
+      ]
+    },
+    {
+      "version": "5.0.0-beta63.1",
+      "date": "2021-09-09T16:00:00.000Z",
+      "changes": [
+        "Fixed removing server password when editing the server",
+        "Fixed not showing pending invites in some configurations"
+      ]
+    },
+    {
+      "version": "5.0.0-beta63",
+      "date": "2021-09-07T16:00:00.000Z",
+      "changes": [
+        "Fixed title row alignment of pinned messages when opening a chat and resizing the window",
+        "Fixed contact list when a user in a custom category unfriends you",
+        "Fixed chat not working when receiving a message while flooding",
+        "Fixed not being able to edit own client description",
+        "Fixed not being able to remove server password",
+        "Fixed contacts being shown online when they are not",
+        "Fixed memory of loaded messages being freed incorrectly",
+        "Fixed messages containing a teamspeak:// link to not render any text",
+        "Rework contact and room categories",
+        "Added context menu to activities and chat history",
+        "Added assisted multi-selection of chat messages",
+        "Added sharing of messages to a different chat",
+        "Improved performance and memory usage in large chats",
+        "Improved buttons at the top to include options for acting on different servers",
+        "Changed layout of audio settings"
+      ]
+    },
+    {
+      "version": "5.0.0-beta62",
+      "date": "2021-08-17T16:00:00.000Z",
+      "changes": [
+        "Fixed context menus sometimes closing when they should not",
+        "Fixed having to reconfigure audio settings after Windows / driver updates",
+        "Fixed remote applications spamming the log if the port is already in use",
+        "Fixed potential crash in remote applications",
+        "Fixed Ignore Users not working",
+        "Fixed first message not showing up in server based chat",
+        "Fixed not being able to edit the server password",
+        "Adjusted spacing around spacer channels",
+        "Improved performance of contact / room categories",
+        "Added option to mute microphone when Windows session is locked",
+        "Client no longer plays chat sounds when the status is set to Do not Disturb"
+      ]
+    },
+    {
+      "version": "5.0.0-beta61.1",
+      "date": "2021-08-12T16:00:00.000Z",
+      "changes": [
+        "Fixed not being able to edit some channel properties"
+      ]
+    },
+    {
+      "version": "5.0.0-beta61",
+      "date": "2021-08-10T16:00:00.000Z",
+      "changes": [
+        "Added ability to upload, view, delete and assign icons",
+        "Fixed context menu not opening in some situations",
+        "Fixed renaming yourself to an already used nickname not giving an error",
+        "Fixed some icons not being displayed in the UI",
+        "Fixed channel icons not being displayed in the info view",
+        "Fixed a potential issue setting some permissions",
+        "Fixed context menu remaining open after deleting a channel"
+      ]
+    },
+    {
+      "version": "5.0.0-beta60.2",
+      "date": "2021-07-29T16:00:00.000Z",
+      "changes": [
+        "Fixed issue logging into chat in some scenarios"
+      ]
+    },
+    {
+      "version": "5.0.0-beta60.1",
+      "date": "2021-07-28T16:00:00.000Z",
+      "changes": [
+        "Fixed server/channel groups not showing in some rare cases",
+        "Improved unsent message queue handling"
+      ]
+    },
+    {
+      "version": "5.0.0-beta60",
+      "date": "2021-07-27T16:00:00.000Z",
+      "changes": [
+        "Fixed certain settings flipping when opening the respective settings dialog",
+        "Fixed alignment of connection status icon below the server tree",
+        "Fixed time stamp in detailed chat being broken into two lines",
+        "Fixed not being able to editing some channel properties",
+        "Fixed editing channel/server groups causing multiple empty entries",
+        "Improved consistency of user/channel context menus in various places",
+        "ms- links are no longer considered links by the client",
+        "Updated chromium"
+      ]
+    },
+    {
+      "version": "5.0.0-beta59",
+      "date": "2021-07-06T16:00:00.000Z",
+      "changes": [
+        "Fixed remote applications port not being saved",
+        "Fixed ban client context menu not being shown when missing b_client_ban_create",
+        "Fixed some icons being animated even when the client does not have the focus",
+        "Fixed remote applications still being visible after removal",
+        "Fixed disabling remote applications not doing anything",
+        "Fixed event viewer pop-out not adjusting when resizing the server tree",
+        "Fixed incoming pokes not being visible when hiding moderation events",
+        "Hide channel create options when you cannot create a channel",
+        "Improved behavior of links in pinned messages",
+        "Improved remote applications event properties to be human readable",
+        "Improved tooltips of sliders in audio settings",
+        "Remote applications port is now set to default when input is cleared",
+        "Updated chromium"
+      ]
+    },
+    {
+      "version": "5.0.0-beta58.1",
+      "date": "2021-06-29T16:00:00.000Z",
+      "changes": [
+        "Fixed crash on start in some scenarios"
+      ]
+    },
+    {
+      "version": "5.0.0-beta58",
+      "date": "2021-06-23T16:00:00.000Z",
+      "changes": [
+        "Fixed deleting emojis in multiline messages",
+        "Fixed hotkeys being invisible for actions other than \"toggle\"",
+        "Fixed selecting revealed spoiler nodes",
+        "Fixed avatars not rounded in pokes",
+        "Fixed creation of empty hotkeys or left mouse button only",
+        "Fixed wrong indicator when sorting bookmarks",
+        "Fixed channel icon display when creating privilege keys for channel groups",
+        "Fixed display issue with very long channel topics / client descriptions",
+        "Fixed pasted link showing in blue in the chat input",
+        "Fixed slider text not displaying correctly",
+        "Improved visibility of timestamp when hovering a message in detailed chat mode",
+        "Improved server-tree performance",
+        "Improved performance of chat login",
+        "Removed BB Code from channel topic and client description",
+        "Added show avatar action to contacts",
+        "Added initial support for custom themes",
+        "Added tooltips to icons for server info",
+        "Added country flag alongside the country name in client info",
+        "Added documentation for remote applications"
+      ]
+    },
+    {
+      "version": "5.0.0-beta57",
+      "date": "2021-06-15T16:00:00.000Z",
+      "changes": [
+        "Fixed issue not being able to connect to chat in some cases",
+        "Fixed pokes in tree not closing when dismissing notification",
+        "Fixed inability to replace a badge with drag and drop when all slots are occupied",
+        "Fixed Emoji picker misalignment when the third column is very small",
+        "Fixed crash when remote application setting is enabled",
+        "Fixed \"Drop File to upload\" overlay appearing when dragging text",
+        "Added ability to list all clients known to the server"
+      ]
+    },
+    {
+      "version": "5.0.0-beta56",
+      "date": "2021-06-07T16:00:00.000Z",
+      "changes": [
+        "Fixed crash when connecting to a server while having your account linked to Twitch",
+        "Fixed restart to update button not working correctly on Mac",
+        "Fixed missing notification when your groups change on a server",
+        "Tweak notification center"
+      ]
+    },
+    {
+      "version": "5.0.0-beta55",
+      "date": "2021-06-01T16:00:00.000Z",
+      "changes": [
+        "Added ability for remote applications to send hotkeys",
+        "Notification center tweaks",
+        "Fixed pinned message size when pinning message containing multi line code blocks",
+        "Fixed potentially banning too many users when banning an offline client",
+        "Fixed showing temporary bans as permanent when connecting",
+        "Fixed adding contact through search bar failing",
+        "Fixed some more crashes when remote apps is enabled",
+        "Fixed not being able to login to chat in some scenarios",
+        "Changed Windows start menu tiles"
+      ]
+    },
+    {
+      "version": "5.0.0-beta54.1",
+      "date": "2021-05-27T16:00:00.000Z",
+      "changes": [
+        "Fixed possible crash when remote apps setting is active"
+      ]
+    },
+    {
+      "version": "5.0.0-beta54",
+      "date": "2021-05-26T16:00:00.000Z",
+      "changes": [
+        "Fixed server links not behaving correctly with some input",
+        "Fixed connecting indefinitely when using a privilege key on connect",
+        "Fixed bans not being created / no error being shown when user left server",
+        "Fixed whisper notifications appearing on every server rather than the server on which they happened",
+        "Added sound when receiving a whisper",
+        "Added context menu to user name on join, leave, kick and ban messages",
+        "Added notification center to the bell icon",
+        "Added ability for third party applications to be notified of TeamSpeak events",
+        "Changed default view to chat when selecting a channel"
+      ],
+      "info": [
+        "Third party applications need to establish a connection and then send an authentication request. The user will then need to authorize the remote application in the settings before the application can receive any events. Once the user has authorized the application, said application will start receiving events through its connection."
+      ]
+    },
+    {
+      "version": "5.0.0-beta53",
+      "date": "2021-05-11T16:00:00.000Z",
+      "changes": [
+        "Added toggles for file transfer speed limits, rather than setting the limit to zero",
+        "Fixed issues which caused wrong file transfer speed limits to apply in some scenarios",
+        "Fixed not automatically scrolling up when dragging items to the top of the visible area in server tree and file browser",
+        "Fixed not respecting previous window state when restoring using the systray icon rather than the taskbar icon",
+        "Fixed ban client context menu months/years option not banning for the expected amount of time",
+        "Fixed teamspeak:// links not being shown as invite in chats",
+        "Changed Share Invite Link to create teamspeak:// links",
+        "Changed file transfer speed limits to be global"
+      ]
+    },
+    {
+      "version": "5.0.0-beta52.1",
+      "date": "2021-05-06T16:00:00.000Z",
+      "changes": [
+        "Fixed potential UI freeze on fresh installation when a member of big chats",
+        "Fixed not attempting to connect to secondary addresses if the first one fails"
+      ]
+    },
+    {
+      "version": "5.0.0-beta52",
+      "date": "2021-05-05T16:00:00.000Z",
+      "changes": [
+        "Renamed protocol from tsserver:// to teamspeak://",
+        "Tweaked file transfer UI",
+        "Added search to file transfer, allowing to search for files within the currently displayed folder",
+        "Added sound notifications for whisper",
+        "Fixed an issue with teamspeak links on Mac",
+        "Fixed Open File not doing anything if the operating system does not know how to handle the file type",
+        "Added settings for filetransfer speed and concurrent up/downloads",
+        "Fixed markdown links not working correctly in some scenarios",
+        "Fixed issues connecting to a server with a privilege key",
+        "Fixed invite urls containing the port when not needed",
+        "Fixed not seeing server and channel groups in some rare cases"
+      ]
+    },
+    {
+      "version": "5.0.0-beta51",
+      "date": "2021-04-28T16:00:00.000Z",
+      "changes": [
+        "Support opening the client and connect to server using ts3server:// and tsserver:// links. Format is identical to TS3.",
+        "Fixed an issue downloading files containing invalid characters",
+        "Fixed using wrong directory when switching file browser between channels",
+        "Show most recently transferred files above the list",
+        "Open file browser with middle mouse click",
+        "Added support for dragging files onto a folder to move them within the file browser",
+        "Added categories to activities area",
+        "Tweaked file transfer and server log UI",
+        "Added unread indicator to current channel chat button",
+        "Fixed issues with highlighting whisper targets",
+        "Removed kick and ban options in contact chats",
+        "Removed special handling of Alt+F4",
+        "Fixed an issue with minimize to tray",
+        "Fixed a rare crash managing whisper lists",
+        "Hide privilege key overlay when the server connection is lost",
+        "Added icon to Linux client",
+        "Added ability to clear file transfer history"
+      ]
+    },
+    {
+      "version": "5.0.0-beta50",
+      "date": "2021-04-20T16:00:00.000Z",
+      "changes": [
+        "Added ability to view, upload and manage files on TeamSpeak servers",
+        "UI tweaks for ban list, privilege keys and server log",
+        "New icons for discovery and whisper history"
+      ],
+      "info": [
+        "Filetransfer is work in progress. Usability improvements and minor features will follow in the next updates. Please report issues you find."
+      ]
+    },
+    {
+      "version": "5.0.0-beta49",
+      "date": "2021-04-13T16:00:00.000Z",
+      "changes": [
+        "Added ability to list, create and delete privilege keys",
+        "Fixed restart button not working properly when preventing regular application workflow",
+        "Fixed not minimizing to tray when using Windows keyboard shortcuts to minimize window"
+      ]
+    },
+    {
+      "version": "5.0.0-beta48",
+      "date": "2021-03-30T16:00:00.000Z",
+      "changes": [
+        "New minimize to tray option on Windows",
+        "Open minimized client when starting the client a second time",
+        "Fixed categorized contacts/rooms ignoring behavior settings",
+        "Fixed sender name jumping around in pinned message when resizing the client",
+        "Fixed some causes for error popup when opening a chat",
+        "Fixed wrong color being used in third column",
+        "Added missing context menu for server connections",
+        "Adjusted server context menu",
+        "Fixed client name in Pulse Audio on Linux",
+        "Removed delete message option on deleted messages",
+        "Added confirmation for deleting contacts and bookmarks",
+        "Updated chromium version",
+        "Fixed recovery key not being displayed in some situations"
+      ]
+    },
+    {
+      "version": "5.0.0-beta47",
+      "date": "2021-03-24T16:00:00.000Z",
+      "changes": [
+        "Add contact/room categories",
+        "Allow clearing the whisper history, hiding the icon",
+        "Fix rounding error with server uptime",
+        "Fix potential crash on shutdown",
+        "Ignore cache when loading server banner",
+        "Improve feedback when whispering is not possible",
+        "Limit some input fields in the client"
+      ]
+    },
+    {
+      "version": "5.0.0-beta46",
+      "date": "2021-03-17T16:00:00.000Z",
+      "changes": [
+        "New room discovery",
+        "Reconnect to chat services automatically",
+        "Fix contacts being shown online indefinitely. Contacts are offline after 24 hours",
+        "Fix animation flickering issues",
+        "Fix using the wrong avatar on servers"
+      ]
+    },
+    {
+      "version": "5.0.0-beta45.2",
+      "date": "2021-03-10T16:00:00.000Z",
+      "changes": [
+        "Fix having to press PTT hotkey in addition to whisper when using PTT in combination with Group whisper lists"
+      ]
+    },
+    {
+      "version": "5.0.0-beta45.1",
+      "date": "2021-03-09T16:00:00.000Z",
+      "changes": [
+        "Fix whisper list edit not updating when switching modes",
+        "Fix being unable to delete whisper lists in some cases"
+      ]
+    },
+    {
+      "version": "5.0.0-beta45",
+      "date": "2021-03-09T16:00:00.000Z",
+      "changes": [
+        "Add whisper list support with live preview",
+        "Fix whisper indicator going blue for a few frames",
+        "Pinned message improvements",
+        "Fix avatars of other users not updating",
+        "Fix show moderation events, which broke with beta44",
+        "Various bug fixes and improvements"
+      ]
+    },
+    {
+      "version": "5.0.0-beta44",
+      "date": "2021-03-03T16:00:00.000Z",
+      "changes": [
+        "New pinned message view",
+        "Adjust UI scaling modes",
+        "Adjust detailed tree sizing",
+        "Fix missing kick information when kicked for idle time",
+        "Fix still sharing servers after restarting the client",
+        "Various bug fixes and improvements"
+      ]
+    },
+    {
+      "version": "5.0.0-beta43",
+      "date": "2021-02-23T16:00:00.000Z",
+      "changes": [
+        "Allow setting individual avatars per status (online, away etc)",
+        "Fix crash on Linux when opening dialogs",
+        "Minor improvements and bug fixes"
+      ],
+      "issues": [
+        "File Dialogs may not work on some Linux distributions"
+      ]
+    },
+    {
+      "version": "5.0.0-beta42",
+      "date": "2021-02-17T16:00:00.000Z",
+      "changes": [
+        "Slim-Mode adjustments",
+        "Fix Quick Whisper hotkey being shown twice",
+        "Various changes and fixes regarding whispering",
+        "Various minor improvements and bugfixes"
+      ]
+    },
+    {
+      "version": "5.0.0-beta41.1",
+      "date": "2021-02-11T16:00:00.000Z",
+      "changes": [
+        "Slim-Mode adjustments (more to come)",
+        "Fix permissions not showing up"
+      ]
+    },
+    {
+      "version": "5.0.0-beta41",
+      "date": "2021-02-10T16:00:00.000Z",
+      "changes": [
+        "Update Chromium, which should fix the debug.log issue users sometimes faced",
+        "Reply to Whisper",
+        "Quick Whisper to selected clients / channels. See Settings -> Whisper for more details",
+        "Whisper history widget",
+        "Fix using wrong nickname when dropping from a server",
+        "Fix issues with identity improvement",
+        "Show when you were invited on room and contact invites",
+        "Fix avatars in chat being cropped sometimes",
+        "Add read indicator to files in detailed chat mode",
+        "Minor improvements and bugfixes"
+      ]
+    },
+    {
+      "version": "5.0.0-beta40",
+      "date": "2021-02-02T16:00:00.000Z",
+      "changes": [
+        "New detailed server event view",
+        "Add TeamSpeak Server avatar feature",
+        "Channel Commander is shown as different lamp icon by default",
+        "Message sound fixes"
+      ]
+    },
+    {
+      "version": "5.0.0-beta39",
+      "date": "2021-01-26T16:00:00.000Z",
+      "changes": [
+        "Add ban from public chat rooms",
+        "Add channel commander feature",
+        "Overhaul chat presence system",
+        "Add ability to assign permission groups to client via client info view",
+        "Multiple minor fixes"
+      ]
+    },
+    {
+      "version": "5.0.0-beta38",
+      "date": "2021-01-20T16:00:00.000Z",
+      "changes": [
+        "Display room join/leave messages",
+        "Fix not being able to delete emojis using backspace",
+        "Update emojis",
+        "Fix loading older messages",
+        "Fix Linux client using the same wallet as Chromium",
+        "Indicate activity when accepting invites",
+        "Fix startup crash on Linux",
+        "Various minor improvements and bugfixes"
+      ]
+    },
+    {
+      "version": "5.0.0-beta37",
+      "date": "2021-01-12T16:00:00.000Z",
+      "changes": [
+        "Support for deleting messages",
+        "Add option to automatically connect to bookmarked servers",
+        "Always show contacts with unread messages, regardless of status",
+        "Fix anti-flood ban being considered a permanent ban",
+        "Several adjustments to where and how animated avatars are displayed",
+        "Fix issue preventing creating bans of myTeamSpeak Ids",
+        "Change ban list to keep the pagination buttons in view",
+        "Fix outgoing poke showing up even though it failed to sent",
+        "Change default permissions of 1-to-1 chats (contacts), only applies to new contacts",
+        "Fix not displaying messages when joining a chat room",
+        "Fix editing a ban reducing the ban time",
+        "Add option to start the client when Windows starts",
+        "Update chromium version",
+        "Fix error sound played when reconnecting after server shutdown",
+        "Fix connection getting stuck when attempting to use hotkeys while connecting",
+        "Various minor improvements and bug fixes"
+      ],
+      "notes": [
+        "Happy new year everyone"
+      ]
+    },
+    {
+      "version": "5.0.0-beta36.1",
+      "date": "2020-12-15T16:00:00.000Z",
+      "changes": [
+        "Fix a crash viewing the ban list with very old bans or on old servers",
+        "Fix issue adding contacts",
+        "Fix being unable to join some rooms without an explicit invite"
+      ],
+      "notes": [
+        "This is going to be the last release for 2020. We wish everyone happy holidays."
+      ]
+    },
+    {
+      "version": "5.0.0-beta36",
+      "date": "2020-12-08T16:00:00.000Z",
+      "changes": [
+        "New feature to allow viewing and managing bans",
+        "Allow creating new bans manually",
+        "Fix server tree not updating when a user is renamed, the talk power changed or a channel was moved",
+        "Fix messages not being marked as read when client is active",
+        "Improve message scrolling",
+        "Update Chromium version",
+        "Various minor improvements and bug fixes"
+      ],
+      "issues": [
+        "Old pinned messages might not be shown for new accounts"
+      ]
+    },
+    {
+      "version": "5.0.0-beta35",
+      "date": "2020-12-01T16:00:00.000Z",
+      "changes": [
+        "Fix pinned message offset in slim mode",
+        "Fix pinned message visibility not updating correctly when switching rooms",
+        "Chat maintains position when loading dynamic content currently in view",
+        "Fix chat not scrolling down when resizing the window",
+        "Fix channel description, topic and server welcome message not showing up",
+        "Add Windows 10 start menu tile support",
+        "Fix issues with the application icon using the wrong resolution",
+        "Fix sort order of clients not getting updated after nickname change",
+        "Various minor improvements and bug fixes"
+      ]
+    },
+    {
+      "version": "5.0.0-beta34",
+      "date": "2020-11-24T16:00:00.000Z",
+      "changes": [
+        "Add indicator in contact list when a server is being shared",
+        "Add indicator in lower left corner when you are sharing a server",
+        "Share up to 5 connected servers",
+        "Toggle sharing from the connected server context menu",
+        "Fix client volume slider not showing correct value",
+        "Several improvements regarding chat scrolling",
+        "Room user list is sorted case insensitively",
+        "Various minor improvements and bug fixes"
+      ]
+    },
+    {
+      "version": "5.0.0-beta33",
+      "date": "2020-11-17T16:00:00.000Z",
+      "changes": [
+        "Download directory for files is now configurable",
+        "Option to ask for download every time or just download to configured folder",
+        "Ability to open downloaded files",
+        "Open chat on TeamSpeak servers use global chat system if you have the person as a contact",
+        "When sending a single emoji it will now be displayed bigger in detailed chat",
+        "Ability to join the current TeamSpeak server of a contact. Sharing the current server can be disabled in privacy settings or individually in the bookmark",
+        "Fix sent messages showing up twice",
+        "Fix a crash related to animated avatars",
+        "Add ability to discard the pinned message",
+        "Fix channel chat not showing new messages in some cases",
+        "Various minor improvements and bug fixes"
+      ],
+      "notes": [
+        "When not using a previously (before this update) existing bookmark, the TeamSpeak server you are connected to will be published to everyone you share a room with or have on your contacts list unless disabled in the bookmark or globally."
+      ]
+    },
+    {
+      "version": "5.0.0-beta32",
+      "date": "2020-11-10T16:00:00.000Z",
+      "changes": [
+        "Show permission level behind user names in chat rooms",
+        "New feature for discovering existing chat rooms",
+        "Ability to add a contact from the server tree context menu",
+        "Fix YouTube videos sometimes not showing up correctly",
+        "Fix an issue with hotkeys after losing connection to a server",
+        "Various minor improvements and bug fixes"
+      ],
+      "notes": [
+        "Please note that all users have an additional @myteamspeak.com tag. The old tschat-1.teamspeak.com is still working for now, but might be removed in the future. Please use the myteamspeak.com tag when sharing your user tag."
+      ]
+    },
+    {
+      "version": "5.0.0-beta31",
+      "date": "2020-11-03T16:00:00.000Z",
+      "changes": [
+        "Fix issues causing own presence status showing the wrong state",
+        "Fix switch to channel chat button not working in all cases",
+        "Update favorite contact / room indicator",
+        "Remove image preview for server chat, as image sending is not supported on server chats",
+        "Remove standard permission level for permission levels where it does not make sense",
+        "Limit notifications",
+        "Update contact avatars on client launch",
+        "Fix pinned messages not showing parsed content",
+        "Add support for drag and drop of files into the chat window (non server chats)",
+        "Fix settings category headers not fitting into the window in slim mode",
+        "Fix incoming chat messages not opening activity",
+        "Fix channel being ignored in share server",
+        "Various minor improvements and bug fixes"
+      ]
+    },
+    {
+      "version": "5.0.0-beta30",
+      "date": "2020-10-27T16:00:00.000Z",
+      "changes": [
+        "Fix online status when using the same account on multiple clients",
+        "Disable UI elements when you do not have relevant permissions",
+        "Fixed a bug that caused ts3image urls only working with lower case file names",
+        "Fixed an issue with file preview and uploads containing certain characters in the file or path name",
+        "Made chat input field more responsive",
+        "Fix Linux clipboard image upload",
+        "Add option to ignore users from user name context menu in room messages",
+        "Fixed potential UI crash",
+        "Add ability to close poke popup",
+        "Updated Chromium version",
+        "Various minor improvements and bug fixes"
+      ]
+    },
+    {
+      "version": "5.0.0-beta29.1",
+      "date": "2020-10-20T16:00:00.000Z",
+      "changes": [
+        "Fix room permissions resetting to default when changing member role"
+      ]
+    },
+    {
+      "version": "5.0.0-beta29",
+      "date": "2020-10-20T16:00:00.000Z",
+      "changes": [
+        "Added chat permissions",
+        "Fix blank Identity screen when account had no identity",
+        "Hide delete channel option without permissions",
+        "Fix group icons being stretched when icon is not square",
+        "Fix issue which caused uploads and downloads to fail after some time",
+        "Add option to mute contacts",
+        "Various minor improvements and bug fixes"
+      ]
+    },
+    {
+      "version": "5.0.0-beta28",
+      "date": "2020-10-13T16:00:00.000Z",
+      "changes": [
+        "Fix show moderation events option not having any effect",
+        "Image upload from clipboard",
+        "Ability to favorite contacts and rooms",
+        "Ability to pin messages in rooms",
+        "Various minor improvements and bug fixes"
+      ]
+    },
+    {
+      "version": "5.0.0-beta27",
+      "date": "2020-10-06T16:00:00.000Z",
+      "changes": [
+        "Add context menu option to create sub channels",
+        "Message copying adjustments",
+        "Ability to join public rooms via the join room button and the search bar, by entering the public address",
+        "Show myTS avatar of users in the client again",
+        "Fix not being able to send messages after being kicked and reinvited to a chat",
+        "Chat text input improvements for rich text mode",
+        "Fix options for contact grouping and Keep activities in place",
+        "Fix unread marker appearing in currently selected chat",
+        "Fix rich text message sorting",
+        "Fix empty pokes notification",
+        "Share Server adjustments",
+        "Reintroduce mention highlighting for messages and fix some related issues",
+        "Reintroduce colored chat names on messages",
+        "Pending invites no longer play sound when starting the client",
+        "Fix server banner refresh interval",
+        "Show who invited you to a chat room",
+        "Links in poke notification are now clickable",
+        "Fix indentation of animated content in detailed chat",
+        "Option to mute individual rooms",
+        "Added optional taskbar flashing on incoming chat messages and pokes when window is currently not active (Windows only)",
+        "Fix not loading all messages received while offline",
+        "Fix client rename on TeamSpeak server",
+        "Fix cancel invite to chat room not working",
+        "Various minor improvements and bug fixes"
+      ]
+    },
+    {
+      "version": "5.0.0-beta26",
+      "date": "2020-09-29T16:00:00.000Z",
+      "changes": [
+        "Replaced the chat backend and overhauled the chat user interface. Please recreate all contacts and rooms, the new chat system is not backwards compatible",
+        "The new chat system is work in progress and additional features are currently being implemented",
+        "Updated appearance, now with translucent header bars and a more streamlined look",
+        "Updated channel banner appearance in the server tree",
+        "New appearance option for showing a default background on every channel",
+        "New option to show country flags in the server tree",
+        "Moving multiple selected clients at once is possible now. Same goes for poke, kick and ban",
+        "Automatically focusing the own client after connecting to a server, creating channels or getting moved",
+        "New poke widget with quick response options",
+        "The compact server tree is the new default",
+        "Updated icons for the server status bar and chat input bar, new background assets",
+        "Improvements and fixes for editing permissions",
+        "Changed button layout for the main header area",
+        "Added context options to server connections in the slim mode",
+        "Added tooltips to some elements to see extended information",
+        "Fixed the unread counter when you poke a client for the first time",
+        "Fixed issues with the click area of some components",
+        "Fixed toolbar menus opening on the wrong element",
+        "Lowering memory usage of log files",
+        "Overall stability improvements and crash fixes"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.25",
+      "date": "2020-04-22T16:00:00.000Z",
+      "changes": [
+        "Permission editing for server and channel groups",
+        "Better handling of suspend/hibernate and loss of network connectivity for chat",
+        "New appearance option to change the UI scale - choose from small, medium or large",
+        "Many improvements and fixes to the rich text editor",
+        "Fix for connection info widget breaking after reconnect/timeout",
+        "Server tree view should handle incorrect channel banner URLs better",
+        "Improvements to chat scrolling under certain conditions",
+        "Reduce chat resource usage",
+        "Lots of improvements to rich text editing, code blocks and spoiler tags",
+        "Report issue now goes to a web form rather than an email client",
+        "Tweaked the background hexes for a nicer appearance and better performance",
+        "Connected servers will now also display the port in the info pane",
+        "Fix for setting 0 slots in a channel also setting unlimited flag"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.24",
+      "date": "2020-03-16T16:00:00.000Z",
+      "changes": [
+        "Updates should now be applied correctly when non-ASCII characters are found in paths",
+        "Fix for a shutdown crash on OSX",
+        "Context menu for free servers no longer displayed when no servers exist",
+        "Server banner will now be reloaded after gfx interval expires",
+        "Ban timer should now display the correct time remaining for longer bans",
+        "Improvements to mentions (@ syntax) and a new ||spoiler tags|| feature",
+        "Passwords are now saved for free servers",
+        "Various minor improvements for code block formatting",
+        "Accepting a group invite will no longer play an error sound"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.23",
+      "date": "2020-03-03T16:00:00.000Z",
+      "changes": [
+        "Improved hotkey behavior in fullscreen applications",
+        "Hotkeys now also work in applications running as admin",
+        "Reworked user interface for free servers to be more robust",
+        "Performance improvements for contact lists and other areas",
+        "Fixed issue with image previews flickering",
+        "Image preview can be closed with the escape key, or by clicking outside",
+        "Editing channel descriptions should now be saved properly if you click the confirm button immediately",
+        "Fixed bug where hitting TAB could move scroll position",
+        "Minor tweaks to emoji handling and code blocks in chat input"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.22",
+      "date": "2020-02-17T16:00:00.000Z",
+      "changes": [
+        "Dashboard and other UI panels take better advantage of wide screens",
+        "Presence menu allows you to go online",
+        "Server display name in title area provides context menu too",
+        "Server icon with mute state differentiates from client icons in activity area",
+        "Account details (account ID, email address) are hidden until mouseover",
+        "Handling of certain types of animated content when pausing is improved",
+        "User locale handling is improved and provides option to use 24-hour format",
+        "Support for animated stickers from Holler is removed (please use GIPHY instead)",
+        "Various fixes to copy/paste, especially with rich-text/emoji"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.21",
+      "date": "2020-02-04T16:00:00.000Z",
+      "changes": [
+        "Fixed a bug where a push-to-talk button press could disable VAD",
+        "Fixed a bug with flickering channel info panes",
+        "Fixed incorrect position of url in compact chat",
+        "Properly support size BBCode tag in channel descriptions",
+        "Minor fixes"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.20",
+      "date": "2020-02-03T16:00:00.000Z",
+      "changes": [
+        "Animated content is paused when TeamSpeak is not the active window",
+        "BBCode parser supports additional tags in channel descriptions",
+        "Release delay can be configured for push-to-talk",
+        "Fixed a bug where ts3server:// URLs were not working properly",
+        "Multiple performance improvements for reduced CPU and memory usage",
+        "Several UI tweaks and improvements based on community feedback"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.19",
+      "date": "2020-01-21T16:00:00.000Z",
+      "changes": [
+        "Connection info shows history graph for idle time",
+        "Key bindings can be configured to wait for exact key combinations only",
+        "ts3server:// URLs accept optional parameters for nicknames and channels",
+        "Fixed a bug where the create channel button was disabled",
+        "Fixed a bug where leading whitespace was removed from code blocks",
+        "Multiple performance improvements for reduced CPU and memory usage",
+        "Minor fixes and improvements"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.18",
+      "date": "2019-12-19T16:00:00.000Z",
+      "changes": [
+        "Dashboard is more dynamic and prepared to support custom widgets",
+        "Closing private chats on TeamSpeak Servers will end the conversation",
+        "Fixed a bug where multi-line BBCode was not parsed correctly",
+        "Minor fixes and improvements"
+      ],
+      "issues": [
+        "Support for user-defined custom widgets is not available yet"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.17",
+      "date": "2019-12-10T16:00:00.000Z",
+      "changes": [
+        "Connection quality widget shows ping and packet loss information",
+        "Client context menu contains option to show connection info",
+        "Channel overlay appears in sidebar when the active server is not visible",
+        "Tooltips for links shared in chat show full URL targets",
+        "Animated content (GIF, APNG, WebP) is paused until mouse over",
+        "Global chats are visually distinct from TeamSpeak Server chats",
+        "Fixed a bug where custom contact names were not used for chat mentions",
+        "Fixed a bug where chat histories were not loaded correctly",
+        "Fixed a bug where restored activities were loading forever",
+        "Fixed a bug where badges were not shown after redeeming codes",
+        "Fixed a bug where identities were shown twice in settings",
+        "Fixed a possible crash when ts3image:// requests were aborted",
+        "Multiple performance improvements for reduced CPU and memory usage"
+      ],
+      "issues": [
+        "Emoji picker can be cut off on smaller screens"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.16",
+      "date": "2019-11-11T16:00:00.000Z",
+      "changes": [
+        "Playback automatic gain control is reconfigured to be less aggressive",
+        "Fixed a bug where push-to-talk could be treated as continuous transmission",
+        "Minor fixes and improvements"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.15",
+      "date": "2019-11-11T16:00:00.000Z",
+      "changes": [
+        "Chats can be muted individually for incoming messages/mentions",
+        "Channel banners can be configured and are shown in the server tree",
+        "Emoji picker provides access to animated GIFs powered by GIPHY",
+        "Disconnect status icon is shown after being kicked/banned from a server",
+        "Fixed a bug where the client did not reconnect to the previous channel",
+        "Fixed a bug where the client UI could freeze when rendering BBCode",
+        "Fixed a bug where server/channel settings were not applied correctly",
+        "Fixed a bug where some legacy channel spacers were not rendered correctly",
+        "Fixed a possible crash when changing codecs from Opus Voice to Opus Music",
+        "Minor fixes and improvements"
+      ],
+      "issues": [
+        "Animated content (GIF, APNG, WebP) can cause increased CPU usage"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.13",
+      "date": "2019-11-04T16:00:00.000Z",
+      "changes": [
+        "Capture settings allow enabling tapping noise attenuation",
+        "Fixed a bug where key binding settings were not applied correctly",
+        "Fixed a bug where the initial privilege key dialog was shown multiple times",
+        "Fixed a bug where children of [COLOR] BBCode tags were not parsed correctly",
+        "Multiple fixes and improvements to performance and stability"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.12",
+      "date": "2019-11-03T16:00:00.000Z",
+      "changes": [
+        "Appearance settings show side-by-side preview of server tree modes",
+        "Multiple fixes and improvements to global messaging system"
+      ],
+      "notes": [
+        "This update is required to use TeamSpeak Messenger services"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.11",
+      "date": "2019-10-31T16:00:00.000Z",
+      "changes": [
+        "Desktop notifications provide improved functionality and layout",
+        "Settings directory is split up into cache, logs and preferences",
+        "Fixed a bug where automatic gain control could cause high memory usage",
+        "Fixed invalid behavior of modal dialogs when switching servers"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.10",
+      "date": "2019-10-27T16:00:00.000Z",
+      "changes": [
+        "Insufficient talk power notifications are more compact and less intrusive",
+        "Bans are handled properly including a countdown for remaining time",
+        "List of recent server events provides more information",
+        "Validation of server addresses in search bar is more reliable",
+        "Identity security level can be improved when establishing a new connection",
+        "Connection is closed automatically when host message mode is MODALQUIT",
+        "Sidebar width is no longer limited to 300 pixels",
+        "Echo cancellation and noise reduction deliver better results",
+        "Minor fixes and improvements"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.9",
+      "date": "2019-10-24T16:00:00.000Z",
+      "changes": [
+        "Adding new contacts is possible right within the search bar",
+        "Users from mutual group chats will be suggested when adding new contacts",
+        "Search bar contextually resolves server nicknames",
+        "Server host message is shown when establishing a new connection",
+        "VAD works better with echo cancellation and noise reduction enabled",
+        "Fixed a bug where the client failed to initialize its settings database",
+        "Fixed a bug where server group properties were not updated for some users",
+        "Minor fixes and improvements"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.8",
+      "date": "2019-10-20T16:00:00.000Z",
+      "changes": [
+        "Channel moderation queue displays user status icon and request time",
+        "Group names are shown next to user nicknames when display mode is configured",
+        "Fixed a bug where group icons were sorted incorrectly",
+        "Minor fixes and improvements"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.7",
+      "date": "2019-10-18T16:00:00.000Z",
+      "changes": [
+        "Away icon uses alternate color when users also have their speakers muted",
+        "Sound notifications for talking while mute events are disabled by default",
+        "Fixed a bug where sending pokes from the chat input did not require a message",
+        "Fixed a bug where the mute status of individual users wa not shown correctly",
+        "Minor fixes and improvements"
+      ],
+      "issues": [
+        "Some file types can not be attached to messages using drag & drop",
+        "Support for APNG avatars is temporary disabled"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.6",
+      "date": "2019-10-17T16:00:00.000Z",
+      "changes": [
+        "Global chats provide drag & drop support for file attachments",
+        "Client context menu contains option to move user to current channel",
+        "Double-clicking user avatars will scale them up to fill the preview area",
+        "Ban reason is shown when trying to connect to server fails",
+        "Position of window splitters will be remembered"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.5",
+      "date": "2019-10-16T16:00:00.000Z",
+      "changes": [
+        "Server header bar provides quick-access to server settings in slim mode",
+        "Fixed a bug where clients were unable to edit their own description",
+        "Fixed a possible crash when changing the mute status or volume of other clients",
+        "Fixed a possible crash when using the fallback account recovery feature",
+        "Minor fixes and improvements"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.3",
+      "date": "2019-10-15T16:00:00.000Z",
+      "changes": [
+        "Server header bar provides quick-access to current channel chat",
+        "Client context menu contains options to add/remove contacts",
+        "Mute status of other clients will be remembered",
+        "Incoming contact requests will show desktop notifications",
+        "Minor fixes and improvements"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.2",
+      "date": "2019-10-14T16:00:00.000Z",
+      "changes": [
+        "Create channel dialog respects server permissions",
+        "Minor fixes and improvements"
+      ]
+    },
+    {
+      "version": "5.0.0-beta.1",
+      "date": "2019-10-13T16:00:00.000Z",
+      "changes": [
+        "Initial closed beta release"
+      ],
+      "notes": [
+        "Older changelog entries have been omitted"
+      ]
+    }
+  ]
+}

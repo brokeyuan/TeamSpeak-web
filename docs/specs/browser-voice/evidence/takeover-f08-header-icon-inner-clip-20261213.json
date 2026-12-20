@@ -1,0 +1,96 @@
+{
+  "kind": "f08-header-icon-inner-clip-refit",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [
+      982,
+      519
+    ],
+    "dpr": 1.5,
+    "theme": "light",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, stopped after capture"
+  },
+  "before": {
+    "iconOver16": 1262,
+    "headerOver16": 2084,
+    "tree": {
+      "any": 5.423,
+      "rawAny": 23.521,
+      "over16": 3.5093,
+      "over32": 2.5793,
+      "meanAbs": 2.1583
+    },
+    "full": {
+      "any": 14.2388,
+      "rawAny": 25.632,
+      "over16": 7.363,
+      "over32": 5.4437,
+      "meanAbs": 5.5384
+    }
+  },
+  "experiments": {
+    "scale": "Current scale(1.025) is optimal: none 1463, 1.015 1307, 1.02 1286, 1.025 1262, 1.03 1331, 1.035 1364.",
+    "rings": "::before inset 1px/3px, ::after inset 6px, drop-shadow blur 5/6px all had no effect or regressed.",
+    "innerClip": "5.5px 1255, 5.75px 1255, 6px 1221; 6px is best. The native white inner hexagon is narrower than the previous 5px clip."
+  },
+  "fix": "public/css/teamspeak.css: .server-heading-icon-image clip-path changed from the 5px-inset polygon to polygon(50% 10.91%, 89.09% 30.45%, 89.09% 69.55%, 50% 89.09%, 10.91% 69.55%, 10.91% 30.45%). Test assertion added.",
+  "after": {
+    "iconOver16": 1221,
+    "headerOver16": 2043,
+    "tree": {
+      "any": 5.4375,
+      "rawAny": 23.5355,
+      "over16": 3.4989,
+      "over32": 2.5549,
+      "meanAbs": 2.1515
+    },
+    "full": {
+      "any": 14.243,
+      "rawAny": 25.6362,
+      "over16": 7.3587,
+      "over32": 5.4342,
+      "meanAbs": 5.5333
+    },
+    "sidebar": {
+      "any": 20.508,
+      "over16": 13.7973
+    },
+    "detailsBody": {
+      "any": 11.1836,
+      "over16": 7.5719
+    },
+    "failedRegions": []
+  },
+  "delta": {
+    "iconOver16Pixels": -41,
+    "headerOver16Pixels": -41,
+    "treeOver16Points": -0.0104,
+    "treeOver32Points": -0.0244,
+    "treeMeanAbs": -0.0068,
+    "fullOver16Points": -0.0043
+  },
+  "remaining": {
+    "icon": "1221 over16 remain at the outer ring/shadow antialias and the green/white logo edge; scale, ring insets and drop-shadow are exhausted.",
+    "other": "Title 3792 and scrollbar edge 589 remain. tree rawAny 23.5355% and full 25.6362% are not byte-identical."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1635/1635 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-header-icon-final-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-header-icon-final-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak PID 21992 connected to Primaryuan 9987 read-only",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-header-icon-final-web-982-20261213.png",
+    "measure": "artifacts/ts6-f07-header-icon-final-measure-20261213.json",
+    "gateJson": "artifacts/ts6-f07-header-icon-final-gates-982-20261213.json"
+  }
+}

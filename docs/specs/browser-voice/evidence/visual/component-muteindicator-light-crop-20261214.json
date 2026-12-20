@@ -1,0 +1,42 @@
+{
+  "kind": "canonical-component-visual-verification",
+  "componentId": "component:muteindicator",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "sameState": {
+    "member": "Brokeyuan",
+    "state": "input-muted hardware-muted detailed member row",
+    "capture": "982x519 DPR1.5 light",
+    "hostCrop": "selected member row host crop; the native mute patch at x320.25..346.25 CSS is inside the crop"
+  },
+  "viewportCss": {
+    "width": 400,
+    "height": 200
+  },
+  "dpr": 1.5,
+  "devicePixels": {
+    "width": 600,
+    "height": 300,
+    "total": 180000
+  },
+  "cropCss": {
+    "x": 270,
+    "y": 160,
+    "width": 400,
+    "height": 200
+  },
+  "metric": "max-channel-delta > 2",
+  "differentPixels": 159,
+  "differentPixelsOver16": 7,
+  "matchRatio": 0.9991166666666667,
+  "threshold": 0.99,
+  "passed": true,
+  "nativeCrop": "artifacts/canonical/muteindicator-native-crop-20261214.png",
+  "webCrop": "artifacts/canonical/muteindicator-web-crop-20261214.png",
+  "webCropSha256": "e1ae63c459c09849d88db9747fef6107e1feac55a5400ee265104d87e2c48ff3",
+  "nativeReference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+  "webScreenshot": "artifacts/ts6-f07-sidebar-headingpatch1-web-982-20261214.png",
+  "mutePatchEvidence": "docs/specs/browser-voice/evidence/takeover-f08-mute-patch-20261213.json",
+  "boundary": "Host crop covers the member row mute indicator; independent device selection, cross-client mute sync and other indicator variants are outside this visual slice."
+}

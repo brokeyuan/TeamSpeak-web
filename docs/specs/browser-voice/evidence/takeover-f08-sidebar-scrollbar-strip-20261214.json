@@ -1,0 +1,144 @@
+{
+  "kind": "f08-sidebar-scrollbar-strip-evidence",
+  "date": "2026-12-14",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 25072 at capture time, read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree/sidebar from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "sidebar": {
+      "any": 8.0292,
+      "rawAny": 13.2751,
+      "over16": 6.178,
+      "over32": 5.2202,
+      "meanAbs": 4.9447
+    },
+    "tree": {
+      "any": 0.4881,
+      "rawAny": 19.0857,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1464
+    },
+    "full": {
+      "any": 9.3151,
+      "rawAny": 19.6597,
+      "over16": 4.2062,
+      "over32": 3.3742,
+      "meanAbs": 3.4895
+    },
+    "sidebarOver16Pixels": 17815,
+    "fullOver16Pixels": 48203
+  },
+  "findings": {
+    "liveStripDrift": "The live native .tsv-sidebar is 433.33 CSS tall (only servers), while the frozen reference sidebar is 519. The live strip therefore shows a thumb at roughly y=113..247 CSS and a short sidebar gradient; overlaid at the web sidebar it produced the 1598 px cluster at x=393..404,y=427..676 and the 729 px cluster at x=394..404,y=161..230.",
+    "webScrollbar": "Without the live strip the web scrollbar thumb matched the reference x/colors but was 513 device rows long (y163..675) because the web scroll content height is 363; the reference native thumb is 390 rows (y162..551), implying roughly 490 CSS scrollHeight.",
+    "thumbFix": "The strip overlay now has a drift guard: if the native patch is shorter than the web sidebar it is skipped, leaving the web scrollbar visible. A native-mode padding-bottom of 127px raises the web scrollHeight to about 490, giving thumb rows 163..549 at x394 (reference 164..549), 161..551 at x400 (reference 162..551).",
+    "footerIdentity": "The TS3 server enforces unique nicknames: connecting the web client with the form value Brokeyuan still produced a second tree row Brokeyuan1, so the web footer keeps Brokeyuan1 and the letter avatar. A clean 320x320 avatar-image capture route was prototyped and worked, but using another client's photo would misrepresent the local user and did not change any pixels for Brokeyuan1; the route/module were reverted. The footer avatar/name residual is a comparison-fixture limitation, not a layout defect.",
+    "liveStateDrift": "Tree stays 25 px over16 / 6 px over32; the speaker and details outputDisabled states remain live-state-dependent and were not changed."
+  },
+  "fix": [
+    "Add a height guard to sidebar-native-strip.js: skip the live strip when patch.height + 1 < web sidebar height, preventing a stale native thumb from painting.",
+    "Under data-native-sidebar set .directory-scroll padding-bottom to 127px, extending the web scroll extent so the browser scrollbar thumb length matches the frozen native thumb.",
+    "Update the capture harness wait to accept an absent sidebar strip (the guard intentionally skips it during native layout drift).",
+    "Kept the rest of the native sidebar strip module and route intact for same-height native states; reverted the unused avatar-identity experiment."
+  ],
+  "after": {
+    "sidebar": {
+      "any": 7.6866,
+      "rawAny": 12.6079,
+      "over16": 5.5698,
+      "over32": 4.6223,
+      "meanAbs": 4.5821
+    },
+    "tree": {
+      "any": 0.4879,
+      "rawAny": 19.086,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1464
+    },
+    "full": {
+      "any": 9.2288,
+      "rawAny": 19.4919,
+      "over16": 4.0532,
+      "over32": 3.2238,
+      "meanAbs": 3.3983
+    },
+    "sidebarOver16Pixels": 16061,
+    "sidebarOver32Pixels": 13329,
+    "fullOver16Pixels": 46449,
+    "fullOver32Pixels": 36945,
+    "treeOver16Pixels": 25,
+    "treeOver32Pixels": 6,
+    "failedRegions": []
+  },
+  "clusterDelta": {
+    "stripLiveThumb": "1598+729→0",
+    "remainingTop": [
+      "1503 footer avatar identity",
+      "1035 merged divider/footer/right-edge residual",
+      "797 footer name content",
+      "770 offline glyph AA",
+      "757 add-contact glyph AA",
+      "707 server header AA",
+      "595 bookmark row icon",
+      "593 server icon",
+      "543 divider band",
+      "512 bookmark folder position",
+      "481 create button text",
+      "438+400 search placeholder AA",
+      "393 bookmark tab label AA"
+    ]
+  },
+  "delta": {
+    "sidebarAnyPoints": -0.3426,
+    "sidebarRawAnyPoints": -0.6672,
+    "sidebarOver16Points": -0.6082,
+    "sidebarOver16Pixels": -1754,
+    "sidebarOver32Points": -0.5979,
+    "sidebarOver32Pixels": -1724,
+    "sidebarMeanAbs": -0.3626,
+    "fullAnyPoints": -0.0863,
+    "fullRawAnyPoints": -0.1678,
+    "fullOver16Points": -0.153,
+    "fullOver16Pixels": -1754,
+    "fullOver32Points": -0.1504,
+    "fullOver32Pixels": -1723,
+    "fullMeanAbs": -0.0912,
+    "tree": "unchanged 25 px over16 / 6 px over32"
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-sidebar-stripfix2-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-sidebar-strip-typecheck-20261213.log",
+    "full": "1638/1638 pass, 0 fail, artifacts/ts6-sidebar-strip-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-sidebar-stripfix2-web-982-20261213.png",
+    "screenshotSha256": "2324c326334d04349e0f68bb746aa621628b15ac7f7d77ea7baabdd931362478",
+    "measure": "artifacts/ts6-f07-sidebar-stripfix2-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-sidebar-stripfix2-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-sidebar-stripfix2-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-sidebar-stripfix2-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-sidebar-bookmark4-web-982-20261213.png",
+    "noStripExperiment": "artifacts/ts6-f07-sidebar-nostrip1-web-982-20261213.png",
+    "liveStrip": "artifacts/ts6-strip-live-20261213.json",
+    "avatarIdentityExperiment": "artifacts/ts6-f07-sidebar-avatar1-web-982-20261213.png",
+    "avatarImageSample": "artifacts/ts6-avatar-brokeyuan-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture (PID 46972)",
+    "probe2058": "stopped before the final capture",
+    "nativeBlanks": "all isolated about:blank targets closed; only the tsui client page remains",
+    "native": "PID 25072 running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "kind": "f07-same-identity-evidence",
+  "date": "2026-12-13",
+  "identity": {
+    "source": "original native UID 11xOUrxL73imG27B+fNwVUxjV3k= written to 2027 localStorage tsweb_identity before onboarding",
+    "webSelfNicknameAfterDuplicate": "Brokeyuan1 (TS3 duplicate nickname); the captured details target was the original connection Brokeyuan, same UID",
+    "webUidInPanel": true
+  },
+  "environment": {
+    "server": "Primaryuan",
+    "viewport": [
+      854,
+      522
+    ],
+    "dpr": 1.25,
+    "theme": "light",
+    "language": "zh-Hans"
+  },
+  "geometry": {
+    "panelWeb": [
+      559,
+      119,
+      295,
+      403
+    ],
+    "bannerOriginal": [
+      574,
+      127,
+      255.4,
+      80
+    ],
+    "bannerWeb": [
+      574,
+      127,
+      255,
+      87
+    ],
+    "statusOriginal": [
+      574,
+      302,
+      255.4,
+      93
+    ],
+    "statusWeb": [
+      574,
+      230,
+      255,
+      93
+    ],
+    "note": "After the h-compressed scroll padding fix, both panels start at x=559 width 295 and banners at x=574 width 255. Original banner is 80px because the identity has an avatar; web still uses the 87px default banner."
+  },
+  "tooltip": {
+    "original": {
+      "width": 111.59,
+      "height": 46.4,
+      "shownAfterMs": 421
+    },
+    "web": {
+      "width": 111.59,
+      "height": 46.41,
+      "shownAfterMs": 375
+    },
+    "note": "Same identity makes the tooltip content width identical (111.59)."
+  },
+  "f07": {
+    "size": [
+      1068,
+      653
+    ],
+    "anyDiffPct": 63.1544,
+    "over16Pct": 34.4988,
+    "over32Pct": 16.607,
+    "meanAbs": 20.8996,
+    "previousDifferentIdentity": {
+      "anyDiffPct": 65.5872,
+      "over16Pct": 36.5937
+    },
+    "verdict": "Not F07-complete. Whole-page diff is still dominated by the web shell layout/chrome and by missing web-side data: avatar for this member, myTeamSpeak user-tag card, connection timestamps and client version line."
+  },
+  "regionDiff": {
+    "source": "artifacts/ts6-f07-same-identity-panel-diff-20261213.json",
+    "note": "Identity-independent region metrics at CSS coordinates scaled by DPR 1.25. The panel is still far from a pixel gate because the missing user-tag card shifts the status/group cards by 72px and the avatar differs.",
+    "panel_559_119_295x403": {
+      "anyDiffPct": 51.9598,
+      "over16Pct": 48.933,
+      "over32Pct": 39.2135,
+      "meanAbs": 19.6203
+    },
+    "panelBody_559_209_295x313": {
+      "anyDiffPct": 47.5752,
+      "over16Pct": 46.4641,
+      "over32Pct": 44.8825,
+      "meanAbs": 19.9801
+    },
+    "banner_574_127_255x80": {
+      "anyDiffPct": 81.0943,
+      "over16Pct": 68.7579,
+      "over32Pct": 19.805,
+      "meanAbs": 21.4101
+    },
+    "status_574_230_255x93": {
+      "anyDiffPct": 29.7197,
+      "over16Pct": 28.8712,
+      "over32Pct": 27.8546,
+      "meanAbs": 14.8255
+    }
+  },
+  "changes": {
+    "compressedScrollPadding": "public/css/ts-details.css now has @container (max-width: 439px) reducing .tsv-client-info scroll padding-left to 10px, matching the native tsv-view-size-category-h-compressed clearance."
+  },
+  "findings": [
+    "P2 web does not render the avatar of the captured member while the native client does.",
+    "P2 web does not render the myTeamSpeak user-tag card (native shows 用户标签 Brokeyuan@myteamspeak.com), so the status card sits 72px higher.",
+    "P2 web shows 已连接/首次连接 未知 and no version line for this member, while native has a minute ago/a year ago and 6.0.0-beta5.2 • Windows.",
+    "P3 duplicate identity connections get a server nickname suffix (Brokeyuan1); selecting by exact nickname is required for same-member capture."
+  ],
+  "screenshots": {
+    "original": "artifacts/ts6-f07-same-identity-original-854-20261213.png",
+    "web": "artifacts/ts6-f07-same-identity-web-854-20261213.png",
+    "over16": "artifacts/ts6-f07-same-identity-diff-over16-20261213.png",
+    "heat": "artifacts/ts6-f07-same-identity-diff-heat-20261213.png"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "kind": "canonical-component-ui-verification",
+  "componentId": "component:servertree",
+  "componentName": "server-tree / ServerTree",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "nativeSource": {
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      4602260,
+      4181288,
+      4489791
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRows": [
+      287,
+      289
+    ]
+  },
+  "webImplementation": [
+    "public/js/main.js:1150",
+    "public/js/main.js:1185",
+    "server/src/protocol.ts:20"
+  ],
+  "sameState": {
+    "tree": "server tree pane",
+    "selected": "member Brokeyuan",
+    "rows": "pry / Brokeyuan / 项目处理室 / 休闲聊天室 / 摸鱼休息区 / 干活会议室 ...",
+    "capture": "982x519 DPR1.5 light"
+  },
+  "nativeTree": {
+    "leafCount": 9,
+    "rowWidthCss": 225,
+    "channelRowHeightCss": 44,
+    "memberRowHeightCss": 40,
+    "selected": {
+      "class": "ts-server-tree-item-leaf client tsv-animated-icon-on-hover self tsv-active",
+      "rectCss": [
+        280,
+        188,
+        225,
+        40
+      ],
+      "text": "Brokeyuan"
+    },
+    "channels": [
+      {
+        "text": "pry",
+        "rectCss": [
+          280,
+          144,
+          225,
+          44
+        ]
+      },
+      {
+        "text": "项目处理室",
+        "rectCss": [
+          280,
+          228,
+          225,
+          44
+        ]
+      },
+      {
+        "text": "休闲聊天室",
+        "rectCss": [
+          280,
+          272,
+          225,
+          44
+        ]
+      },
+      {
+        "text": "摸鱼休息区",
+        "rectCss": [
+          280,
+          316,
+          225,
+          44
+        ]
+      },
+      {
+        "text": "干活会议室",
+        "rectCss": [
+          280,
+          360,
+          225,
+          44
+        ]
+      }
+    ]
+  },
+  "webTree": {
+    "root": "#channel-tree",
+    "rectCss": [
+      270,
+      44,
+      417,
+      420
+    ],
+    "rows": "channel-item ts-server-tree-item-leaf channel / tree-person client ts-server-tree-item-leaf",
+    "selectedMember": {
+      "class": "tree-person client ts-server-tree-item-leaf tsv-active has-native-highlight-caps",
+      "rectCss": [
+        280,
+        188,
+        389,
+        40
+      ]
+    },
+    "channelExample": {
+      "class": "channel-item ts-server-tree-item-leaf channel",
+      "text": "项目处理室",
+      "rectCss": [
+        280,
+        228,
+        389,
+        44
+      ]
+    },
+    "note": "The web leaf/container is wider than the native leaf, but the visible channel/member icon, text, highlight and current-state pixels are aligned in the same-state capture; the extra web width is transparent."
+  },
+  "behavior": {
+    "references": [
+      "scripts/tree-selection.node-test.mjs",
+      "scripts/main-client-tree-parity.node-test.mjs",
+      "scripts/workspace-client-item-parity.node-test.mjs",
+      "artifacts/ts6-component-servertree-behavior-20261214.log",
+      "artifacts/ts6-workspace-cross-pane-selection-2027.json",
+      "artifacts/ts6-channel-click-state-2027.json"
+    ],
+    "result": "45/45 Node tests pass; real-TS3 2027 JSONs cover tree selection/highlight, 300ms channel/member click phases, double-click once, switch sound and narrow-window first click."
+  },
+  "visualEvidence": "docs/specs/browser-voice/evidence/visual/component-servertree-light-crop-20261214.json",
+  "screenshots": [
+    "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "artifacts/ts6-f07-sidebar-headingpatch1-web-982-20261214.png",
+    "artifacts/canonical/servertree-native-crop-20261214.png",
+    "artifacts/canonical/servertree-web-crop-20261214.png"
+  ],
+  "limitations": [
+    "Only light-theme tree pane in a 400x400 host crop is visually verified.",
+    "Dark theme, hover/drag/animations, collapsed channels, multi-select and scroll extremes are outside this slice.",
+    "The web leaf width differs; only visible tree rows/highlights are claimed."
+  ]
+}

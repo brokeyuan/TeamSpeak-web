@@ -1,0 +1,124 @@
+{
+  "kind": "f08-server-alpha-title-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "baseline": {
+    "pipeline": "CSS mix-blend-mode: multiply over the captured white-background DOM frame",
+    "titleOver16Documented": 3429,
+    "titleOver16Remeasured": 3375,
+    "titleCrop": "eight native title image boxes: left = span left, top = span top + 0.3333px, size = naturalWidth/dpr x naturalHeight/dpr",
+    "tree": {
+      "any": 5.1363,
+      "rawAny": 39.7178,
+      "over16": 3.3173,
+      "over32": 2.4833,
+      "meanAbs": 2.1073
+    },
+    "full": {
+      "any": 14.1395,
+      "rawAny": 31.1962,
+      "over16": 7.2963,
+      "over32": 5.4096,
+      "meanAbs": 5.5182
+    }
+  },
+  "implementation": {
+    "serverPng": "server/src/native-text-png.ts decodes the CDP PNG (8-bit, colour types 0/2/6, non-interlaced), repaints the glyph with the live title colour, moves the black-on-white coverage into alpha, and re-encodes RGBA with node:zlib.",
+    "serverRender": "renderDomText now forces probe colour #000, captures the CEF glyphs, and returns blend:'alpha' with the tinted RGBA PNG. No canvas round-trip and no multiply.",
+    "client": "public/js/native-title.js handles blend:'alpha' by loading the PNG directly and displaying it at naturalWidth/dpr x naturalHeight/dpr. The DOM text stays for layout, accessibility and renaming.",
+    "css": ".native-title-frame-alpha uses image-rendering:pixelated and transform:translate(0.0417px,0); top stays 0.3333px and there is no mix-blend-mode.",
+    "fallback": "The multiply handler and the canvas/luminance path remain for compatibility, but the DOM text bridge now always returns alpha."
+  },
+  "findings": {
+    "multiplyIsNotTheLimit": "Offline compositing of the alpha frame over the native card background matched the Chinese title with 0 over16 and no bad pixels; the multiply colour approximation was not the main residual.",
+    "layoutUnitSnap": "Chrome snaps the 65.3333x19.3333 CSS image box to LayoutUnit 65.328125x19.328125. The resulting 98x29 device image is bilinearly resampled at a half-device offset: the row-gradient test produced 4/12/20/29 instead of 0/8/16/24.",
+    "pixelatedFix": "image-rendering:pixelated with the sub-device translate preserved the source rows (0/8/16/24) and removed the extra half-row coverage.",
+    "phaseSweep": "No transform: title 3404. translate-only grid best 1697 at (0.1667,-0.1667). With pixelated, (0.0833,0) gave 381 and (0.0417,0) gave 369.",
+    "chineseExact": "All four Chinese titles (项目处理室/休闲聊天室/摸鱼休息区/干活会议室) are 0 over16 after the change; before they were 709/680/767/652.",
+    "latinResidual": "pry 120 and CS2 88 remain. Offline alpha over the native background is exact for Chinese (0 bad of 1177 pixels) but not for Latin (pry 104 bad of 242, CS2 61 bad of 261), consistent with native Latin subpixel AA versus the greyscale isolated capture forced by opacity:0.999.",
+    "offscreenCrops": "CS2-1/CS2-2 are below the 420px tree viewport; their 107/54 counts come from the create-channel button area, not visible titles, and are unchanged in both captures."
+  },
+  "after": {
+    "titleOver16": 369,
+    "visibleTitleOver16": 208,
+    "titlePerFrame": {
+      "pry": 120,
+      "项目处理室": 0,
+      "休闲聊天室": 0,
+      "摸鱼休息区": 0,
+      "干活会议室": 0,
+      "CS2": 88,
+      "CS2-1": 107,
+      "CS2-2": 54
+    },
+    "tree": {
+      "any": 3.7176,
+      "rawAny": 22.0241,
+      "over16": 2.5549,
+      "over32": 2.0709,
+      "meanAbs": 1.7177
+    },
+    "full": {
+      "any": 13.6521,
+      "rawAny": 25.1169,
+      "over16": 7.0343,
+      "over32": 5.2679,
+      "meanAbs": 5.3843
+    },
+    "failedRegions": []
+  },
+  "delta": {
+    "titleOver16VsDocumented": -3060,
+    "titleOver16VsRemeasured": -3006,
+    "visibleTitleOver16": -3006,
+    "treeOver16Points": -0.7624,
+    "treeOver16Pixels": -3002,
+    "treeOver32Points": -0.4124,
+    "treeRawAnyPoints": -17.6937,
+    "treeMeanAbs": -0.3896,
+    "fullOver16Points": -0.262,
+    "fullRawAnyPoints": -6.0793,
+    "fullMeanAbs": -0.1339
+  },
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-title-alpha-typecheck-20261213.log",
+    "full": "1636/1636 pass, 0 fail, artifacts/ts6-title-alpha-full-test-20261213.log",
+    "newTest": "server/src/native-text-png.test.ts covers white-to-alpha repainting and coverage encoding",
+    "capturePageErrors": [],
+    "captureHttpErrors": [
+      "501 POST http://127.0.0.1:2055/api/myts/verify (x3, pre-existing, TSWEB_MYTS_VERIFY_CDP not configured)"
+    ]
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-title-alpha-web-982-20261213.png",
+    "screenshotSha256": "2e12b47b45c637b173c50422b97eb4d0e74684b8831610a8da6a8d5da92eb77a",
+    "measure": "artifacts/ts6-f07-title-alpha-measure-20261213.json",
+    "gates": "artifacts/ts6-f07-title-alpha-gates-982-20261213.json",
+    "titleDebug": "artifacts/ts6-native-title-alpha-debug-20261213.json",
+    "alphaFrame": "artifacts/ts6-native-title-alpha-frame-1-20261213.png",
+    "chineseSideBySide": "artifacts/ts6-title-alpha-final-zh-sbs-20261213.png",
+    "latinSideBySide": "artifacts/ts6-title-alpha-final-cs2-sbs-20261213.png",
+    "gradientMappingBest": "artifacts/ts6-title-alpha-grid5-x0417-20261213.png",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png"
+  },
+  "remaining": {
+    "latinTitles": "208 visible over16 remain in pry (120) and CS2 (88); native Latin appears to use subpixel AA while the isolated probe is greyscale.",
+    "otherTree": "Header icon 872, member icons about 1964 and scrollbar about 589 are unchanged by this round.",
+    "notClaimed": "tree rawAny 22.0241% and full rawAny 25.1169% are much closer to the pre-title baseline but are still not byte-identical."
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "nativeBlanks": "two about:blank isolate targets closed; only the tsui page remains",
+    "native21992": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "no stop/restart of 22828, 47956, 19652 or 66604",
+    "parityProgress": "unchanged"
+  }
+}

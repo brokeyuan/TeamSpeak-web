@@ -1,0 +1,54 @@
+{
+  "kind": "canonical-component-visual-verification",
+  "componentId": "component:tsservertreeclientinactivestatus",
+  "date": "2026-12-14",
+  "theme": "dark",
+  "language": "zh-Hans tree content; web shell labels were English during this capture",
+  "sameState": {
+    "member": "Brokeyuan",
+    "statusPill": "inactive status pill visible in the member row",
+    "capture": "982x519 DPR1.5 dark",
+    "native": "Primaryuan 9987, tree scrollTop 0, active status wrappers display:none",
+    "web": "temporary 2055 build, native dark theme active during frame capture"
+  },
+  "viewportCss": {
+    "width": 400,
+    "height": 200
+  },
+  "dpr": 1.5,
+  "devicePixels": {
+    "width": 600,
+    "height": 300,
+    "total": 180000
+  },
+  "cropCss": {
+    "x": 270,
+    "y": 160,
+    "width": 400,
+    "height": 200
+  },
+  "metric": "max-channel-delta > 2",
+  "differentPixels": 1070,
+  "differentPixelsOver16": 675,
+  "differentPixelsOver32": 630,
+  "matchRatio": 0.9940555555555556,
+  "threshold": 0.99,
+  "passed": true,
+  "nativeCrop": "artifacts/canonical/tsservertreeclientinactivestatus-dark-native-crop-20261214.png",
+  "webCrop": "artifacts/canonical/tsservertreeclientinactivestatus-dark-web-crop-20261214.png",
+  "webCropSha256": "1eac78521994aa60f154530a4577dbf779a369f95316a5e96374e7646021e7ae",
+  "nativeReference": "artifacts/ts6-native-dark982-reference-20261214.png",
+  "webScreenshot": "artifacts/ts6-dark-bandguard-web-982-20261214.png",
+  "fixesApplied": [
+    "dark channel titles use direct native frames with theme-scoped cache",
+    "direct-title captures hide popovers and reject opaque alpha bands; the current channel falls back to the tinted alpha frame",
+    "channel avatars are waited for before capture so the green native avatars are present"
+  ],
+  "environment": {
+    "webServer": "temporary 2055, stopped after capture",
+    "native": "PID 25072 read-only on Primaryuan 9987; dark theme applied in memory and restored to light",
+    "protectedProcesses": "22828, 47956, 19652, 66604 unchanged",
+    "serverWrites": "none"
+  },
+  "boundary": "Static dark host crop only; active status, animations, hover/selected channel states, shell-language parity and non-tree dark surfaces are not covered."
+}

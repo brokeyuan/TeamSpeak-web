@@ -1,0 +1,3197 @@
+.server-permissions-workspace {
+  --spw-bg: var(--tsv-bg, #2b3346);
+  --spw-surface: var(--tsv-deviant-bg, #1e2538);
+  --spw-raised: var(--tsv-shaded-bg, #222a3c);
+  --spw-hover: var(--tsv-shaded-item-selection, var(--spw-raised));
+  --spw-text: var(--tsv-font-color, var(--site-text-bright, #f4f7fb));
+  --spw-muted: var(--tsv-font-subtitle-color, var(--site-text, #91a0b8));
+  --spw-accent: var(--tsv-tint, var(--tsv-icon-tint, #1588fa));
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 260px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--spw-text);
+  background: var(--spw-bg);
+  font: inherit;
+}
+
+.server-permissions-workspace *,
+.server-permissions-workspace *::before,
+.server-permissions-workspace *::after {
+  box-sizing: border-box;
+}
+
+#server-permissions-workspace[hidden] {
+  display: none;
+}
+
+#server-permissions-workspace:not([hidden]) {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#main-screen[data-server-permissions-open] .layout > :is(.clients-panel, .chat-panel, .column-resizer) {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  #app #main-screen.screen[data-server-permissions-open] > .layout {
+    grid-template-columns:
+      minmax(220px, 1fr)
+      minmax(295px, 30vw);
+    grid-template-rows: 100%;
+  }
+
+  #app #main-screen.screen[data-server-permissions-open] > .layout > #server-permissions-workspace {
+    box-sizing: border-box;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+    min-width: 0;
+    min-height: 0;
+    padding-top: calc(var(--ts6-titlebar-height, 44px) + var(--ts6-detail-header-height, 75px));
+  }
+
+}
+
+@media (max-width: 768px) {
+  #main-screen[data-server-permissions-open] .layout > .channels-panel,
+  #main-screen[data-server-permissions-open] .mobile-join-bar {
+    display: none;
+  }
+}
+
+.server-permissions-workspace button,
+.server-permissions-workspace input,
+.server-permissions-workspace select {
+  font: inherit;
+}
+
+.server-permissions-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 60px;
+  padding: 10px 12px 8px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--spw-muted) 16%, transparent);
+}
+
+.server-permissions-heading {
+  min-width: 0;
+  flex: 1;
+}
+
+.server-permissions-heading h2 {
+  margin: 0;
+  overflow: hidden;
+  color: var(--spw-text);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.server-permissions-heading p {
+  margin: 3px 0 0;
+  overflow: hidden;
+  color: var(--spw-muted);
+  font-size: 12px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#server-permissions-workspace button,
+.server-permissions-workspace button {
+  border: 0;
+}
+
+.server-permissions-icon-button {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border-radius: 9px;
+  color: var(--spw-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.server-permissions-icon-button:is(:hover, :focus-visible),
+.server-permissions-icon-button.active {
+  color: var(--spw-text);
+  background: var(--spw-raised);
+  outline: none;
+}
+
+.server-permissions-icon-button svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.server-permissions-icon-button[hidden] {
+  display: none;
+}
+
+.server-permissions-group-navigation {
+  margin-inline-end: 3px;
+}
+
+.permission-group-scope-error {
+  margin: 10px 8px;
+  color: var(--danger, #df5d5d);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.server-permissions-close {
+  margin-inline-start: 8px;
+}
+
+.server-permissions-scope-tabs {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  padding: 8px 12px 0;
+}
+
+.server-permissions-button {
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  color: var(--spw-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.server-permissions-button:is(:hover, :focus-visible) {
+  color: var(--spw-text);
+  background: var(--spw-raised);
+  outline: none;
+}
+
+.server-permissions-button.active,
+.server-permissions-button[aria-selected="true"] {
+  color: var(--spw-text);
+  background: var(--spw-raised);
+  box-shadow: inset 0 -2px var(--spw-accent);
+}
+
+.server-permissions-button.quiet {
+  min-height: 24px;
+  padding: 2px 7px;
+  font-size: 12px;
+}
+
+.server-permissions-group-picker {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 10px 12px 0;
+  color: var(--spw-muted);
+  font-size: 12px;
+}
+
+.server-permissions-group-picker select {
+  width: 100%;
+  height: 30px;
+  padding: 0 28px 0 10px;
+  border: 1px solid color-mix(in srgb, var(--spw-muted) 22%, transparent);
+  border-radius: 9px;
+  color: var(--spw-text);
+  background: var(--spw-raised);
+  outline: none;
+}
+
+.server-permissions-group-picker select:focus-visible {
+  border-color: var(--spw-accent);
+}
+
+.server-permissions-tools {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 8px 12px;
+}
+
+.server-permissions-tools[hidden] {
+  display: none;
+}
+
+.server-permissions-tools > input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 100px;
+  color: var(--spw-text);
+  background: var(--spw-raised);
+  outline: none;
+}
+
+.server-permissions-tools > input[type="search"]::placeholder {
+  color: var(--spw-muted);
+}
+
+.server-permissions-tools > input[type="search"]:focus-visible {
+  box-shadow: 0 0 0 2px var(--spw-accent);
+}
+
+[data-permission-control="options"] {
+  position: relative;
+  flex: none;
+}
+
+[data-permission-control="options"] > summary {
+  list-style: none;
+}
+
+[data-permission-control="options"] > summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-permission-control="options"][open] > summary {
+  color: var(--spw-text);
+  background: var(--spw-raised);
+}
+
+[data-permission-control="options"] > summary.is-active {
+  color: var(--spw-accent);
+  background: var(--spw-raised);
+}
+
+[data-permission-control="options"] > summary.is-loading,
+[data-permission-control="options"] > summary[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.7;
+}
+
+[data-permission-control="options"] > summary.is-loading svg {
+  animation: server-permissions-spin 800ms linear infinite;
+}
+
+[data-permission-control="options"]-panel {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 5px);
+  right: 0;
+  width: 210px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--spw-muted) 20%, transparent);
+  border-radius: 10px;
+  background: var(--spw-surface);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 28%);
+}
+
+[data-permission-control="options"]-panel label,
+[data-permission-control="options"]-panel .server-permissions-button {
+  display: flex;
+  width: 100%;
+  min-height: 29px;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  color: var(--spw-text);
+  font-size: 12px;
+  text-align: start;
+}
+
+.server-permissions-option {
+  cursor: pointer;
+}
+
+.server-permissions-option-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.server-permissions-option:focus-within {
+  outline: 1px solid var(--spw-accent);
+  outline-offset: -1px;
+}
+
+.server-permissions-option-icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.server-permissions-option-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-permission-control="options"]-panel label:hover,
+[data-permission-control="options"]-panel .server-permissions-button:hover {
+  background: var(--spw-raised);
+}
+
+.server-permissions-status {
+  flex: none;
+  min-height: 22px;
+  margin: 0;
+  padding: 3px 12px 5px;
+  color: var(--spw-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.server-permissions-status:empty {
+  min-height: 6px;
+  padding: 0;
+}
+
+.server-permissions-status[data-kind="error"] {
+  color: var(--danger, #df5d5d);
+}
+
+.server-permissions-content {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 0 10px 22px;
+}
+
+.server-permissions-workspace .server-permissions-content {
+  scrollbar-color: color-mix(in srgb, var(--spw-muted) 40%, transparent) transparent;
+  scrollbar-width: thin;
+}
+
+.permission-groups-workspace .server-permissions-content {
+  padding: 2px 8px 22px;
+}
+
+.permission-group-section {
+  margin: 0 0 7px;
+}
+
+.permission-group-section-title {
+  min-height: 30px;
+  margin: 0;
+  padding: 7px 8px 5px;
+  color: var(--spw-muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.permission-group-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.permission-group-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  color: var(--spw-text);
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: start;
+  cursor: pointer;
+}
+
+.permission-group-row:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--spw-raised) 82%, transparent);
+  outline: none;
+}
+
+.permission-group-icon {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  color: var(--spw-muted);
+}
+
+.permission-group-icon img,
+.permission-group-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.permission-group-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.permission-group-badge {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 9px;
+  color: var(--spw-muted);
+  background: var(--spw-raised);
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.permission-group-add,
+.permission-group-editor {
+  color: var(--spw-muted);
+}
+
+.permission-group-add svg,
+.permission-group-editor svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.permission-group-editor {
+  cursor: default;
+}
+
+.permission-group-editor input {
+  min-width: 0;
+  height: 27px;
+  flex: 1;
+  padding: 2px 8px;
+  border: 1px solid var(--spw-accent);
+  border-radius: 7px;
+  color: var(--spw-text);
+  background: var(--spw-surface);
+  outline: none;
+}
+
+.server-permissions-members-button {
+  display: flex;
+  width: calc(100% + 8px);
+  min-height: 36px;
+  align-items: center;
+  gap: 9px;
+  margin: 2px -4px 6px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  color: var(--spw-text);
+  background: transparent;
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.server-permissions-members-button:is(:hover, :focus-visible) {
+  background: var(--spw-raised);
+  outline: none;
+}
+
+.server-permissions-members-button svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.server-permissions-members-button:disabled {
+  color: var(--spw-muted);
+  cursor: default;
+}
+
+.permission-group-member-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.permission-group-member {
+  display: flex;
+  min-width: 0;
+  min-height: 38px;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  color: var(--spw-text);
+  font-size: 13px;
+  cursor: default;
+}
+
+.permission-group-member:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--spw-raised) 82%, transparent);
+  outline: none;
+}
+
+.permission-group-member > svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: currentColor;
+}
+
+.permission-group-member > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.server-permissions-category {
+  margin: 0 0 5px;
+}
+
+.server-permissions-category > summary {
+  list-style: none;
+}
+
+.server-permissions-category > summary::-webkit-details-marker {
+  display: none;
+}
+
+.server-permissions-category > summary::marker {
+  content: "";
+}
+
+.server-permissions-group-icon,
+.server-permissions-expander svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
+.server-permissions-expander {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  place-items: center;
+  color: var(--spw-muted);
+}
+
+.server-permissions-category.level-root > summary {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 4px;
+  color: var(--spw-text);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.server-permissions-category.level-section {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.server-permissions-category.level-section > summary {
+  display: flex;
+  min-height: 27px;
+  align-items: center;
+  gap: 8px;
+  padding: 3px var(--tsv-padding-h-small, 12px) 3px 0;
+  color: color-mix(in srgb, var(--spw-muted) 88%, var(--spw-text));
+  font-size: var(--tsv-font-size-small, 14px);
+  cursor: pointer;
+}
+
+.server-permissions-category-title {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.server-permissions-category-stats {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  color: var(--spw-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.server-permissions-category-stats > [hidden] {
+  display: none;
+}
+
+.ts-permission-entry {
+  display: flex;
+  /* Native bar fallback; the final permission workspace rule tightens it. */
+  min-height: 26px;
+  min-height: var(--spw-permission-row-height, 24px);
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0 var(--tsv-padding-h-small, 12px);
+  border-radius: 0;
+  outline: none;
+}
+
+.ts-permission-entry:is(:hover, :focus-visible, :focus-within) {
+  background: var(--spw-raised);
+}
+
+.ts-permission-entry[data-assigned="true"] .server-permissions-name {
+  color: var(--spw-text);
+}
+
+.server-permissions-type {
+  width: 36px;
+  flex: none;
+  color: color-mix(in srgb, var(--ok, #18b47b) 80%, var(--spw-text));
+  font-size: var(--tsv-font-size-minimal, 11px);
+  font-weight: 400;
+  line-height: var(--tsv-line-height-minimal, 13px);
+  text-align: start;
+  text-transform: lowercase;
+}
+
+.ts-permission-properties {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+}
+
+.server-permissions-type.bool {
+  color: color-mix(in srgb, var(--ok, #18b47b) 78%, var(--spw-text));
+}
+
+.ts-permission-type.bool {
+  color: color-mix(in srgb, var(--ok, #18b47b) 78%, var(--spw-text));
+}
+
+.server-permissions-type.num {
+  color: color-mix(in srgb, var(--tsv-tint, #1588fa) 86%, var(--spw-text));
+}
+
+.ts-permission-type.num {
+  color: color-mix(in srgb, var(--tsv-tint, #1588fa) 86%, var(--spw-text));
+}
+
+.server-permissions-type.pow {
+  color: color-mix(in srgb, var(--tsv-away-color, #ff8b04) 88%, var(--spw-text));
+}
+
+.ts-permission-type.pow {
+  color: color-mix(in srgb, var(--tsv-away-color, #ff8b04) 88%, var(--spw-text));
+}
+
+.server-permissions-type.icon {
+  color: color-mix(in srgb, var(--tsv-error-color, #cc3838) 86%, var(--spw-text));
+}
+
+.ts-permission-type.icon {
+  color: color-mix(in srgb, var(--tsv-error-color, #cc3838) 86%, var(--spw-text));
+}
+
+.server-permissions-type.none {
+  color: color-mix(in srgb, var(--spw-muted) 76%, transparent);
+}
+
+.server-permissions-info {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: var(--tsv-padding-h-small, 12px);
+}
+
+.server-permissions-name,
+.server-permissions-id {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.server-permissions-name {
+  color: var(--tsv-font-subtitle-color, var(--spw-muted));
+  font-size: var(--tsv-font-size-small, 14px);
+  line-height: var(--tsv-line-height-small, 19px);
+}
+
+.server-permissions-id {
+  color: color-mix(in srgb, var(--spw-muted) 78%, transparent);
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.ts-permission-value,
+.server-permissions-value {
+  display: flex;
+  width: 60px;
+  max-width: 60px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.ts-permission-value.integer {
+  max-width: 60px;
+}
+
+.server-permissions-value-input {
+  width: 60px;
+  max-width: 60px;
+  height: var(--tsv-control-element-height, 24px);
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: var(--spw-text);
+  background: transparent;
+  outline: none;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.server-permissions-value-input:is(:hover, :focus) {
+  background: var(--spw-surface);
+}
+
+.server-permissions-value-input:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--spw-accent);
+}
+
+.ts-permission-value > .tsv-action:not(.tsv-icon-loading-instant) {
+  color: var(--spw-text);
+}
+
+.ts-permission-value > .tsv-icon-loading-instant {
+  width: var(--tsv-control-element-height, 24px);
+  height: var(--tsv-control-element-height, 24px);
+  border-radius: 7px;
+}
+
+.ts-permission-value > .tsv-icon-loading-instant img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.server-permissions-flags {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-width: 0;
+  margin-right: var(--tsv-padding-h-small, 12px);
+}
+
+.server-permissions-flag {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin-left: var(--tsv-padding-h-small, 12px);
+  color: var(--tsv-font-subtitle-color, var(--spw-muted));
+  font-size: var(--tsv-font-size-minimal, 11px);
+  white-space: nowrap;
+}
+
+.server-permissions-flag svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  margin-right: var(--tsv-padding-h-minimal, 6px);
+}
+
+.server-permissions-flag.negated {
+  color: var(--tsv-away-color, #ff8b04);
+}
+
+.server-permissions-flag.skipped {
+  color: var(--tsv-online-color, #13f78d);
+}
+
+.ts-permission-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: visibility 0.1s linear, opacity 0.1s ease-out;
+}
+
+.ts-permission-actions .server-permissions-icon-button {
+  width: var(--tsv-control-element-height, 24px);
+  height: var(--tsv-control-element-height, 24px);
+  border-radius: 7px;
+}
+
+.ts-permission-entry:is(:hover, :focus-within) .ts-permission-actions {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ts-permission-actions .server-permissions-icon-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ts-permission-actions [data-permission-action="add"] {
+  color: var(--spw-accent);
+}
+
+.ts-permission-actions .destructive {
+  color: var(--danger, #df5d5d);
+}
+
+.server-permissions-empty {
+  margin: 22px 10px;
+  color: var(--spw-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.server-permissions-notice {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 7px var(--tsv-padding-h-small, 12px);
+  color: var(--spw-muted);
+  font-size: 13px;
+  text-align: start;
+}
+
+.server-permissions-loading.ts-widget.full {
+  display: grid;
+  min-height: 84px;
+  flex: 1;
+  place-items: center;
+  padding: 20px 12px;
+}
+
+.server-permissions-loading svg {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  animation: server-permissions-spin 800ms linear infinite;
+}
+
+.server-permissions-tooltip {
+  position: fixed;
+  z-index: 3000;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 6px 9px;
+  border: 1px solid color-mix(in srgb, var(--spw-muted) 18%, transparent);
+  border-radius: 6px;
+  color: var(--spw-text);
+  background: var(--spw-surface);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 32%);
+  font-size: 11px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+.server-permissions-tooltip[hidden] {
+  display: none;
+}
+
+.server-permissions-notice.error {
+  color: var(--danger, #df5d5d);
+}
+
+.ts-permissions-info.error {
+  color: var(--danger, #df5d5d);
+}
+
+.server-permissions-notice svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+@keyframes server-permissions-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.server-permissions-popup-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 190px;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--site-text, #91a0b8) 20%, transparent);
+  border-radius: 10px;
+  background: var(--tsv-deviant-bg, #1e2538);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 38%);
+}
+
+.server-permissions-popup-menu button {
+  display: flex;
+  width: 100%;
+  min-height: 29px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--site-text-bright, #f4f7fb);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.server-permissions-popup-menu button > svg,
+.server-permissions-popup-menu button > .permission-group-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+.server-permissions-popup-menu button > span:not(.permission-group-icon) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.server-permissions-popup-menu button:is(:hover, :focus-visible) {
+  background: var(--tsv-shaded-bg, #222a3c);
+  outline: none;
+}
+
+.server-permissions-popup-menu button.destructive {
+  color: var(--danger, #df5d5d);
+}
+
+.server-permissions-popup-menu button:disabled {
+  color: var(--site-text, #91a0b8);
+  cursor: default;
+}
+
+.server-permissions-popup-menu.permission-group-confirmation {
+  display: flex;
+  width: min(200px, calc(100vw - 16px));
+  min-width: min(176px, calc(100vw - 16px));
+  max-width: min(200px, calc(100vw - 16px));
+  flex-direction: column;
+  overflow: hidden;
+  padding: 2px 0 0;
+  border-radius: 5px;
+  color: var(--site-text-bright, #f4f7fb);
+  background: var(--ts-context-menu-background, color-mix(in srgb, var(--tsv-deviant-bg, #1e2538) 85%, transparent));
+  backdrop-filter: blur(4px);
+}
+
+.server-permissions-popup-menu.permission-group-confirmation > .permission-group-confirmation-close {
+  min-height: 28px;
+  padding: 2px 9px;
+  border-radius: 5px;
+}
+
+.permission-group-confirmation-title {
+  padding: 8px 18px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+}
+
+.permission-group-confirmation-message {
+  margin: 0;
+  padding: 0 18px 8px;
+  color: var(--site-text, #91a0b8);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.permission-group-confirmation-check {
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 0 18px 8px;
+  color: var(--site-text, #91a0b8);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.permission-group-confirmation-check input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--tsv-tint, #1588fa);
+}
+
+.permission-group-confirmation-actions {
+  width: 100%;
+  padding: 0 12px 8px;
+}
+
+.permission-group-confirmation-actions .server-permissions-button {
+  width: 100%;
+  min-height: 24px;
+  justify-content: center;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 5px;
+}
+
+.permission-group-confirmation-actions .server-permissions-button.destructive {
+  color: #fff;
+  background: linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--tsv-error-color, #cc3838) 50%, transparent) 1%,
+    color-mix(in srgb, var(--tsv-error-color, #cc3838) 30%, transparent) 100%
+  );
+}
+
+.permission-group-confirmation-actions .server-permissions-button.destructive:hover {
+  background: color-mix(in srgb, var(--tsv-error-color, #cc3838) 30%, transparent);
+}
+
+.permission-group-confirmation-actions .server-permissions-button:disabled {
+  color: color-mix(in srgb, var(--site-text, #91a0b8) 70%, transparent);
+  background: color-mix(in srgb, var(--tsv-error-color, #cc3838) 20%, transparent);
+  cursor: default;
+}
+
+.server-permissions-workspace :focus-visible {
+  outline: 2px solid var(--spw-accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 560px) {
+  .server-permissions-header {
+    min-height: 54px;
+    padding-inline: 12px 8px;
+  }
+
+  .server-permissions-scope-tabs,
+  .server-permissions-group-picker,
+  .server-permissions-tools {
+    padding-inline: 8px;
+  }
+
+  .server-permissions-content {
+    padding-inline: 6px;
+  }
+
+  .server-permissions-flag span {
+    display: none;
+  }
+
+  .ts-permission-actions .server-permissions-icon-button {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .server-permissions-workspace *,
+  .server-permissions-workspace *::before,
+  .server-permissions-workspace *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details {
+  --spw-bg: var(--tsv-bg, var(--site-background));
+  --spw-surface: var(--tsv-deviant-bg, var(--site-background));
+  --spw-raised: var(--tsv-shaded-bg, var(--site-background));
+  --spw-hover: var(--tsv-shaded-item-selection, var(--spw-raised));
+  --tsv-bg: var(--site-background);
+  --tsv-shaded-bg: var(--panel);
+  --tsv-deviant-bg: var(--panel-raised);
+  --tsv-contrast-bg: var(--input);
+  --tsv-font-color: var(--site-text-bright);
+  --tsv-font-subtitle-color: var(--site-text);
+  --spw-text: var(--tsv-font-color);
+  --spw-muted: var(--tsv-font-subtitle-color);
+  --spw-accent: var(--tsv-tint, var(--tsv-icon-tint, var(--site-accent)));
+  --tsv-row-height: 28px;
+  --tsv-row-height-large: 44px;
+  --tsv-bar-height: 36px;
+  --tsv-bar-element-height: 26px;
+  --tsv-control-element-height: 22px;
+  --spw-permission-row-height: 24px;
+  --spw-permission-edge-padding: 12px;
+  --spw-permission-direct-leading: 8px;
+  --tsv-padding-v: 8px;
+  --tsv-padding-v-small: 4px;
+  --tsv-padding-v-minimal: 2px;
+  --tsv-padding-h: 20px;
+  --tsv-padding-h-small: 10px;
+  --tsv-padding-h-minimal: 5px;
+  --tsv-icon-size: 22px;
+  --tsv-icon-size-small: 16px;
+  --tsv-font-size: 15px;
+  --tsv-font-size-content: 14px;
+  --tsv-font-size-large: 16px;
+  --tsv-line-height: 19px;
+  --tsv-line-height-content: 18px;
+  --tsv-line-height-large: 19px;
+  --permission-group-cell-size: 28px;
+  --ts-text-input-box-height: 26px;
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  color: var(--spw-text);
+  background: var(--spw-bg);
+  font-size: var(--tsv-font-size);
+  container-type: inline-size;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details.is-loading .server-permissions-content {
+  opacity: 0.78;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details button,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details summary {
+  border: 0;
+  color: inherit;
+  font: inherit;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details button {
+  cursor: pointer;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-sticky-bar {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  flex: none;
+  padding:
+    var(--tsv-padding-v, 8px)
+    var(--tsv-padding-h-small, 10px)
+    0;
+  border: 0;
+  background: var(--spw-bg);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-bar-background {
+  border-bottom: var(--tsv-separation-border);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  transition: opacity 1s;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-bar-background::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--tsv-contrast-bg);
+  content: "";
+  opacity: 0.15;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-bar-background.ts-scrolled-to-top {
+  border-bottom: 0;
+  backdrop-filter: none;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-bar-background.ts-scrolled-to-top::before {
+  background: none;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .tsv-navigation-bar {
+  display: flex;
+  min-width: 0;
+  min-height: var(--tsv-bar-element-height, 26px);
+  align-items: stretch;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 0 auto;
+  padding:
+    calc(var(--tsv-padding-v, 8px) - var(--tsv-padding-v-small, 4px))
+    0
+    var(--tsv-padding-v, 8px);
+  border: 0;
+  border-radius: var(--tsv-border-radius, 5px);
+  color: var(--tsv-tint2, var(--spw-text));
+  background: var(--spw-bg);
+  --ts-select-bg: var(--spw-raised);
+  --ts-checkbox-bg-color: var(--spw-raised);
+  pointer-events: all;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .tsv-navigation-bar > .tsv-bar-item {
+  padding-top: var(--tsv-padding-v-small, 4px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details
+  .tsv-navigation-bar
+  > .tsv-bar-item:not(:last-child) {
+  padding-right: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .tsv-navigation-bar > .tsv-flex-grow {
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details
+  .tsv-navigation-bar
+  > .tsv-bar-item:has(> .server-permissions-navigation-title) {
+  display: flex;
+  min-width: 0;
+  flex: 0 1 auto;
+  align-items: center;
+  overflow: visible;
+  padding: var(--tsv-padding-v-small, 4px) 0 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="back"] {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0 0 10px;
+  border-radius: var(--tsv-border-radius, 5px);
+  color: var(--tsv-font-subtitle-color, var(--spw-muted));
+  background: transparent;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="back"][hidden] {
+  display: none;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="back"]:is(:hover, :focus-visible) {
+  color: var(--tsv-icon-tint2, var(--spw-text));
+  background: var(--spw-raised);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-navigation-title {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  height: 28px;
+  min-width: 0;
+  min-height: 28px;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-sizing: border-box;
+  color: var(--spw-text);
+  font-size: var(--tsv-font-size, 15px);
+  line-height: var(--tsv-line-height, 19px);
+  white-space: nowrap;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-navigation-title > svg {
+  width: var(--tsv-icon-size, 22px);
+  height: var(--tsv-icon-size, 22px);
+  flex: none;
+  margin-right: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-target-name {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--spw-text);
+  font: inherit;
+  font-size: var(--tsv-font-size, 15px);
+  font-weight: 450;
+  line-height: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="loading"] {
+  width: var(--tsv-bar-element-height, 26px);
+  height: var(--tsv-icon-size-small, 16px);
+  min-height: var(--tsv-bar-element-height, 26px);
+  flex: 0 0 var(--tsv-bar-element-height, 26px);
+  justify-self: center;
+  margin: auto var(--tsv-padding-h-small, 12px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="loading"][hidden] {
+  display: none;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] {
+  display: flex;
+  width: 222.4px;
+  height: 30px;
+  min-width: 0;
+  max-width: calc(100% - 42px);
+  flex: 0 1 222.4px;
+  align-items: center;
+  padding: 4px 0 0;
+  color: var(--tsv-font-color, var(--spw-text));
+  --ts-text-input-box-height: 26px;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"][hidden],
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="options"][hidden] {
+  display: none;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-text-input-box,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-text-input-box-inner,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-input-wrapper {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-text-input-box {
+  width: 100%;
+  max-width: 100%;
+  flex: 0 1 100%;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-text-input-box-inner,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-input-wrapper {
+  width: 100%;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-text-input-box-inner.hideDisclosure > .ts-text-input-box-accept,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-text-input-box-inner.hideDelete > .ts-text-input-box-delete,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-text-input-box-inner.hideReveal > .ts-text-input-box-reveal {
+  display: none;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-text-input-box-inner,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-input-wrapper {
+  position: relative;
+  height: var(--ts-text-input-box-height);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-input-addon {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tsv-font-subtitle-color, var(--spw-muted));
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-input-addon.addon-left {
+  left: calc(var(--tsv-padding-h-minimal, 6px) / 2);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-input-addon svg {
+  width: var(--tsv-icon-size-small, 18px);
+  height: var(--tsv-icon-size-small, 18px);
+  margin: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--ts-text-input-box-height);
+  min-height: var(--ts-text-input-box-height);
+  margin: 0;
+  padding: 0 5px;
+  border: 1.5px solid transparent;
+  border-radius: var(--tsv-border-radius, 5px);
+  outline: 0;
+  color: var(--tsv-font-color, var(--spw-text));
+  background: var(--tsv-shaded-bg, var(--spw-raised));
+  font: inherit;
+  font-size: var(--tsv-font-size-content, 15px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-input.has-addon-left {
+  padding-left: calc(var(--tsv-icon-size, 22px) + var(--tsv-padding-h-minimal, 5px));
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-input:is(:hover, :focus) {
+  border-color: var(--tsv-tint, var(--spw-accent));
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="search"] .ts-input::placeholder {
+  color: var(--tsv-font-subtitle-color, var(--spw-muted));
+  opacity: 0.5;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="options"] {
+  display: flex;
+  width: 42px;
+  height: 30px;
+  min-height: 30px;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  padding: 4px 10px 0;
+  border-radius: var(--tsv-border-radius, 5px);
+  color: var(--tsv-font-subtitle-color, var(--spw-muted));
+  background: transparent;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="options"]:is(:hover, :focus-visible, .active, .is-active) {
+  color: var(--tsv-font-color, var(--spw-text));
+  background: var(--tsv-shaded-bg, var(--spw-raised));
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details [data-permission-control="options"] > svg {
+  width: var(--tsv-icon-size, 22px);
+  height: var(--tsv-icon-size, 22px);
+  margin: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details > .server-permissions-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details > .server-permissions-status:empty {
+  padding: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details > .server-permissions-status[data-kind="error"] {
+  color: var(--tsv-error-color, var(--danger));
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-content {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding:
+    var(--tsv-padding-v, 8px)
+    var(--tsv-padding-v-minimal, 2px)
+    var(--tsv-padding-v, 8px)
+    var(--tsv-padding-h-small, 10px);
+  scrollbar-gutter: stable;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-widget-container,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .tsv-readability {
+  width: 100%;
+  max-width: var(--tsv-readability-width, 640px);
+  min-width: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-widget-wrapper {
+  width: 100%;
+  margin: 12px 0 0;
+  padding:
+    var(--tsv-padding-v, 8px)
+    0
+    var(--tsv-padding-v, 8px)
+    var(--tsv-padding-h, 20px);
+  border-radius: 0;
+  background-color: var(--tsv-contrast-bg, var(--spw-raised));
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details.ts-permission-details .ts-widget-wrapper,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-details .ts-widget-wrapper {
+  padding-right: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-widget-wrapper .ts-card {
+  margin-right: 0;
+  padding-right: var(--tsv-padding-h-small, 10px);
+  border-right: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-widget-section-header {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  margin:
+    var(--tsv-padding-v-small, 4px)
+    var(--tsv-padding-h-small, 10px)
+    var(--tsv-padding-v-small, 4px)
+    0;
+  z-index: 10;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-widget-section-header .title {
+  position: static;
+  display: block;
+  margin: 0 0 var(--tsv-padding-v-large, 16px);
+  padding: 0;
+  color: var(--spw-text);
+  font-size: var(--tsv-font-size, 15px);
+  font-weight: var(--tsv-font-weight-semibold, 600);
+  line-height: var(--tsv-line-height, 19px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-root-group {
+  width: 100%;
+  padding: 0 var(--spw-permission-edge-padding, 12px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-inspector {
+  position: relative;
+  min-width: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-inspector.indentation-1 {
+  padding-left: calc(var(--tsv-padding-h-small, 12px) * 1);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-inspector.indentation-2 {
+  padding-left: calc(var(--tsv-padding-h-small, 12px) * 2);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-inspector.indentation-3 {
+  padding-left: calc(var(--tsv-padding-h-small, 12px) * 3);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-inspector.indentation-4 {
+  padding-left: calc(var(--tsv-padding-h-small, 12px) * 4);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-child-permissions .ts-permission-entries {
+  position: relative;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-child-permissions .ts-permission-entries::before {
+  position: absolute;
+  top: var(--tsv-padding-v-minimal, 2px);
+  bottom: var(--tsv-padding-v-minimal, 2px);
+  left: var(--tsv-padding-v, 8px);
+  display: block;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--spw-bg);
+  content: "";
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header {
+  display: flex;
+  min-height: var(--tsv-row-height, 26px);
+  align-items: center;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header .ts-expander {
+  margin-right: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header:hover .ts-expander-chevron {
+  --tsv-icon-base: var(--tsv-icon-tint2);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-group-icon {
+  width: var(--tsv-icon-size, 24px);
+  height: var(--tsv-icon-size, 24px);
+  flex: none;
+  align-self: center;
+  margin-right: var(--tsv-padding-h-small, 12px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-group-header-title {
+  min-width: 0;
+  flex-grow: 1;
+  overflow: hidden;
+  color: var(--spw-muted);
+  font-size: var(--tsv-font-size, 16px);
+  line-height: var(--tsv-line-height, 19px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-expander {
+  position: relative;
+  display: flex;
+  min-height: var(--tsv-icon-size-small, 18px);
+  align-items: center;
+  justify-content: space-between;
+  margin:
+    var(--tsv-padding-v-small, 4px)
+    var(--tsv-padding-h, 24px);
+  padding-right: var(--tsv-icon-size, 24px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-expander > span,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-expander > .label {
+  min-width: 0;
+  color: var(--spw-muted);
+  font-size: var(--tsv-font-size-small, 14px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-expander > .label {
+  display: flex;
+  align-items: center;
+  gap: var(--tsv-padding-h-minimal, 6px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-expander-chevron {
+  position: absolute;
+  right: 0;
+  width: var(--tsv-icon-size-small, 18px);
+  height: var(--tsv-icon-size-small, 18px);
+  margin-top: -1px;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-expander:not(.disabled):not(.collapsed):not(:hover) .ts-expander-chevron {
+  --tsv-icon-base: var(--spw-muted);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-expander:not(.disabled):hover .ts-expander-chevron {
+  --tsv-icon-base: var(--tsv-icon-tint2, var(--tsv-tint));
+  cursor: pointer;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-expander.collapsed .ts-expander-chevron {
+  --tsv-icon-base: var(--tsv-tint);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header-expander {
+  min-width: 0;
+  margin: 0 var(--tsv-padding-h-small, 12px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header-expander .label {
+  min-width: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header-expander .label div {
+  min-width: 0;
+  overflow: hidden;
+  padding:
+    var(--tsv-padding-h-minimal, 6px)
+    var(--tsv-padding-h-small, 12px);
+  border-radius: var(--tsv-border-radius, 4px);
+  color: var(--spw-muted);
+  background: var(--tsv-contrast-bg, var(--spw-raised));
+  direction: rtl;
+  font-size: var(--tsv-font-size-minimal, 13px);
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header-expander .label div > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header-expander .label div > span:first-child:not(:last-child) {
+  padding-right: var(--tsv-padding-h-minimal, 6px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header-expander .label:has(> div + div) {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  flex-direction: row-reverse;
+  padding:
+    var(--tsv-padding-h-minimal, 6px)
+    var(--tsv-padding-h-small, 12px);
+  overflow: hidden;
+  border-radius: var(--tsv-border-radius, 4px);
+  background: var(--tsv-contrast-bg, var(--spw-raised));
+  direction: rtl;
+  font-size: var(--tsv-font-size-minimal, 13px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header-expander .label:has(> div + div) > div {
+  display: inline;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  text-overflow: ellipsis;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header-expander .label:has(> div + div) > div:first-child {
+  padding-right: var(--tsv-padding-h-minimal, 6px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header-expander .ts-expander-chevron {
+  --tsv-icon-base: var(--tsv-icon-tint2);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-entry {
+  align-items: normal;
+}
+
+.ts-permissions-root-group .ts-child-permissions.indentation-0 > .ts-permission-entries > .ts-permission-entry {
+  padding-left: var(--tsv-padding-h, 20px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-entry,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-entry {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: var(--spw-permission-row-height, 24px);
+  height: var(--spw-permission-row-height, 24px);
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  outline: none;
+  color: var(--spw-muted);
+  background: transparent;
+  font-size: var(--tsv-font-size-small, 14px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-entry {
+  min-height: var(--spw-permission-row-height, 24px);
+  padding-right: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-inspector.indentation-0:not(.ts-child-permissions) > .ts-permission-entries > .ts-permission-entry {
+  padding-left: var(--spw-permission-direct-leading, 8px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-root-group .ts-child-permissions.indentation-0 > .ts-permission-entries > .ts-permission-entry {
+  padding-left: var(--spw-permission-direct-leading, 8px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-entry:not(:has(> .tsv-item-highlight))::before {
+  position: absolute;
+  inset:
+    var(--tsv-padding-v-minimal, 2px)
+    0
+    var(--tsv-padding-v-minimal, 2px)
+    0;
+  display: none;
+  border-radius: var(--tsv-border-radius, 5px);
+  background: var(--spw-hover);
+  content: "";
+  pointer-events: none;
+  z-index: -1;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-entry:not(:has(> .tsv-item-highlight)):is(:hover, :focus-visible, :focus-within)::before {
+  display: block;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-entry:is(:hover, :focus-visible, :focus-within),
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-entry:is(:hover, :focus-visible, :focus-within) {
+  background: transparent;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-entry > .tsv-item-highlight {
+  position: absolute;
+  inset:
+    var(--tsv-padding-v-minimal, 2px)
+    0
+    var(--tsv-padding-v-minimal, 2px)
+    0;
+  display: none;
+  border-radius: var(--tsv-border-radius, 5px);
+  background: var(--spw-hover);
+  pointer-events: none;
+  z-index: -1;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-entry:is(:hover, :focus-visible, :focus-within) > .tsv-item-highlight {
+  display: block;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-entry[data-assigned="true"],
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-entry[data-assigned="true"],
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-granted {
+  color: var(--spw-text);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-properties {
+  display: flex;
+  width: 36px;
+  min-width: 36px;
+  flex: 0 0 36px;
+  align-items: center;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-type,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-type {
+  overflow: hidden;
+  color: var(--spw-text);
+  font-size: var(--tsv-font-size-minimal, 13px);
+  font-weight: 450;
+  line-height: 18px;
+  text-align: start;
+  text-overflow: ellipsis;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-type {
+  width: auto;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-type.bool {
+  color: var(--tsv-online-color);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-type.num {
+  color: var(--tsv-tint);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-type.pow {
+  color: var(--tsv-away-color);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-type.icon {
+  color: var(--tsv-error-color);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-type.bool {
+  color: var(--tsv-online-color);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-type.num {
+  color: var(--tsv-tint);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-type.pow {
+  color: var(--tsv-away-color);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-type.icon {
+  color: var(--tsv-error-color);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-type.none {
+  color: var(--spw-muted);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-info {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 0;
+  padding-right: var(--tsv-padding-h-small, 12px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-value {
+  display: flex;
+  width: auto;
+  min-width: 0;
+  max-width: 60px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding-right: var(--tsv-padding-h-small, 12px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-value.integer {
+  min-width: 60px;
+  max-width: 60px;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-value {
+  display: flex;
+  width: auto;
+  min-width: 0;
+  max-width: 60px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding-right: var(--tsv-padding-h-small, 12px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-value-input {
+  width: 60px;
+  max-width: 60px;
+  height: var(--tsv-control-element-height, 22px);
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tsv-border-radius, 5px);
+  outline: 0;
+  color: var(--spw-text);
+  background: transparent;
+  font-size: var(--tsv-font-size-small, 14px);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-value-input:is(:hover, :focus) {
+  background: var(--spw-bg);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-value-input:focus-visible {
+  box-shadow: inset 0 0 0 var(--tsv-separation-border-width, 1px) var(--spw-accent);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-value > .tsv-action:not(.tsv-icon-loading-instant),
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-value > .tsv-icon-loading-instant {
+  width: var(--tsv-control-element-height, 22px);
+  height: var(--tsv-control-element-height, 22px);
+  min-height: var(--tsv-control-element-height, 22px);
+  padding: 0;
+  border-radius: var(--tsv-border-radius, 5px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-value > .tsv-icon-loading-instant img {
+  display: block;
+  width: var(--tsv-icon-size-small, 18px);
+  height: var(--tsv-icon-size-small, 18px);
+  object-fit: contain;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-flags {
+  display: flex;
+  min-width: 0;
+  flex: none;
+  align-items: center;
+  margin-right: var(--tsv-padding-h-small, 12px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-flag {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  margin-left: var(--tsv-padding-h-small, 12px);
+  color: var(--spw-muted);
+  font-size: var(--tsv-font-size-minimal, 13px);
+  white-space: nowrap;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-flag svg {
+  width: var(--tsv-icon-size-small, 18px);
+  height: var(--tsv-icon-size-small, 18px);
+  flex: none;
+  margin-right: var(--tsv-padding-h-minimal, 6px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-flag > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-flag.negated {
+  color: var(--tsv-away-color);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-flag.skipped {
+  color: var(--tsv-online-color);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    visibility 0.1s linear,
+    opacity 0.1s ease-out;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-entry:is(:hover, :focus-within) .ts-permission-actions,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-actions:is(:focus-within) {
+  opacity: 1;
+  visibility: visible;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-actions .server-permissions-icon-button {
+  width: var(--tsv-control-element-height, 22px);
+  height: var(--tsv-control-element-height, 22px);
+  min-height: var(--tsv-control-element-height, 22px);
+  padding: 0;
+  border-radius: var(--tsv-border-radius, 5px);
+  color: var(--spw-muted);
+  background: transparent;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-actions .server-permissions-icon-button:is(:hover, :focus-visible) {
+  color: var(--spw-text);
+  background: var(--spw-raised);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-actions .server-permissions-icon-button svg {
+  width: var(--tsv-icon-size-small, 18px);
+  height: var(--tsv-icon-size-small, 18px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-actions [data-permission-action="add"] {
+  color: var(--spw-accent);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permission-actions .destructive {
+  color: var(--tsv-error-color, var(--danger));
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-empty {
+  margin: var(--tsv-padding-v, 8px) 0;
+  color: var(--spw-muted);
+  font-size: var(--tsv-font-size-small, 14px);
+  text-align: start;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-notice,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-info.error {
+  display: flex;
+  min-height: var(--tsv-control-element-height, 24px);
+  align-items: center;
+  gap: var(--tsv-padding-h-small, 12px);
+  margin: 0;
+  padding: var(--tsv-padding-v, 8px) var(--tsv-padding-h-small, 12px);
+  color: var(--spw-muted);
+  font-size: var(--tsv-font-size-small, 14px);
+  text-align: start;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-info.error,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-notice.error {
+  color: var(--tsv-error-color, var(--danger));
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-notice svg {
+  width: var(--tsv-icon-size-large, 36px);
+  height: var(--tsv-icon-size-large, 36px);
+  flex: none;
+  margin: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-loading.ts-widget.full {
+  display: grid;
+  min-height: calc(var(--tsv-icon-size-xlarge, 60px) + 2 * var(--tsv-padding-v, 8px));
+  flex: 1;
+  place-items: center;
+  padding: var(--tsv-padding-v, 8px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-loading svg {
+  width: var(--tsv-icon-size-xlarge, 60px);
+  height: var(--tsv-icon-size-xlarge, 60px);
+  flex: none;
+  animation: server-permissions-spin 800ms linear infinite;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-tooltip {
+  color: var(--spw-text);
+  border: var(--tsv-separation-border-width, 1px) solid var(--tsv-separation-border-color, var(--spw-raised));
+  border-radius: var(--tsv-border-radius, 5px);
+  background: var(--spw-surface);
+  box-shadow: 1px 1px 2px 0 rgb(0 0 0 / 20%);
+  font-size: var(--tsv-font-size-minimal, 13px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu {
+  position: fixed;
+  z-index: 1000000;
+  min-width: 170px;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 0;
+  overflow: hidden;
+  border: var(--tsv-context-menu-border, var(--tsv-separation-border));
+  border-radius: var(--tsv-border-radius, 5px);
+  color: var(--spw-text);
+  background-color: var(--ts-context-menu-background, var(--spw-surface));
+  backdrop-filter: blur(4px);
+  box-shadow: 1px 1px 2px 0 rgb(0 0 0 / 20%);
+  font-size: var(--tsv-font-size-content, 15px);
+  contain: layout style;
+  --tsv-disabled-color: var(--tsv-context-menu-disabled-color);
+  --tsv-item-selection: var(--tsv-context-menu-item-selection, var(--spw-raised));
+  --tsv-icon-base: var(--ts-context-menu-font-color, var(--spw-text));
+  --tsv-icon-tint: var(--ts-context-menu-icon-tint-color, var(--spw-accent));
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu > .tsv-item {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--permission-group-cell-size, 28px);
+  min-height: var(--permission-group-cell-size, 28px);
+  margin: 0;
+  padding: 0 var(--tsv-padding-h-minimal, 5px);
+  color: var(--spw-text);
+  font: inherit;
+  font-size: var(--tsv-font-size-content, 15px);
+  list-style: none;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu > .tsv-item > .tsv-item-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  border-radius: var(--tsv-border-radius, 5px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu > .tsv-item > .tsv-item-container > .tsv-item-content {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu > .tsv-item .icon-container {
+  display: flex;
+  width: var(--tsv-icon-size, 24px);
+  height: var(--tsv-icon-size, 24px);
+  flex: 0 0 var(--tsv-icon-size, 24px);
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--tsv-padding-h-small, 12px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu > .tsv-item .icon-container > svg,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu > .tsv-item .icon-container > img {
+  width: var(--tsv-icon-size, 24px);
+  height: var(--tsv-icon-size, 24px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu > .tsv-item .tsv-item-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu > .tsv-item > .tsv-item-highlight {
+  position: absolute;
+  inset: 0 var(--tsv-padding-h-minimal, 5px);
+  display: none;
+  border-radius: var(--tsv-border-radius, 5px);
+  background: var(--tsv-context-menu-item-selection, var(--spw-hover));
+  pointer-events: none;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu > .tsv-item:is(:hover, :focus-visible, :focus-within) > .tsv-item-highlight {
+  display: block;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu > .tsv-item.destructive {
+  color: var(--tsv-context-menu-error-color, var(--tsv-error-color));
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu > .tsv-item[aria-disabled="true"] {
+  color: var(--tsv-context-menu-disabled-color, var(--tsv-disabled-color));
+  cursor: default;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu button {
+  display: flex;
+  width: 100%;
+  min-height: var(--tsv-row-height, 26px);
+  align-items: center;
+  gap: 0;
+  padding:
+    var(--tsv-padding-v-minimal, 2px)
+    calc(var(--tsv-padding-h-small, 12px) - 3px);
+  border: 0;
+  border-radius: var(--tsv-border-radius, 5px);
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: var(--tsv-font-size-content, 15px);
+  text-align: start;
+  cursor: pointer;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu button:is(:hover, :focus-visible, :focus-within, .active, .is-active) {
+  color: var(--tsv-font-color, var(--spw-text));
+  background: var(--tsv-context-menu-item-selection, var(--spw-hover));
+  outline: none;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu button > svg,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu button > .permission-group-icon {
+  width: var(--tsv-icon-size, 24px);
+  height: var(--tsv-icon-size, 24px);
+  flex: 0 0 var(--tsv-icon-size, 24px);
+  margin-right: var(--tsv-padding-h-small, 12px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu button > span:not(.permission-group-icon) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu button.destructive {
+  color: var(--tsv-context-menu-error-color, var(--tsv-error-color));
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu button.destructive svg {
+  --tsv-icon-base: currentColor;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu button:disabled {
+  color: var(--tsv-context-menu-disabled-color, var(--tsv-disabled-color));
+  cursor: default;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu.permission-group-confirmation {
+  display: flex;
+  width: min(200px, calc(100vw - 16px));
+  min-width: min(176px, calc(100vw - 16px));
+  max-width: min(200px, calc(100vw - 16px));
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+:root[data-display-size="small"] .ts-permission-details {
+  --permission-group-cell-size: 26px;
+}
+
+:root[data-display-size="large"] .ts-permission-details {
+  --permission-group-cell-size: 30px;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-popup-menu.permission-group-confirmation > .permission-group-confirmation-close {
+  min-height: var(--tsv-row-height, 26px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .permission-group-confirmation-title {
+  padding:
+    var(--tsv-padding-v, 8px)
+    var(--tsv-padding-h-small, 12px);
+  color: inherit;
+  font-size: var(--tsv-font-size-small, 14px);
+  font-weight: 500;
+  line-height: var(--tsv-line-height-small, 18px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .permission-group-confirmation-message {
+  margin: 0;
+  padding: 0 var(--tsv-padding-h-small, 12px) var(--tsv-padding-v, 8px);
+  color: var(--spw-muted);
+  font: inherit;
+  font-size: var(--tsv-font-size-small, 14px);
+  line-height: var(--tsv-line-height-small, 18px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .permission-group-confirmation-check {
+  padding: 0 var(--tsv-padding-h-small, 12px) var(--tsv-padding-v, 8px);
+  color: var(--spw-muted);
+  font-size: var(--tsv-font-size-small, 14px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .permission-group-confirmation-check input {
+  width: var(--tsv-icon-size-small, 18px);
+  height: var(--tsv-icon-size-small, 18px);
+  accent-color: var(--spw-accent);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .permission-group-confirmation-actions {
+  width: 100%;
+  padding: 0 var(--tsv-padding-h-small, 12px) var(--tsv-padding-v, 8px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .permission-group-confirmation-actions .server-permissions-button {
+  min-height: var(--tsv-control-element-height, 24px);
+  justify-content: center;
+  padding-inline: var(--tsv-padding-h, 24px);
+  border-radius: var(--tsv-border-radius, 5px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details :focus-visible {
+  outline: var(--tsv-border-width, 2px) solid var(--spw-accent);
+  outline-offset: 1px;
+}
+
+:is(.tsv-view-size-category-h-compressed, .tsv-window-no-sidebar) :is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .tsv-clearance,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details:is(.tsv-view-size-category-h-compressed, .tsv-window-no-sidebar) .tsv-clearance {
+  padding:
+    var(--tsv-padding-v, 8px)
+    var(--tsv-padding-v-minimal, 2px)
+    var(--tsv-padding-v, 8px)
+    var(--tsv-padding-h-small, 10px);
+}
+
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details:is(.tsv-view-size-category-h-compressed, .tsv-window-no-sidebar) {
+  --tsv-control-element-height: 20px;
+  --spw-permission-row-height: 20px;
+}
+
+:is(.tsv-view-size-category-h-compressed, .tsv-window-no-sidebar) :is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-widget-section-header,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details:is(.tsv-view-size-category-h-compressed, .tsv-window-no-sidebar) .ts-widget-section-header {
+  padding-right: 0;
+  padding-left: 0;
+}
+
+:is(.tsv-view-size-category-h-compressed, .tsv-window-no-sidebar) :is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header-expander,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details:is(.tsv-view-size-category-h-compressed, .tsv-window-no-sidebar) .ts-permissions-group-header-expander {
+  margin: 0 0 0 var(--tsv-padding-h-minimal, 6px);
+}
+
+:is(.tsv-view-size-category-h-compressed, .tsv-window-no-sidebar) :is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header-expander .label div,
+:is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details:is(.tsv-view-size-category-h-compressed, .tsv-window-no-sidebar) .ts-permissions-group-header-expander .label div {
+  padding:
+    var(--tsv-padding-h-minimal, 6px)
+    var(--tsv-padding-h-minimal, 6px);
+  font-size: var(--tsv-font-size-minimal, 13px);
+}
+
+@container (max-width: 360px) {
+  :is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-content {
+    padding:
+      var(--tsv-padding-v, 8px)
+      var(--tsv-padding-v-minimal, 2px)
+      var(--tsv-padding-v, 8px)
+      var(--tsv-padding-h-small, 10px);
+  }
+
+  :is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header-expander {
+    margin: 0 0 0 var(--tsv-padding-h-minimal, 6px);
+  }
+
+  :is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-permissions-group-header-expander .label div {
+    padding:
+      var(--tsv-padding-h-minimal, 6px)
+      var(--tsv-padding-h-minimal, 6px);
+    font-size: var(--tsv-font-size-minimal, 13px);
+  }
+}
+
+@media (max-width: 768px) {
+  :is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  :is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .ts-sticky-bar {
+    padding:
+      var(--tsv-padding-v, 8px)
+      var(--tsv-padding-h-small, 12px)
+      0;
+  }
+
+  :is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details .server-permissions-content {
+    padding:
+      var(--tsv-padding-v, 8px)
+      var(--tsv-padding-v-minimal, 2px)
+      var(--tsv-padding-v, 8px)
+      var(--tsv-padding-h-small, 10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details *,
+  :is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details *::before,
+  :is(#permissions-workspace, #server-permissions-workspace) > .ts-permission-details *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/*
+ * Native PermissionGroups renders every group through the reusable
+ * ts-list-simple-cell component. These selectors intentionally mirror that
+ * component's DOM and the measured widths at the reference viewport:
+ * body 295px, card 275px, cell 235px, row content 195px, icon gutter 32px.
+ */
+:is(#permissions-workspace, #server-permissions-workspace)
+  > .permission-groups-workspace[data-view="overview"] .server-permissions-content {
+  box-sizing: border-box;
+  padding:
+    var(--tsv-padding-v, 8px)
+    var(--tsv-padding-h-small, 10px);
+  scrollbar-gutter: auto;
+}
+
+.permission-groups-workspace[data-view="overview"] > .server-permissions-header {
+  box-sizing: border-box;
+  width: auto;
+  height: 44px;
+  min-height: 44px;
+  margin: 0 10px;
+  padding: 0 2px;
+}
+
+.permission-groups-workspace[data-view="overview"] .server-permissions-content > .tsv-widget-container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace)
+  > .permission-groups-workspace[data-view="overview"]
+  .permission-group-section.ts-widget-wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  margin: 12px 0 0;
+  padding: 12px 20px 8px;
+  border: 0;
+  border-radius: var(--tsv-border-radius-large, 8px);
+  background: var(--tsv-contrast-bg, var(--spw-raised));
+}
+
+:is(#permissions-workspace, #server-permissions-workspace)
+  > .permission-groups-workspace[data-view="overview"]
+  .permission-group-section > .ts-widget-section-header {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  height: 35px;
+  min-height: 35px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-section-title {
+  display: inline-block;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--spw-text);
+  font-family: var(--tsv-font-family, inherit);
+  font-size: var(--tsv-font-size, 13px);
+  font-weight: var(--tsv-font-weight-semibold, 600);
+  line-height: var(--tsv-line-height, 19px);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace)
+  > .permission-groups-workspace[data-view="overview"]
+  .permission-group-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 4px 0 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-list {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  list-style: none;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-list.ts-list-root,
+.permission-groups-workspace[data-view="overview"] .permission-group-list .ts-list-scroller {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-list .ts-list-scroller {
+  position: relative;
+  width: 100%;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-list .vue-recycle-scroller__item-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-list .vue-recycle-scroller__item-view {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: 100%;
+  height: var(--permission-group-cell-size, 28px);
+  overflow: hidden;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-list .vue-recycle-scroller__slot {
+  position: relative;
+  width: 100%;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-row.tsv-item {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--permission-group-cell-size, 28px);
+  min-height: var(--permission-group-cell-size, 28px);
+  margin: 0;
+  padding: 0 var(--tsv-padding-h, 20px);
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--spw-text);
+  font-family: var(--tsv-font-family, inherit);
+  font-size: var(--tsv-font-size-small, 13px);
+  font-weight: var(--tsv-font-weight, 400);
+  line-height: var(--tsv-line-height-small, 18px);
+  text-align: start;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-row > .tsv-item-container {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--permission-group-cell-size, 28px);
+  min-height: var(--permission-group-cell-size, 28px);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--tsv-border-radius, 5px);
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-row > .tsv-item-container > .tsv-item-content {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--permission-group-cell-size, 28px);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-row .icon-container.permission-group-icon {
+  display: flex;
+  box-sizing: border-box;
+  width: var(--tsv-icon-size, 22px);
+  height: var(--tsv-icon-size, 22px);
+  flex: 0 0 var(--tsv-icon-size, 22px);
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  color: var(--spw-muted);
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-row .client-group-icon {
+  display: block;
+  width: auto;
+  min-width: auto;
+  max-width: var(--tsv-icon-size, 22px);
+  height: auto;
+  min-height: auto;
+  max-height: var(--tsv-icon-size, 22px);
+  object-fit: contain;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-row .tsv-item-text {
+  display: flex;
+  min-width: 0;
+  height: 18px;
+  flex: 1 1 auto;
+  align-items: center;
+  margin: 0 0 0 var(--tsv-padding-h-small, 10px);
+  padding: 0;
+  overflow: hidden;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-row .tsv-text-truncate,
+.permission-groups-workspace[data-view="overview"] .permission-group-row .permission-group-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-row .permission-group-badge.tsv-item-badge-count {
+  display: inline-flex;
+  height: auto;
+  flex: 0 0 auto;
+  align-items: center;
+  margin: 0 var(--tsv-padding-h-minimal, 5px);
+  overflow: hidden;
+  border-radius: 10px;
+  padding: 0 var(--tsv-padding-h-minimal, 5px);
+  background: var(--tsv-tint, var(--spw-accent));
+  color: var(--tsv-contrast-bg, var(--spw-bg));
+  font-size: var(--tsv-font-size-minimal, 11px);
+  font-weight: bolder;
+  line-height: var(--tsv-line-height-small, 18px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-row > .tsv-item-highlight {
+  position: absolute;
+  top: 0;
+  right: var(--tsv-padding-h, 20px);
+  bottom: 0;
+  left: var(--tsv-padding-h, 20px);
+  display: none;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-row:is(:hover, :focus-visible)
+  > .tsv-item-highlight {
+  display: block;
+  background: var(--tsv-item-highlight, color-mix(in srgb, var(--spw-raised) 82%, transparent));
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-row.tsv-item-action {
+  color: var(--spw-muted);
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-row.permission-group-add svg {
+  width: var(--tsv-icon-size, 22px);
+  height: var(--tsv-icon-size, 22px);
+  fill: currentColor;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-editor > .tsv-item-container {
+  width: 100%;
+  margin: 0;
+  background: var(--tsv-contrast-bg, var(--spw-raised));
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-editor .ts-text-input-box {
+  min-width: 0;
+  flex: 1 1 auto;
+  margin: 0 0 0 var(--tsv-padding-h-small, 10px);
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-editor .ts-text-input-box-inner,
+.permission-groups-workspace[data-view="overview"] .permission-group-editor .ts-input-wrapper {
+  min-width: 0;
+  width: 100%;
+  height: 24px;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-editor-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  flex: 1 1 auto;
+  margin: 0;
+  border: var(--tsv-border-width, 2px) solid var(--spw-accent);
+  border-radius: var(--tsv-border-radius, 5px);
+  outline: 0;
+  padding: 0 6px;
+  background: var(--tsv-bg, var(--spw-bg));
+  color: var(--spw-text);
+  font: inherit;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-custom-section {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  border-radius: 15px;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-custom-section > .ts-widget-section-header {
+  min-height: 23px;
+  margin: 0;
+}
+
+.permission-groups-workspace[data-view="overview"] .ts-widget-section-header .title {
+  position: relative;
+  z-index: 0;
+}
+
+.permission-groups-workspace[data-view="overview"] .ts-widget-section-header .title::before,
+.permission-groups-workspace[data-view="overview"] .ts-widget-section-header .title::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: var(--tsv-border-radius, 5px);
+  content: "";
+  inset: 0;
+}
+
+.permission-groups-workspace[data-view="overview"] .ts-widget-section-header .title::before {
+  background: var(--tsv-contrast-bg, var(--spw-raised));
+}
+
+.permission-groups-workspace[data-view="overview"] .ts-widget-section-header .title::after {
+  inset:
+    var(--tsv-separation-border-strong-width, 1px)
+    var(--tsv-separation-border-strong-width, 1px)
+    var(--tsv-separation-border-strong-width, 1px)
+    var(--tsv-padding-h-small, 10px);
+  background: var(--tsv-shaded-bg, var(--spw-raised));
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-custom-section .ts-option-row {
+  display: flex;
+  width: calc(100% - 20px);
+  height: 26px;
+  align-items: center;
+  margin: 0 0 3px;
+  gap: 0;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-custom-section .ts-item-selector {
+  display: flex;
+  width: auto;
+  height: 26px;
+  flex: 0 0 auto;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-custom-section .tsv-button {
+  display: flex;
+  box-sizing: border-box;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  border: 1.6px solid var(--tsv-tint, var(--spw-accent));
+  border-radius: 100px;
+  outline: 0;
+  padding: 0 10px;
+  color: var(--tsv-tint, var(--spw-accent));
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--tsv-font-family, inherit);
+  font-size: var(--tsv-font-size-small, 13px);
+  font-weight: 450;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-custom-section .tsv-button:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--tsv-tint, var(--spw-accent)) 12%, transparent);
+}
+
+.tsv-suggestions-menu {
+  position: fixed;
+  z-index: 1200;
+  width: 222.4px;
+  max-width: calc(100vw - 16px);
+  padding: 4px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--tsv-deviant-bg, var(--tsv-bg, var(--panel)));
+  box-shadow: 0 6px 24px rgb(0 0 0 / 28%);
+}
+
+.tsv-suggestions-menu > .ts-text-input-box {
+  height: 26px;
+  margin: 0 0 4px;
+}
+
+.tsv-suggestions-menu > .ts-text-input-box .ts-text-input-box-inner,
+.tsv-suggestions-menu > .ts-text-input-box .ts-input-wrapper {
+  width: 100%;
+  height: 26px;
+}
+
+.tsv-suggestions-menu > .ts-text-input-box .ts-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  padding: 0 5px;
+  border: 1.5px solid transparent;
+  border-radius: 5px;
+  outline: 0;
+  color: var(--tsv-font-color, var(--site-text-bright));
+  background: var(--tsv-shaded-bg, var(--panel-raised));
+  font: inherit;
+}
+
+.tsv-suggestions-menu > .tsv-scroll-area {
+  max-height: 280px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.tsv-suggestions-menu .tsv-item {
+  display: flex;
+  height: 28px;
+  min-height: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tsv-suggestions-menu .tsv-item > .tsv-item-container {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  align-items: center;
+  margin: 0;
+  padding: 0 20px;
+  border-radius: 5px;
+}
+
+.tsv-suggestions-menu .tsv-item > .tsv-item-container > .tsv-item-content {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  align-items: center;
+}
+
+.tsv-suggestions-menu .icon-container {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+}
+
+.tsv-suggestions-menu .tsv-item-text {
+  min-width: 0;
+  margin-left: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tsv-suggestions-menu .tsv-item > .tsv-item-highlight {
+  display: none;
+}
+
+.tsv-suggestions-menu .tsv-item:is(:hover, .tsv-selected) > .tsv-item-highlight {
+  display: none;
+}
+
+.tsv-suggestions-menu .tsv-item:is(:hover, .tsv-selected) > .tsv-item-container {
+  background: var(--tsv-shaded-bg, var(--panel-raised));
+}
+
+.permission-groups-workspace[data-view="overview"] .ts-permission-group-info.error {
+  min-height: 28px;
+  margin: 0;
+  padding: 5px 0;
+  color: var(--danger, #df5d5d);
+  font-size: var(--tsv-font-size-small, 13px);
+  line-height: var(--tsv-line-height-small, 18px);
+}
+
+/*
+ * PermissionGroups uses its own native page shell. In the overview the
+ * generic workspace header is removed and the server-permissions-content is
+ * only the host for the same sticky NavigationBar and scrolling tsv-body DOM
+ * used by the extracted TS6 renderer.
+ */
+.permission-groups-workspace[data-view="overview"] > .server-permissions-header[hidden] {
+  display: none;
+}
+
+.permission-groups-workspace[data-view="overview"] > .server-permissions-tools[hidden] {
+  display: none;
+}
+
+:is(#permissions-workspace, #server-permissions-workspace)
+  > .permission-groups-workspace[data-view="overview"]
+  > .server-permissions-content {
+  display: flex;
+  box-sizing: border-box;
+  min-height: 0;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-sticky-bar {
+  box-sizing: border-box;
+  width: 100%;
+  flex: none;
+  margin: 0;
+  padding:
+    var(--tsv-padding-v, 8px)
+    var(--tsv-padding-h-small, 10px)
+    0;
+  border: 0;
+  background: var(--tsv-bg, var(--spw-bg));
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-navigation {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-height: 74px;
+  align-items: stretch;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 0;
+  padding:
+    var(--tsv-padding-v-small, 4px)
+    0
+    var(--tsv-padding-v, 8px);
+  border: 0;
+  border-radius: var(--tsv-border-radius, 5px);
+  background: var(--tsv-bg, var(--spw-bg));
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-navigation > .tsv-bar-item:first-child {
+  display: flex;
+  height: 32px;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: var(--tsv-padding-v-small, 4px) 0 0;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-navigation > .tsv-bar-item:first-child > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-navigation > .tsv-flex-grow {
+  display: block;
+  height: 32px;
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-navigation > .tsv-bar-item:first-child .tsv-item {
+  margin: 0;
+  padding: 0;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-navigation > .tsv-bar-item:first-child .tsv-item-container {
+  display: flex;
+  width: 100%;
+  height: 28px;
+  align-items: center;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-navigation > .tsv-bar-item:first-child .tsv-item-content {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-navigation > .tsv-bar-item:first-child .tsv-icon-mode-server-permissions {
+  width: var(--tsv-icon-size, 22px);
+  height: var(--tsv-icon-size, 22px);
+  flex: none;
+  margin: 0 var(--tsv-padding-h-small, 10px);
+  fill: currentColor;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-navigation > .tsv-bar-item:first-child .tsv-item-text {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  overflow: hidden;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-navigation > .tsv-bar-item:first-child .tsv-text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-search {
+  display: flex;
+  box-sizing: border-box;
+  width: 222.4px;
+  max-width: calc(100% - 42px);
+  height: 30px;
+  min-width: 0;
+  flex: 0 1 222.4px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0 0;
+  color: var(--tsv-font-color, var(--spw-text));
+  --ts-text-input-box-height: 26px;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-search .ts-text-input-box {
+  width: 100%;
+  max-width: 100%;
+  height: var(--ts-text-input-box-height);
+  margin: 0;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-search .ts-text-input-box-inner,
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-search .ts-input-wrapper {
+  position: relative;
+  width: 100%;
+  height: var(--ts-text-input-box-height);
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-search-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--ts-text-input-box-height);
+  min-height: var(--ts-text-input-box-height);
+  margin: 0;
+  padding: 0 5px;
+  border: 1.5px solid transparent;
+  border-radius: var(--tsv-border-radius, 5px);
+  outline: 0;
+  color: var(--tsv-font-color, var(--spw-text));
+  background: var(--tsv-shaded-bg, var(--spw-raised));
+  font: inherit;
+  font-size: var(--tsv-font-size-content, 15px);
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-search-input.has-addon-left {
+  padding-left: calc(var(--tsv-icon-size, 22px) + var(--tsv-padding-h-minimal, 5px));
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-search-input:is(:hover, :focus) {
+  border-color: var(--tsv-tint, var(--spw-accent));
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-search-input::placeholder {
+  color: var(--tsv-font-subtitle-color, var(--spw-muted));
+  opacity: 0.5;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-search .ts-input-addon {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--tsv-padding-h-minimal, 6px) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tsv-font-subtitle-color, var(--spw-muted));
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-search .ts-input-addon svg {
+  width: var(--tsv-icon-size-small, 18px);
+  height: var(--tsv-icon-size-small, 18px);
+  margin: 0;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-filter {
+  display: flex;
+  box-sizing: border-box;
+  width: 42px;
+  height: 30px;
+  min-height: 30px;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 0 auto;
+  padding: 4px 10px 0;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-native-body {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: auto;
+  padding:
+    var(--tsv-padding-v, 8px)
+    var(--tsv-padding-h-small, 10px)
+    var(--tsv-padding-v, 8px)
+    var(--tsv-padding-h-small, 10px);
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-groups-widgets {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.permission-groups-workspace[data-view="overview"]
+  .permission-groups-widgets > .ts-widget-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-section.ts-widget-wrapper {
+  margin: 12px 0 0;
+  padding:
+    var(--tsv-padding-v, 8px)
+    var(--tsv-padding-h, 20px);
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-section > .ts-widget-section-header {
+  height: 35px;
+  min-height: 35px;
+  margin:
+    var(--tsv-padding-v-small, 4px)
+    var(--tsv-padding-h-small, 10px)
+    var(--tsv-padding-v-small, 4px)
+    0;
+}
+
+.permission-groups-workspace[data-view="overview"] .permission-group-card {
+  padding: 0;
+}

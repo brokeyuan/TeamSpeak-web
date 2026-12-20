@@ -1,0 +1,126 @@
+{
+  "kind": "f08-native-scrollbar-visible-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [
+      982,
+      519
+    ],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, locked to 127.0.0.1:9987, stopped after capture",
+    "sameState": "same UID localStorage.tsweb_identity=11xOUrxL73imG27B+fNwVUxjV3k= (Brokeyuan1), TS6 Parity VM directory history seeded, local mic muted, remote Brokeyuan selected, duplicate self row hidden in tree, pointer at (5,5), native away cleared"
+  },
+  "problem": {
+    "before": "Playwright's default --hide-scrollbars removed every web scrollbar from the captured page, while the native CDP screenshot kept the original 8px #b3b3b3 rounded scrollbar thumb. The tree gutter x=1018..1030 therefore differed on 5856 pixels, and the sidebar used a thin dark #445d77 thumb instead of the native #b3b3b3 thumb.",
+    "beforeScrollbarStripOver16Pixels": 5856,
+    "beforeTree": {
+      "any": 7.1119,
+      "rawAny": 27.3968,
+      "over16": 5.4143,
+      "over32": 4.4698,
+      "meanAbs": 3.6571
+    },
+    "beforeFull": {
+      "any": 15.1916,
+      "rawAny": 26.976,
+      "over16": 8.3681,
+      "over32": 6.5656,
+      "meanAbs": 6.3791
+    },
+    "beforeSidebar": {
+      "any": 21.177,
+      "rawAny": 29.8401,
+      "over16": 14.3699,
+      "over32": 10.8361,
+      "meanAbs": 11.0827
+    }
+  },
+  "diagnosis": {
+    "playwright": "Chromium.launch() adds --hide-scrollbars in headless mode. Layout still reserved the gutter, so this was invisible in geometry checks but removed the painted thumb.",
+    "cssOverrides": "public/css/style.css sets scrollbar-width: thin and scrollbar-color on .channel-tree; either property makes Chrome ignore ::-webkit-scrollbar. public/css/directory.css did the same for .directory-scroll with a dark subtitle thumb.",
+    "native": "main.pretty.js: ::-webkit-scrollbar { width: 8px; background: transparent } and ::-webkit-scrollbar-thumb { background: var(--tsv-scrollbar-bg); border-radius: 8px }. Light --tsv-scrollbar-bg is #b3b3b3; the track is transparent, so the visible shape is the rounded thumb, not a full-height track."
+  },
+  "fix": {
+    "capture": "Playwright launch now uses ignoreDefaultArgs: ['--hide-scrollbars'].",
+    "treeCss": "public/css/client-shell.css: #channel-tree sets scrollbar-width:auto, scrollbar-color:auto; ::-webkit-scrollbar width 8px transparent; ::-webkit-scrollbar-track transparent; ::-webkit-scrollbar-thumb background var(--tsv-scrollbar-bg, #b3b3b3), border-radius 8px. padding-right changed 8px -> 10px because the visible 8px classic scrollbar changed the content box by 2px; this restores the native card right edge at x=988.5.",
+    "sidebarCss": "public/css/directory.css: .directory-scroll sets scrollbar-width:auto, scrollbar-color:auto, transparent track and a #b3b3b3 8px/8px-radius thumb instead of the thin dark subtitle thumb.",
+    "tests": "channel-capacity and directory-sidebar-native node contracts assert the new scrollbar declarations and tree padding."
+  },
+  "after": {
+    "scrollbarStripOver16Pixels": 589,
+    "tree": {
+      "any": 5.7963,
+      "rawAny": 23.9177,
+      "over16": 4.1745,
+      "over32": 3.2731,
+      "meanAbs": 3.0233
+    },
+    "full": {
+      "any": 14.4067,
+      "rawAny": 25.7977,
+      "over16": 7.6685,
+      "over32": 5.7764,
+      "meanAbs": 5.9512
+    },
+    "sidebar": {
+      "any": 20.508,
+      "rawAny": 30.5989,
+      "over16": 13.7973,
+      "over32": 9.7808,
+      "meanAbs": 10.239
+    },
+    "detailsBody": {
+      "any": 11.3578,
+      "over16": 7.9071
+    },
+    "failedRegions": []
+  },
+  "delta": {
+    "scrollbarStripOver16Pixels": -5267,
+    "treeAnyPoints": -1.3156,
+    "treeRawAnyPoints": -3.4791,
+    "treeOver16Points": -1.2398,
+    "treeOver32Points": -1.1967,
+    "treeMeanAbs": -0.6338,
+    "fullAnyPoints": -0.7849,
+    "fullRawAnyPoints": -1.1783,
+    "fullOver16Points": -0.6996,
+    "fullOver32Points": -0.7892,
+    "fullMeanAbs": -0.4279,
+    "sidebarAnyPoints": -0.669,
+    "sidebarOver16Points": -0.5726,
+    "sidebarOver32Points": -1.0553,
+    "sidebarMeanAbs": -0.8437
+  },
+  "remaining": {
+    "scrollbar": "589 over16 pixels remain: 530 on the x=1018 half-device anti-aliased left edge, 104 on the x=1030 tree/details boundary, and about 50 on the thumb end rows. The thumb body x=1019..1028 now matches the native #b3b3b3 pixels exactly.",
+    "tree": "tree over16 is 4.1745% and rawAny 23.9177%; the largest remaining in-card sources are title text (about 7259 over16 pixels), channel icons (about 2685) and right-side status icons (about 2801). The server-header icon still contributes about 1.98 points.",
+    "notClaimed": "tree rawAny 23.9177% and full rawAny 25.7977% are not byte-identical."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1632/1632 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-scrollbar-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-scrollbar-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak client connected to Primaryuan read-only; away=false; no channel switch, permission, ban or Talk Power writes",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-scrollbar-web-982-20261213.png",
+    "measure": "artifacts/ts6-f07-scrollbar-web-measure-20261213.json",
+    "gateJson": "artifacts/ts6-f07-scrollbar-gates-982-20261213.json",
+    "treeSideBySide": "artifacts/ts6-f07-scrollbar-sbs-tree-20261213.png",
+    "treeDiffOver16": "artifacts/ts6-f07-scrollbar-diff-tree-20261213.png"
+  }
+}

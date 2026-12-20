@@ -1,0 +1,144 @@
+{
+  "kind": "f08-sidebar-footer-offline-divider-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 25072 at capture time, read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree/sidebar from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "sidebar": {
+      "any": 12.5645,
+      "rawAny": 18.5522,
+      "over16": 8.7311,
+      "over32": 7.6956,
+      "meanAbs": 8.2374
+    },
+    "tree": {
+      "any": 0.4879,
+      "rawAny": 19.1634,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1468
+    },
+    "full": {
+      "any": 10.4563,
+      "rawAny": 21.0142,
+      "over16": 4.8486,
+      "over32": 3.9971,
+      "meanAbs": 4.3182
+    },
+    "sidebarOver16Pixels": 25177,
+    "fullOver16Pixels": 55565
+  },
+  "findings": {
+    "footerProfile": "Native footer is one centered row: 30px avatar at x=21.3..51.3, y=476.7..506.7; 15px/450 name at x=64.7, y=486..500; 18px gear glyph at x=230..247; no online-count subtitle. Web footer stacked a 600 12px Brokeyuan1 name plus a '2 在线' status line, avatar at x=24, and a 30px settings button below the 55px footer at y=509.",
+    "footerDivider": "Native paints a 4-device-row rgb(211,213,222) band at y=697..700 (2.6667 CSS) between scroll and footer. Web had a 1px border-top at y=696. A 2px footer border at DPR 1.5 renders about 3 device rows with half-pixel AA, so 543 px remain of the original 1824 px band.",
+    "offlineRow": "Native offline label is 13px rgb(68,93,119) at x=31..154, y=666..684, with a left-pointing chevron at x=357..365, y=667..679 in tint rgb(93,161,203). Web used black 15px text at x=46..187 and a right-pointing dark chevron.",
+    "addContact": "Native add-contact uses the circled chat_contact_add glyph in --tsv-tint2 #22658f with 13px text at x=79..173. Web used the bare plus glyph and black 15px text.",
+    "contactsTab": "Native contacts tab text sits at y=567..589; web at 574..596, while the contacts content needed to move down 4.9px. The tabbar is translated -4.6667px and the section gets margin-top 4.9px.",
+    "liveStateDrift": "Web still paints the server-row speaker and details output as muted because the live client reports output disabled; the details outputDisabled row remains hidden for comparability only. The footer shows the web fixture identity Brokeyuan1 with a letter avatar instead of native Brokeyuan's profile photo; this residual is a capture identity limitation, not a layout defect."
+  },
+  "fix": [
+    "Under data-native-sidebar, make .directory-footer a centered flex row, hide .directory-profile-status, set name 15px/450/19px, 17.3333px left padding, inline 22px settings button, footer top +0.6667px and padding-bottom 3px.",
+    "Replace the 1px footer border with a 2px deviant-bg border to paint the native divider band as closely as device snapping allows.",
+    "Set the offline toggle to 13px rgb(68,93,119) with padding 2px 0 6px 10px, tint2/tint colors, and rotate the collapsed chevron 90deg to point left.",
+    "Use chat_contact_add for the Add contact icon and --tsv-tint2 for the icon/label, with 13px text.",
+    "Shift the contacts tabbar up 4.6667px and add 4.9px margin-top to the contacts section to match native tab/content spacing."
+  ],
+  "after": {
+    "sidebar": {
+      "any": 10.4754,
+      "rawAny": 15.5965,
+      "over16": 6.8186,
+      "over32": 5.8195,
+      "meanAbs": 5.9424
+    },
+    "tree": {
+      "any": 0.4881,
+      "rawAny": 19.0857,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1464
+    },
+    "full": {
+      "any": 9.9307,
+      "rawAny": 20.2438,
+      "over16": 4.3674,
+      "over32": 3.525,
+      "meanAbs": 3.7405
+    },
+    "sidebarOver16Pixels": 19662,
+    "sidebarOver32Pixels": 16781,
+    "fullOver16Pixels": 50050,
+    "fullOver32Pixels": 40396,
+    "treeOver16Pixels": 25,
+    "treeOver32Pixels": 6,
+    "failedRegions": []
+  },
+  "clusterDelta": {
+    "footerAvatar": "1888→1503",
+    "footerName": "1531→797",
+    "offlineRow": "1885→770",
+    "divider": "1824→543",
+    "addContact": "1803→757",
+    "remainingTop": [
+      "1598 scrollbar strip/live thumb",
+      "1503 footer avatar identity",
+      "797 footer name content",
+      "770 offline glyph AA",
+      "757 add-contact glyph AA",
+      "729/1598 native strip thumb live drift"
+    ]
+  },
+  "delta": {
+    "sidebarAnyPoints": -2.0891,
+    "sidebarRawAnyPoints": -2.9557,
+    "sidebarOver16Points": -1.9125,
+    "sidebarOver16Pixels": -5515,
+    "sidebarOver32Points": -1.8761,
+    "sidebarOver32Pixels": -5410,
+    "sidebarMeanAbs": -2.295,
+    "fullAnyPoints": -0.5256,
+    "fullRawAnyPoints": -0.7704,
+    "fullOver16Points": -0.4812,
+    "fullOver16Pixels": -5515,
+    "fullOver32Points": -0.4721,
+    "fullOver32Pixels": -5411,
+    "fullMeanAbs": -0.5777,
+    "tree": "unchanged 25 px over16 / 6 px over32"
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-sidebar-footerfinal-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-sidebar-footer-typecheck-20261213.log",
+    "full": "1638/1638 pass, 0 fail, artifacts/ts6-sidebar-footer-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-sidebar-footerfinal-web-982-20261213.png",
+    "screenshotSha256": "ee3a0075f96d76dc88623d2d038ad6661e4f33ad89a7f044b7dcb5fe40c1927b",
+    "measure": "artifacts/ts6-f07-sidebar-footerfinal-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-sidebar-footerfinal-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-sidebar-footerfinal-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-sidebar-footerfinal-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-sidebar-rows1-web-982-20261213.png",
+    "preRoundComparison": "artifacts/ts6-inspect-footer-before-20261213.png",
+    "domProbes": [
+      "artifacts/ts6-native-footer-dom-20261213.json",
+      "artifacts/ts6-web-footer-dom4-20261213.json"
+    ],
+    "rejectedDividerExperiment": "artifacts/ts6-f07-sidebar-footer3-web-982-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture (PID 61420)",
+    "nativeBlanks": "isolated about:blank target closed; only the tsui client page remains",
+    "native": "PID 25072 running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

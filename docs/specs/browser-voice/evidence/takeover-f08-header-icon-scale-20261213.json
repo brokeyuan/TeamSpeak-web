@@ -1,0 +1,78 @@
+{
+  "kind": "f08-server-header-icon-scale-evidence",
+  "supersededGateMetrics": {
+    "by": "takeover-f08-header-icon-two-ring-20261213.json",
+    "reason": "The next capture added the dark/light two-ring; latest tree over16 is 7.19%."
+  },
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, stopped after capture"
+  },
+  "nativeAsset": {
+    "file": "C:\\Users\\Administrator\\AppData\\Local\\TeamSpeak\\Cache\\Default\\354d6c746e4e526b585874304a485369303833663535434e447661596d6d477830596c396934616f696f453d\\icons\\icon_924762630",
+    "format": "PNG RGB",
+    "size": "64x64",
+    "greenBBox": "x=14..35 (22px), y=20..40 (21px)",
+    "nonWhiteBBox": "x=13..50, y=19..44",
+    "displayedGreenBBoxNative": "x=322.0..340.7 (18.7px), y=88.7..106.7; 22/64*55 = 18.9, proving the native asset is displayed at 55px, not 41px"
+  },
+  "problem": {
+    "before": "The web <img> was 41x41 at inset 7px, so the logo green content was only 13.3px wide versus native 18.7px.",
+    "beforeIconCropOver16": 28.72,
+    "beforeHeaderIconOver16Contribution": 2.60,
+    "beforeHeaderIconMeanAbs": 18.80
+  },
+  "fix": {
+    "css": "public/css/teamspeak.css: .server-heading-icon::before inset is 5px with white fill; .server-heading-icon-image is now inset:0, 55x55, z-index:1, clipped to the inset-5 hex polygon. The 64px server icon is therefore scaled to 55px and clipped by the inner white hex, matching the native 55px render.",
+    "kept": "Outer icon background rgb(213 218 224) and drop-shadow 0 2px 4px rgb(0 0 0 / 25%) remain from the ring fix."
+  },
+  "after": {
+    "iconCropOver16": 19.32,
+    "headerIconOver16Contribution": 2.12,
+    "headerIconMeanAbs": 9.36,
+    "headerOver16": 4.70,
+    "tree": { "any": 8.91, "rawAny": 29.88, "over16": 7.22, "over32": 5.94, "meanAbs": 4.17 },
+    "full": { "any": 15.81, "rawAny": 27.83, "over16": 8.99, "over32": 7.07, "meanAbs": 6.56 },
+    "failedRegions": []
+  },
+  "delta": {
+    "iconCropOver16Points": -9.40,
+    "headerIconOver16Points": -0.48,
+    "headerIconMeanAbs": -9.44,
+    "treeOver16Points": -0.10,
+    "treeOver32Points": -0.17,
+    "fullOver16Points": -0.03
+  },
+  "remaining": {
+    "icon": "Icon still contributes 2.12 header over16 points; the remaining differences are the outer gray ring/shadow and the white-to-green logo edge antialiasing.",
+    "header": "card bg 41.60 raw but 0.15 over16; icon 2.12, outer 1.75, accessory 0.68, title 0.",
+    "notClaimed": "tree rawAny is 29.88% and full rawAny 27.83%; this is not byte-identical."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1632/1632 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-header-icon2-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-header-icon2-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak client running with CDP; connected to Primaryuan",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-header-icon2-web-982-20261213.png",
+    "iconSideBySide": "artifacts/ts6-f07-header-icon2-sbs-20261213.png",
+    "gateJson": "artifacts/ts6-f07-header-icon2-gates-982-20261213.json",
+    "measure": "artifacts/ts6-f07-header-icon2-measure-20261213.json"
+  }
+}

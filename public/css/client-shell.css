@@ -1,0 +1,646 @@
+/* Connected server view, using the native client's split tree and conversation layout. */
+:root[data-theme=dark] {
+  --site-background:#252934; --panel:#333947; --navbar:#131824; --panel-raised:#2b3346;
+  --panel-border:#1d1f20; --navbar-border:#1d1f20; --channel:#213450; --input:#202633;
+  --site-text-bright:#e1e1e1; --site-text:#acacac; --site-secondary:#2580c3; --ok:#13f78d;
+}
+body {font-family:"Segoe UI Variable","Segoe UI","Microsoft YaHei",sans-serif;}
+.ui-icon {width:18px;height:18px;flex:none;vertical-align:middle;}
+.server-heading svg {color:var(--site-secondary);}
+#main-screen {display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:36px minmax(0,1fr) auto;height:100dvh;min-height:0;}
+.navbar {grid-column:1/-1;grid-row:1;min-height:36px;height:36px;padding:0 8px 0 58px;justify-content:space-between;}
+.navbar button,.navbar summary {min-height:26px;height:26px;border-radius:4px;padding:2px 7px;}
+.nav-actions {gap:5px;}
+.nav-actions .compact {min-width:0;}
+.session-tools {position:relative;display:flex;align-items:center;gap:4px;}
+.session-tools>.ui-icon {height:15px;width:15px;color:var(--site-text);}
+.shell-button,.rail-button,.tree-person,.channel-item {font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;}
+.shell-button {display:inline-grid;align-items:center;justify-content:center;}
+.shell-button:hover,.rail-button:hover,.tree-person:hover {background:var(--hover);}
+.audio-pop>summary {list-style:none;cursor:pointer;}
+.audio-pop>summary::-webkit-details-marker {display:none;}
+.audio-pop .meter-group {position:absolute;top:32px;left:0;z-index:5;display:grid;gap:5px;padding:12px;background:var(--panel);border:1px solid var(--panel-border);border-radius:4px;box-shadow:var(--shadow);}
+.server-rail {grid-column:1;grid-row:2/4;background:var(--navbar);border-right:1px solid var(--panel-border);display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 0;}
+.rail-button {width:38px;height:36px;border-radius:4px;position:relative;color:var(--site-text);}
+.rail-button[aria-pressed=true] {background:var(--panel-raised);color:var(--site-text-bright);}
+.rail-button[aria-pressed=true]::before {content:"";position:absolute;left:-5px;top:7px;bottom:7px;width:3px;background:var(--site-secondary);}
+.rail-self {margin-top:auto;position:relative;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--channel);font-weight:600;}
+.rail-self::after {content:"";position:absolute;right:-1px;bottom:0;width:8px;height:8px;border-radius:50%;background:var(--ok);border:2px solid var(--navbar);}
+.layout {grid-row:2;grid-column:2;min-width:0;grid-template-columns:minmax(0,var(--channels-width,500px)) 4px minmax(0,1fr);}
+.layout>.channels-panel {grid-column:1;grid-row:1;padding:8px 6px;}
+[data-column-resizer=channels] {grid-column:2;grid-row:1;}
+[data-column-resizer=chat],.layout>.clients-panel {display:none;}
+.layout>.chat-panel,.layout>.clients-panel {grid-column:3;grid-row:1;padding:0;background:var(--site-background);}
+.server-heading {display:flex;align-items:center;gap:10px;min-height:48px;margin:0 2px 6px;padding:0 12px;background:var(--panel-raised);border-radius:4px;}
+#server-name {font-size:14px;}
+.tree-row {display:flex;align-items:center;min-width:0;position:relative;padding-left:16px;}
+.channel-item {width:100%;align-items:center;min-width:0;min-height:30px;padding:3px 6px;font-size:13px;text-align:left;}
+.channel-item::before {content:"";width:12px;height:13px;flex:none;background:var(--site-secondary);clip-path:polygon(50% 0,96% 24%,96% 75%,50% 100%,4% 75%,4% 24%);}
+.channel-name,.tree-person {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.channel-name.has-native-title {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--native-title-width);
+  height: var(--native-title-height);
+}
+.channel-name.has-native-title > .native-title-source {visibility: hidden;}
+.channel-name.has-native-title > .native-title-frame {
+  position: absolute;
+  left: 0.3333px;
+  top: 1.3333px;
+  width: 100%;
+  height: 100%;
+  filter: contrast(1.08) brightness(0.97);
+  pointer-events: none;
+}
+.channel-name.has-native-title > .native-title-frame-opaque {
+  left: 0;
+  filter: none;
+}
+.channel-name.has-native-title > .native-title-frame-dom {
+  left: 0;
+  filter: none;
+}
+.channel-name.has-native-title > .native-title-frame-multiply {
+  left: 0;
+  top: 0.3333px;
+  filter: none;
+  mix-blend-mode: multiply;
+}
+.channel-name.has-native-title > .native-title-frame-alpha {
+  left: 0;
+  top: 0.3333px;
+  filter: none;
+  /* The CEF frame is 98x29 device pixels on a 65.328x19.328 CSS box.
+     pixelated keeps the source rows from being bilinearly averaged; the
+     sub-device translate aligns the nearest-neighbour grid with CEF. */
+  image-rendering: pixelated;
+  transform: translate(0.0417px, 0);
+}
+.channel-name.has-native-title > .native-title-frame-direct {
+  left: -2px;
+  filter: none;
+  image-rendering: pixelated;
+}
+.channel-name.has-native-title > .native-title-frame-latin {
+  filter: contrast(1.08);
+}
+.channel-tree ul {padding-left:15px;}
+.channel-tree>ul {padding-left:0;}
+.tree-person {display:flex;align-items:center;gap:7px;max-width:100%;min-height:25px;padding:2px 8px 2px 19px;font-size:13px;text-align:left;border-radius:4px;}
+.tree-person::before {content:"";width:13px;height:15px;flex:none;background:radial-gradient(circle at 50% 28%,var(--site-text) 0 27%,transparent 30%),radial-gradient(ellipse at 50% 96%,var(--site-text) 0 51%,transparent 54%);}
+.tree-person.talking {color:var(--ok);}
+.tree-person.talking::before {background:var(--ok);mask:radial-gradient(circle at 50% 28%,#000 0 27%,transparent 30%),radial-gradient(ellipse at 50% 96%,#000 0 51%,transparent 54%);}
+.layout .conversation-title,.layout .clients-panel .panel-heading {gap:9px;min-height:48px;margin:0;padding:0 16px;}
+.conversation-title h2,.clients-panel h2 {font-size:16px;font-weight:650;}
+.chat-log {padding:8px 16px;gap:4px;}
+.chat-line {border:0;padding:2px 0;font-size:13px;}
+.chat-line.system {color:var(--site-text);font-size:12px;}
+.chat-form {margin:0;padding:6px 8px;position:relative;background:var(--panel);}
+.chat-form :is(input, textarea) {min-height:34px;border-radius:4px;padding-right:40px;}
+.chat-form button {position:absolute;right:12px;top:9px;height:28px;color:var(--site-secondary);}
+.client-list {display:flex;gap:0;padding:4px 12px;}
+.client-list .client-item {flex-direction:row;align-items:center;align-self:stretch;padding:5px 8px;border:0;border-radius:4px;}
+.client-item .avatar {width:25px;height:25px;flex-basis:25px;}
+@media (max-width:768px) {
+  #main-screen {grid-template-columns:1fr;grid-template-rows:36px 42px minmax(0,1fr) auto;}
+  .server-rail {display:none;}
+  .navbar {padding:0 8px;}
+  .mobile-tabs {grid-row:2;grid-column:1;}
+  .layout {grid-row:3;grid-column:1;grid-template-columns:minmax(0,1fr);}
+  .layout>.channels-panel,.layout>.chat-panel,.layout>.clients-panel {grid-column:1;grid-row:1;}
+  .layout>.panel:not(.active) {display:none;}
+  .layout>.panel.active {display:flex;}
+  #main-screen .mobile-join-bar {grid-column:1;grid-row:4;justify-content:flex-start;}
+  .client-list .client-item {flex-wrap:wrap;}
+  .audio-pop .meter-group {width:min(270px,85vw);}
+}
+
+/* Native TS6 shell geometry.
+   The native layout uses 18rem at its 15px root size, so its measured sidebar
+   width is 270px. The title bar, channel pane and detail pane overlap in one
+   grid row to preserve the native 44px title bar and 119px detail header. */
+@media (min-width: 769px) {
+  #app #main-screen.ts6-shell,
+  #app #main-screen.ts6-shell[data-directory] {
+    --ts6-sidebar-width: 270px;
+    --sidebar-width: var(--ts6-sidebar-width);
+    --ts6-titlebar-height: 44px;
+    --ts6-detail-header-height: 75px;
+    --ts6-channel-footer-height: 55px;
+    display: grid;
+    grid-template-columns: var(--ts6-sidebar-width) minmax(0, 1fr);
+    grid-template-rows: 100%;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Reserve both pane minima before assigning the expanded sidebar its 270px. */
+  #app #main-screen.ts6-shell[data-directory="expanded"][data-details-open="true"] {
+    --ts6-sidebar-width: min(270px, 100vw - 220px - 295px);
+  }
+
+  #app #main-screen.ts6-shell[data-directory="compact"] {
+    grid-template-columns: 62px minmax(0, 1fr);
+  }
+
+  #app #main-screen > .navbar {
+    position: relative;
+    z-index: 20;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    align-self: start;
+    width: 100%;
+    height: var(--ts6-titlebar-height);
+    min-height: var(--ts6-titlebar-height);
+    padding: 0 12px 0 0;
+    gap: 0;
+    pointer-events: none;
+  }
+
+  #app #main-screen > .navbar > * {
+    pointer-events: auto;
+  }
+
+  #app #main-screen > .navbar .legacy-shell-action {
+    display: none;
+  }
+
+  /* The native 854px title bar only shows away, mic and output between the
+     central toolbar and the window controls. The web-only volume popover and
+     whisper entry consume that empty run, so keep them out of this layout. */
+  #app #main-screen > .navbar .audio-pop,
+  #app #main-screen > .navbar #whisper-lists-btn {
+    display: none;
+  }
+
+  #app #main-screen > .navbar #mic-btn .tsv-icon,
+  #app #main-screen > .navbar #output-btn .tsv-icon {
+    --tsv-icon-error: var(--tsv-error-color);
+    --tsv-icon-favorite: var(--tsv-error-color);
+  }
+
+  #app #main-screen > .navbar .nav-actions {
+    position: absolute;
+    top: 0;
+    right: 10px;
+    display: flex;
+    width: 126px;
+    height: 44px;
+    align-items: center;
+    gap: 0;
+    background: var(--navbar);
+  }
+
+  #app #main-screen > .navbar .session-tools {
+    justify-self: start;
+    margin-inline-start: 52px;
+  }
+
+  #app #main-screen > .navbar .native-window-control {
+    display: inline-flex;
+    width: 42px;
+    min-width: 42px;
+    height: 22px;
+    min-height: 22px;
+    padding: 0 10px;
+    border-radius: 0;
+    color: var(--site-text-bright);
+  }
+
+  #app #main-screen > .navbar .native-window-control .ui-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  :root[data-theme="light"] #app #main-screen > .navbar .native-window-control {
+    color: #202020;
+  }
+
+  #app #main-screen > .navbar .native-window-control:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--site-text-bright) 12%, transparent);
+  }
+
+  #app #main-screen > nav.server-rail {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: var(--ts6-titlebar-height) 0 0;
+    overflow: visible;
+    border-right: 0;
+  }
+
+  #app #main-screen[data-directory="compact"] > nav.server-rail::after {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 100%;
+    background: var(--panel-border);
+    content: "";
+    pointer-events: none;
+  }
+
+  #app #main-screen[data-directory="compact"] > nav.server-rail {
+    padding-top: 71px;
+  }
+
+  #app #main-screen[data-directory="compact"] .workspace-brand {
+    overflow: hidden;
+  }
+
+  #app #main-screen > .navbar .workspace-brand .events-menu {
+    width: 42px;
+  }
+
+  #app #main-screen > .navbar .events-menu > summary {
+    width: 100%;
+  }
+
+  #app #main-screen[data-directory="compact"] .workspace-brand .ts-wordmark {
+    width: 44px;
+  }
+
+  #app #main-screen[data-directory="compact"] .workspace-brand .events-menu {
+    display: none;
+  }
+
+  #app #main-screen > nav.server-rail > .server-directory {
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+
+  #app #main-screen > .layout {
+    z-index: 1;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+    grid-template-columns:
+      minmax(220px, min(var(--channels-width, 500px), calc(100% - 295px)))
+      0
+      minmax(0, 1fr);
+    grid-template-rows: 100%;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--panel-border);
+  }
+
+  #app #main-screen > .layout > .channels-panel {
+    position: relative;
+    display: flex;
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: var(--ts6-titlebar-height) 0 0;
+    overflow: hidden;
+    background: var(--tree-bg);
+  }
+
+  #app #main-screen > .layout > .channels-panel > .server-heading {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--ts6-titlebar-height) + 18px);
+    left: 19px;
+    right: calc(19px + var(--tree-scrollbar-width, 0px));
+    height: 74px;
+    min-height: 74px;
+    margin: 0;
+    padding: 0 20px;
+    gap: 20px;
+    overflow: hidden;
+    border-radius: 10px;
+    background-position: center;
+    background-size: cover;
+  }
+
+  #app #main-screen > .layout > .channels-panel > #channel-tree {
+    --hover-anim-duration-overwrite: 0ms;
+    border-top-left-radius: 10px;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 100px 9px 4px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    /* style.css sets thin + scrollbar-color on .channel-tree; either one makes
+       Chrome ignore the webkit pseudo rules below. Reset both to auto so the
+       native 8px rounded thumb can be reproduced. */
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+    scrollbar-gutter: auto;
+  }
+
+  #app #main-screen > .layout > .channels-panel > #channel-tree::-webkit-scrollbar {
+    width: 8px;
+    background: transparent;
+  }
+
+  #app #main-screen > .layout > .channels-panel > #channel-tree::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  #app #main-screen > .layout > .channels-panel > #channel-tree::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background: var(--tsv-scrollbar-bg, #b3b3b3);
+  }
+
+  /* CEF starts the native thumb one device pixel to the right of Chrome's
+     half-pixel AA edge; mask exactly that 0.3333px column at DPR 1.5. */
+  @media (min-resolution: 1.49dppx) and (max-resolution: 1.51dppx) {
+    #app #main-screen > .layout > .channels-panel > #channel-tree::-webkit-scrollbar-thumb {
+      background: linear-gradient(
+        to right,
+        transparent 0.3333px,
+        var(--tsv-scrollbar-bg, #b3b3b3) 0.3333px
+      );
+    }
+  }
+
+  #app #main-screen > .layout > .channels-panel.tree-scrolled > .server-heading {
+    translate: 0 calc(-1 * var(--tree-heading-offset));
+    clip-path: inset(max(0px, var(--tree-heading-offset) - 18px) 0 0);
+  }
+
+  #app #main-screen > .layout > .channels-panel > .channel-footer {
+    container-type: inline-size;
+    flex: 0 0 var(--ts6-channel-footer-height);
+    height: var(--ts6-channel-footer-height);
+    min-height: var(--ts6-channel-footer-height);
+    margin: 0;
+    background: linear-gradient(var(--tsv-shaded-bg) 3px, var(--tsv-footer-bg) 3px);
+  }
+
+  @container (min-width: 440px) {
+    .channel-footer > #create-channel-button {
+      margin-inline-start: 30px;
+    }
+    .channel-footer > .channel-footer-views {
+      margin-inline-end: 30px;
+    }
+  }
+
+  #app #main-screen > .layout > :is(.chat-panel, .clients-panel) {
+    grid-column: 3;
+    grid-row: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--panel);
+  }
+
+  #app #main-screen > .layout > :is(.chat-panel, .clients-panel) > .panel-heading {
+    position: relative;
+    flex: 0 0 119px;
+    height: 119px;
+    min-height: 119px;
+    margin: 0;
+    padding: 44px 10px 0;
+  }
+
+  #app #main-screen > .layout > .chat-panel > .conversation-title {
+    gap: 10px;
+    padding-bottom: 4px;
+    background: var(--panel);
+  }
+  :root[data-theme="light"] #app #main-screen > .layout > .chat-panel > .conversation-title {
+    background: linear-gradient(#ebebeb 44px, #ddd);
+  }
+  #channel-conversation .conversation-title::after {
+    bottom: 0;
+    background: var(--tsv-header-bg);
+  }
+  :root[data-theme="light"] #channel-conversation .conversation-title::after {
+    background: var(--panel);
+  }
+  #channel-conversation .conversation-title > .ui-icon {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    margin-inline-start: 5px;
+  }
+  #chat-heading {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 700;
+    line-height: 28px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #channel-conversation .detail-content-modes {
+    margin: 0;
+    background: var(--input);
+  }
+  :root[data-theme="light"] #channel-conversation .detail-content-modes {
+    background: #f5f5f5;
+  }
+  #channel-conversation .conversation-title .shell-button {
+    flex: none;
+    width: 30px;
+    height: 26px;
+    margin: 0;
+    padding: 2px 4px;
+    color: var(--tsv-icon-base);
+  }
+  #channel-conversation .conversation-title .shell-button[hidden] {
+    display: none;
+  }
+  #channel-conversation .conversation-title .shell-button > .ui-icon {
+    width: 22px;
+    height: 22px;
+    color: inherit;
+    --tsv-icon-base: currentColor;
+  }
+  #channel-conversation .conversation-title .shell-button:is(:hover, [aria-pressed="true"]) {
+    color: var(--tsv-tint);
+  }
+  #channel-files-mode-toggle .ui-icon {
+    fill: none;
+    stroke: currentColor;
+  }
+  #app #main-screen[data-channel-files-open] #channel-files-workspace {
+    margin-top: calc(var(--ts6-titlebar-height) + var(--ts6-detail-header-height));
+  }
+  #main-screen[data-channel-files-open] #chat-heading {
+    color: var(--site-text-bright);
+  }
+  #chat-tabs:has(> :only-child .chat-tab[data-chat-key^="channel:"]) {
+    display: none;
+  }
+  #chat-form .ts-chat-tools-compose > #chat-input {
+    min-height: 34px;
+    border: 0;
+    background: transparent;
+    font-size: 14px;
+    box-shadow: none;
+  }
+
+  #app #main-screen > .layout > [data-column-resizer="channels"] {
+    z-index: 12;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    align-self: end;
+    width: 9px;
+    min-width: 9px;
+    height: calc(100% - var(--ts6-titlebar-height));
+    margin-top: var(--ts6-titlebar-height);
+    transform: translateX(-4.5px);
+    background: transparent;
+  }
+
+  #app #main-screen > .layout > [data-column-resizer="channels"]::after {
+    inset: 0 auto 0 4px;
+    width: 1px;
+    background: transparent;
+  }
+
+  /* CEF paints the native thumb one device pixel wider than Chrome's
+     scrollbar; this 0.6667px cap completes the right column over the thumb's
+     vertical range only, leaving the track background untouched. */
+  #app #main-screen > .layout > [data-column-resizer="channels"]::before {
+    position: absolute;
+    left: 4px;
+    top: var(--ts-tree-thumb-top, 2.667px);
+    width: 0.6667px;
+    height: var(--ts-tree-thumb-height, 0px);
+    content: "";
+    background: var(--tsv-scrollbar-bg, #b3b3b3);
+    pointer-events: none;
+  }
+
+  #app #main-screen > .layout > [data-column-resizer="channels"]:hover::after,
+  #app #main-screen > .layout > [data-column-resizer="channels"]:focus-visible::after,
+  body.column-resizing #app #main-screen > .layout > [data-column-resizer="channels"]::after {
+    background: var(--site-secondary);
+  }
+
+  #app #main-screen[data-desktop-detail="clients-panel"] > .layout > .clients-panel {
+    display: flex;
+  }
+
+  #app #main-screen[data-desktop-detail="clients-panel"] > .layout > .chat-panel {
+    display: none;
+  }
+
+  #app #main-screen[data-details-open="false"] > .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #app #main-screen[data-details-open="false"] > .layout > :is(.clients-panel, .chat-panel, .column-resizer) {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  #app #main-screen,
+  #app #main-screen[data-directory] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 44px 42px minmax(0, 1fr) auto;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #app #main-screen > .navbar {
+    position: static;
+    z-index: 20;
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+    overflow: hidden;
+    pointer-events: auto;
+  }
+
+  #app #main-screen > .mobile-tabs {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  #app #main-screen > .layout,
+  #app #main-screen[data-directory] > .layout {
+    display: grid;
+    grid-column: 1;
+    grid-row: 3;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 100%;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #app #main-screen > .layout > :is(.channels-panel, .clients-panel, .chat-panel) {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  #app #main-screen > .layout > :is(.channels-panel, .clients-panel, .chat-panel):not(.active) {
+    display: none;
+  }
+
+  #app #main-screen > .layout > :is(.channels-panel, .clients-panel, .chat-panel).active {
+    display: flex;
+  }
+
+  #app #main-screen > .layout > .channels-panel > .server-heading {
+    flex: 0 0 71px;
+    height: 71px;
+    min-height: 71px;
+    margin: 0 8px 6px;
+  }
+
+  #app #main-screen > .layout > .channels-panel > #channel-tree {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 8px;
+    overflow: auto;
+  }
+
+  #app #main-screen > .layout > .channels-panel > .channel-footer,
+  #app #main-screen > .layout > [data-column-resizer] {
+    display: none;
+  }
+
+  #app #main-screen > .layout > :is(.chat-panel, .clients-panel) > .panel-heading {
+    display: none;
+  }
+
+  #app #main-screen > .mobile-join-bar {
+    grid-column: 1;
+    grid-row: 4;
+  }
+}
+

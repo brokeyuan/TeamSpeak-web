@@ -1,0 +1,93 @@
+{
+  "kind": "canonical-component-strict-evidence",
+  "componentId": "component:tsexpander",
+  "componentName": "ts-expander / TsExpander / TSExpander",
+  "date": "2026-12-14",
+  "source": {
+    "recordTypes": [
+      "组件定义",
+      "组件注册名"
+    ],
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      2830697,
+      1488919,
+      1492608,
+      3087511,
+      3173924,
+      3602694,
+      3709373,
+      3721719,
+      3894269,
+      3677072,
+      3700545
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRows": [
+      105,
+      344,
+      437,
+      438
+    ]
+  },
+  "webImplementation": [
+    "public/index.html",
+    "public/css/teamspeak.css"
+  ],
+  "behavior": {
+    "references": [
+      "scripts/tree-channel-presentation.node-test.mjs",
+      "scripts/bottom-toolbar-native.node-test.mjs",
+      "artifacts/ts6-component-tsexpander-behavior-20261214.log"
+    ],
+    "result": "24/24 Node tests pass; locks native accessory/expander geometry, channel indentation/node hierarchy, expander disabled/active classes and the 0.3333px expanded chevron transform."
+  },
+  "ui": {
+    "reference": "docs/specs/browser-voice/evidence/ui/tsexpander-ui-20261214.json",
+    "native": "ts-expander ts-collapse-control, svg ts-expander-chevron, path M7.5 9...",
+    "web": "ts-expander-chevron with translateY(0.3333px), transform-origin 11px 11px, same path."
+  },
+  "visual": {
+    "reference": "docs/specs/browser-voice/evidence/visual/component-tsexpander-light-crop-20261214.json?threshold=0.99&passed=true&theme=light&viewport=400x200&dpr=1.5&differentPixels=166&totalPixels=180000&screenshotSha256=9bf848ed3aefd510b2aa1b319108bc5f0e1cd6aa26b8b312ce6c592c3e272b3d",
+    "cropCss": [
+      270,
+      220,
+      400,
+      200
+    ],
+    "differentPixels": 166,
+    "totalPixels": 180000,
+    "matchRatio": 0.9990777777777777,
+    "tolerance": "max-channel-delta > 2",
+    "threshold": 0.99,
+    "passed": true
+  },
+  "strictAggregation": {
+    "csvRowsUpdated": 6,
+    "generatedEvidenceTier": "strict",
+    "generatedStrictRows": 15,
+    "generatedStrictCanonicalIds": 9,
+    "parityProgress": {
+      "strictEvidence.componentCanonicalIds": {
+        "passed": 9,
+        "total": 413
+      },
+      "components.strictEvidenceCanonicalIds": 9,
+      "nativeApiRows": {
+        "passed": 0,
+        "total": 338
+      },
+      "formalParityGates": {
+        "passed": 0,
+        "total": 6
+      }
+    }
+  },
+  "limitations": [
+    "Only light-theme channel expander chevrons in a 400x200 host crop are verified.",
+    "Collapsed/expanded animation, hover, dark theme and sidebar expanders are outside this slice.",
+    "Live native expander x drifted from the frozen reference; visual claim is frozen same-state.",
+    "Overall client strict completion remains 0%; native API and formal gates remain 0."
+  ]
+}

@@ -1,0 +1,1980 @@
+{
+  "encoders": {
+    "av1": {
+      "coders": {
+        "av1_nvenc": {
+          "defaultOptions": {
+            "a53cc": {
+              "defaultValue": true,
+              "help": "Use A53 Closed Captions (if available)",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": true
+            },
+            "aq-strength": {
+              "defaultValue": 9,
+              "help": "When Spatial AQ is enabled, this field is used to specify AQ strength. AQ strength scale is from 1 (low) - 15 (aggressive)",
+              "max": 15,
+              "min": 1,
+              "type": "int",
+              "value": 9
+            },
+            "b_adapt": {
+              "defaultValue": true,
+              "help": "When lookahead is enabled, set this to 0 to disable adaptive B-frame decision",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": true
+            },
+            "b_ref_mode": {
+              "constValues": [
+                {
+                  "help": "B frames will not be used for reference",
+                  "name": "disabled",
+                  "value": 0
+                },
+                {
+                  "help": "Each B frame will be used for reference",
+                  "name": "each",
+                  "value": 1
+                },
+                {
+                  "help": "Every other B-frame as Altref2 reference, except last in Altref interval",
+                  "name": "middle",
+                  "value": 2
+                }
+              ],
+              "defaultValue": -1,
+              "help": "Use B frames as references",
+              "max": 2,
+              "min": -1,
+              "type": "int",
+              "unit": "b_ref_mode",
+              "value": -1
+            },
+            "cbr_padding": {
+              "defaultValue": false,
+              "help": "Pad the bitstream to ensure bitrate does not drop below the target in CBR mode",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "cq": {
+              "defaultValue": 0,
+              "help": "Set target quality level (0 to 63, 0 means automatic) for constant quality mode in VBR rate control",
+              "max": 63,
+              "min": 0,
+              "type": "float",
+              "value": 0
+            },
+            "delay": {
+              "defaultValue": 0,
+              "help": "Delay frame output by the given amount of frames",
+              "max": 2147483647,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "dpb_size": {
+              "defaultValue": 0,
+              "help": "Specifies the DPB size used for encoding (0 means automatic)",
+              "max": 2147483647,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "gpu": {
+              "constValues": [
+                {
+                  "help": "Pick the first device available",
+                  "name": "any",
+                  "value": -1
+                },
+                {
+                  "help": "List the available devices",
+                  "name": "list",
+                  "value": -2
+                }
+              ],
+              "defaultValue": -1,
+              "help": "Selects which NVENC capable GPU to use. First GPU is 0, second is 1, and so on.",
+              "max": 2147483647,
+              "min": -2,
+              "type": "int",
+              "unit": "gpu",
+              "value": -1
+            },
+            "init_qpB": {
+              "defaultValue": -1,
+              "help": "Initial QP value for B frame",
+              "max": 255,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "init_qpI": {
+              "defaultValue": -1,
+              "help": "Initial QP value for I frame",
+              "max": 255,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "init_qpP": {
+              "defaultValue": -1,
+              "help": "Initial QP value for P frame",
+              "max": 255,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "ldkfs": {
+              "defaultValue": 0,
+              "help": "Low delay key frame scale; Specifies the Scene Change frame size increase allowed in case of single frame VBV and CBR",
+              "max": 255,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "level": {
+              "constValues": [
+                {
+                  "help": "",
+                  "name": "auto",
+                  "value": 24
+                },
+                {
+                  "help": "",
+                  "name": "2",
+                  "value": 0
+                },
+                {
+                  "help": "",
+                  "name": "2.0",
+                  "value": 0
+                },
+                {
+                  "help": "",
+                  "name": "2.1",
+                  "value": 1
+                },
+                {
+                  "help": "",
+                  "name": "2.2",
+                  "value": 2
+                },
+                {
+                  "help": "",
+                  "name": "2.3",
+                  "value": 3
+                },
+                {
+                  "help": "",
+                  "name": "3",
+                  "value": 4
+                },
+                {
+                  "help": "",
+                  "name": "3.0",
+                  "value": 4
+                },
+                {
+                  "help": "",
+                  "name": "3.1",
+                  "value": 5
+                },
+                {
+                  "help": "",
+                  "name": "3.2",
+                  "value": 6
+                },
+                {
+                  "help": "",
+                  "name": "3.3",
+                  "value": 7
+                },
+                {
+                  "help": "",
+                  "name": "4",
+                  "value": 8
+                },
+                {
+                  "help": "",
+                  "name": "4.0",
+                  "value": 8
+                },
+                {
+                  "help": "",
+                  "name": "4.1",
+                  "value": 9
+                },
+                {
+                  "help": "",
+                  "name": "4.2",
+                  "value": 10
+                },
+                {
+                  "help": "",
+                  "name": "4.3",
+                  "value": 11
+                },
+                {
+                  "help": "",
+                  "name": "5",
+                  "value": 12
+                },
+                {
+                  "help": "",
+                  "name": "5.0",
+                  "value": 12
+                },
+                {
+                  "help": "",
+                  "name": "5.1",
+                  "value": 13
+                },
+                {
+                  "help": "",
+                  "name": "5.2",
+                  "value": 14
+                },
+                {
+                  "help": "",
+                  "name": "5.3",
+                  "value": 15
+                },
+                {
+                  "help": "",
+                  "name": "6",
+                  "value": 16
+                },
+                {
+                  "help": "",
+                  "name": "6.0",
+                  "value": 16
+                },
+                {
+                  "help": "",
+                  "name": "6.1",
+                  "value": 17
+                },
+                {
+                  "help": "",
+                  "name": "6.2",
+                  "value": 18
+                },
+                {
+                  "help": "",
+                  "name": "6.3",
+                  "value": 19
+                },
+                {
+                  "help": "",
+                  "name": "7",
+                  "value": 20
+                },
+                {
+                  "help": "",
+                  "name": "7.0",
+                  "value": 20
+                },
+                {
+                  "help": "",
+                  "name": "7.1",
+                  "value": 21
+                },
+                {
+                  "help": "",
+                  "name": "7.2",
+                  "value": 22
+                },
+                {
+                  "help": "",
+                  "name": "7.3",
+                  "value": 23
+                }
+              ],
+              "defaultValue": 24,
+              "help": "Set the encoding level restriction",
+              "max": 24,
+              "min": 0,
+              "type": "int",
+              "unit": "level",
+              "value": 24
+            },
+            "lookahead_level": {
+              "constValues": [
+                {
+                  "help": "",
+                  "name": "auto",
+                  "value": 15
+                },
+                {
+                  "help": "",
+                  "name": "0",
+                  "value": 0
+                },
+                {
+                  "help": "",
+                  "name": "1",
+                  "value": 1
+                },
+                {
+                  "help": "",
+                  "name": "2",
+                  "value": 2
+                },
+                {
+                  "help": "",
+                  "name": "3",
+                  "value": 3
+                }
+              ],
+              "defaultValue": 0,
+              "help": "Specifies the lookahead level. Higher level may improve quality at the expense of performance.",
+              "max": 15,
+              "min": -1,
+              "type": "int",
+              "unit": "lookahead_level",
+              "value": 0
+            },
+            "multipass": {
+              "constValues": [
+                {
+                  "help": "Single Pass",
+                  "name": "disabled",
+                  "value": 0
+                },
+                {
+                  "help": "Two Pass encoding is enabled where first Pass is quarter resolution",
+                  "name": "qres",
+                  "value": 1
+                },
+                {
+                  "help": "Two Pass encoding is enabled where first Pass is full resolution",
+                  "name": "fullres",
+                  "value": 2
+                }
+              ],
+              "defaultValue": 1,
+              "help": "Set the multipass encoding",
+              "max": 2,
+              "min": 0,
+              "type": "int",
+              "unit": "multipass",
+              "value": 1
+            },
+            "no-scenecut": {
+              "defaultValue": false,
+              "help": "When lookahead is enabled, set this to 1 to disable adaptive I-frame insertion at scene cuts",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "nonref_p": {
+              "defaultValue": false,
+              "help": "Set this to 1 to enable automatic insertion of non-reference P-frames",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "preset": {
+              "constValues": [
+                {
+                  "help": "",
+                  "name": "default",
+                  "value": 0
+                },
+                {
+                  "help": "hq 2 passes",
+                  "name": "slow",
+                  "value": 1
+                },
+                {
+                  "help": "hq 1 pass",
+                  "name": "medium",
+                  "value": 2
+                },
+                {
+                  "help": "hp 1 pass",
+                  "name": "fast",
+                  "value": 3
+                },
+                {
+                  "help": "fastest (lowest quality)",
+                  "name": "p1",
+                  "value": 12
+                },
+                {
+                  "help": "faster (lower quality)",
+                  "name": "p2",
+                  "value": 13
+                },
+                {
+                  "help": "fast (low quality)",
+                  "name": "p3",
+                  "value": 14
+                },
+                {
+                  "help": "medium (default)",
+                  "name": "p4",
+                  "value": 15
+                },
+                {
+                  "help": "slow (good quality)",
+                  "name": "p5",
+                  "value": 16
+                },
+                {
+                  "help": "slower (better quality)",
+                  "name": "p6",
+                  "value": 17
+                },
+                {
+                  "help": "slowest (best quality)",
+                  "name": "p7",
+                  "value": 18
+                }
+              ],
+              "defaultValue": 17,
+              "help": "Set the encoding preset",
+              "max": 18,
+              "min": 0,
+              "type": "int",
+              "unit": "preset",
+              "value": 17
+            },
+            "qmax": {
+              "defaultValue": -1,
+              "help": "Specifies the maximum QP used for rate control",
+              "max": 255,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "qmin": {
+              "defaultValue": -1,
+              "help": "Specifies the minimum QP used for rate control",
+              "max": 255,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "qp": {
+              "defaultValue": -1,
+              "help": "Constant quantization parameter rate control method",
+              "max": 255,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "qp_cb_offset": {
+              "defaultValue": 0,
+              "help": "Quantization parameter offset for cb channel",
+              "max": 12,
+              "min": -12,
+              "type": "int",
+              "value": 0
+            },
+            "qp_cr_offset": {
+              "defaultValue": 0,
+              "help": "Quantization parameter offset for cr channel",
+              "max": 12,
+              "min": -12,
+              "type": "int",
+              "value": 0
+            },
+            "rc": {
+              "constValues": [
+                {
+                  "help": "Constant QP mode",
+                  "name": "constqp",
+                  "value": 0
+                },
+                {
+                  "help": "Variable bitrate mode",
+                  "name": "vbr",
+                  "value": 1
+                },
+                {
+                  "help": "Constant bitrate mode",
+                  "name": "cbr",
+                  "value": 2
+                }
+              ],
+              "defaultValue": 2,
+              "help": "Override the preset rate-control",
+              "max": 2147483647,
+              "min": -1,
+              "type": "int",
+              "unit": "rc",
+              "value": 2
+            },
+            "rc-lookahead": {
+              "defaultValue": 0,
+              "help": "Number of frames to look ahead for rate-control",
+              "max": 2147483647,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "s12m_tc": {
+              "defaultValue": true,
+              "help": "Use timecode (if available)",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": true
+            },
+            "spatial-aq": {
+              "defaultValue": true,
+              "help": "set to 1 to enable Spatial AQ",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": true
+            },
+            "split_encode_mode": {
+              "constValues": [
+                {
+                  "help": "Disabled for all configurations",
+                  "name": "disabled",
+                  "value": 15
+                },
+                {
+                  "help": "Enabled or disabled depending on the preset and tuning info",
+                  "name": "auto",
+                  "value": 0
+                },
+                {
+                  "help": "Enabled with number of horizontal strips selected by the driver",
+                  "name": "forced",
+                  "value": 1
+                },
+                {
+                  "help": "Enabled with number of horizontal strips forced to 2 when number of NVENCs > 1",
+                  "name": "2",
+                  "value": 2
+                },
+                {
+                  "help": "Enabled with number of horizontal strips forced to 3 when number of NVENCs > 2",
+                  "name": "3",
+                  "value": 3
+                }
+              ],
+              "defaultValue": 0,
+              "help": "Specifies the split encoding mode",
+              "max": 15,
+              "min": 0,
+              "type": "int",
+              "unit": "split_encode_mode",
+              "value": 0
+            },
+            "surfaces": {
+              "defaultValue": 0,
+              "help": "Number of concurrent surfaces",
+              "max": 64,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "temporal-aq": {
+              "defaultValue": true,
+              "help": "set to 1 to enable Temporal AQ",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": true
+            },
+            "tier": {
+              "constValues": [
+                {
+                  "help": "",
+                  "name": "0",
+                  "value": 0
+                },
+                {
+                  "help": "",
+                  "name": "1",
+                  "value": 1
+                }
+              ],
+              "defaultValue": 0,
+              "help": "Set the encoding tier",
+              "max": 1,
+              "min": 0,
+              "type": "int",
+              "unit": "tier",
+              "value": 0
+            },
+            "tile-columns": {
+              "defaultValue": -1,
+              "help": "Number of tile columns to encode with",
+              "max": 64,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "tile-rows": {
+              "defaultValue": -1,
+              "help": "Number of tile rows to encode with",
+              "max": 64,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "timing-info": {
+              "defaultValue": false,
+              "help": "Include timing info in sequence/frame headers",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "tune": {
+              "constValues": [
+                {
+                  "help": "High quality",
+                  "name": "hq",
+                  "value": 1
+                },
+                {
+                  "help": "Low latency",
+                  "name": "ll",
+                  "value": 2
+                },
+                {
+                  "help": "Ultra low latency",
+                  "name": "ull",
+                  "value": 3
+                },
+                {
+                  "help": "Lossless",
+                  "name": "lossless",
+                  "value": 4
+                }
+              ],
+              "defaultValue": 2,
+              "help": "Set the encoding tuning info",
+              "max": 5,
+              "min": 1,
+              "type": "int",
+              "unit": "tune",
+              "value": 2
+            },
+            "weighted_pred": {
+              "defaultValue": false,
+              "help": "Enable weighted prediction",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "zerolatency": {
+              "defaultValue": true,
+              "help": "Set 1 to indicate zero latency operation (no reordering delay)",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": true
+            }
+          },
+          "longName": "NVIDIA NVENC av1 encoder",
+          "name": "av1_nvenc"
+        },
+        "software": {
+          "defaultOptions": {},
+          "longName": "Internal (Software)",
+          "name": "software"
+        }
+      },
+      "id": "av1",
+      "preferred": "av1_nvenc"
+    },
+    "h264": {
+      "coders": {
+        "h264_nvenc": {
+          "defaultOptions": {
+            "2pass": {
+              "constValues": [
+                {
+                  "name": "Automatic",
+                  "value": -1
+                },
+                {
+                  "name": "Disabled",
+                  "value": 0
+                },
+                {
+                  "name": "Enabled",
+                  "value": 1
+                }
+              ],
+              "defaultValue": -1,
+              "help": "Use 2pass encoding mode",
+              "isBoolean": true,
+              "max": 1,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "a53cc": {
+              "defaultValue": false,
+              "help": "Use A53 Closed Captions (if available)",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "aq-strength": {
+              "defaultValue": 9,
+              "help": "When Spatial AQ is enabled, this field is used to specify AQ strength. AQ strength scale is from 1 (low) - 15 (aggressive)",
+              "max": 15,
+              "min": 1,
+              "type": "int",
+              "value": 9
+            },
+            "aud": {
+              "defaultValue": false,
+              "help": "Use access unit delimiters",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "cbr": {
+              "defaultValue": false,
+              "help": "Use cbr encoding mode",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "cbr_padding": {
+              "defaultValue": false,
+              "help": "Pad the bitstream to ensure bitrate does not drop below the target in CBR mode",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "coder": {
+              "constValues": [
+                {
+                  "help": "",
+                  "name": "default",
+                  "value": -1
+                },
+                {
+                  "help": "",
+                  "name": "auto",
+                  "value": 0
+                },
+                {
+                  "help": "",
+                  "name": "cabac",
+                  "value": 1
+                },
+                {
+                  "help": "",
+                  "name": "cavlc",
+                  "value": 2
+                },
+                {
+                  "help": "",
+                  "name": "ac",
+                  "value": 1
+                },
+                {
+                  "help": "",
+                  "name": "vlc",
+                  "value": 2
+                }
+              ],
+              "defaultValue": -1,
+              "help": "Coder type",
+              "max": 2,
+              "min": -1,
+              "type": "int",
+              "unit": "coder",
+              "value": -1
+            },
+            "constrained-encoding": {
+              "defaultValue": false,
+              "help": "Enable constrainedFrame encoding where each slice in the constrained picture is independent of other slices",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "cq": {
+              "defaultValue": 0,
+              "help": "Set target quality level (0 to 51, 0 means automatic) for constant quality mode in VBR rate control",
+              "max": 51,
+              "min": 0,
+              "type": "float",
+              "value": 0
+            },
+            "delay": {
+              "defaultValue": 0,
+              "help": "Delay frame output by the given amount of frames",
+              "max": 2147483647,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "dpb_size": {
+              "defaultValue": 0,
+              "help": "Specifies the DPB size used for encoding (0 means automatic)",
+              "max": 2147483647,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "gpu": {
+              "constValues": [
+                {
+                  "help": "Pick the first device available",
+                  "name": "any",
+                  "value": -1
+                },
+                {
+                  "help": "List the available devices",
+                  "name": "list",
+                  "value": -2
+                }
+              ],
+              "defaultValue": -1,
+              "help": "Selects which NVENC capable GPU to use. First GPU is 0, second is 1, and so on.",
+              "max": 2147483647,
+              "min": -2,
+              "type": "int",
+              "unit": "gpu",
+              "value": -1
+            },
+            "init_qpB": {
+              "defaultValue": -1,
+              "help": "Initial QP value for B frame",
+              "max": 51,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "init_qpI": {
+              "defaultValue": -1,
+              "help": "Initial QP value for I frame",
+              "max": 51,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "init_qpP": {
+              "defaultValue": -1,
+              "help": "Initial QP value for P frame",
+              "max": 51,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "ldkfs": {
+              "defaultValue": 0,
+              "help": "Low delay key frame scale; Specifies the Scene Change frame size increase allowed in case of single frame VBV and CBR",
+              "max": 255,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "lookahead_level": {
+              "constValues": [
+                {
+                  "help": "",
+                  "name": "auto",
+                  "value": 15
+                },
+                {
+                  "help": "",
+                  "name": "0",
+                  "value": 0
+                },
+                {
+                  "help": "",
+                  "name": "1",
+                  "value": 1
+                },
+                {
+                  "help": "",
+                  "name": "2",
+                  "value": 2
+                },
+                {
+                  "help": "",
+                  "name": "3",
+                  "value": 3
+                }
+              ],
+              "defaultValue": 0,
+              "help": "Specifies the lookahead level. Higher level may improve quality at the expense of performance.",
+              "max": 15,
+              "min": -1,
+              "type": "int",
+              "unit": "lookahead_level",
+              "value": 0
+            },
+            "multipass": {
+              "constValues": [
+                {
+                  "help": "Single Pass",
+                  "name": "disabled",
+                  "value": 0
+                },
+                {
+                  "help": "Two Pass encoding is enabled where first Pass is quarter resolution",
+                  "name": "qres",
+                  "value": 1
+                },
+                {
+                  "help": "Two Pass encoding is enabled where first Pass is full resolution",
+                  "name": "fullres",
+                  "value": 2
+                }
+              ],
+              "defaultValue": 1,
+              "help": "Set the multipass encoding",
+              "max": 2,
+              "min": 0,
+              "type": "int",
+              "unit": "multipass",
+              "value": 1
+            },
+            "no-scenecut": {
+              "defaultValue": false,
+              "help": "When lookahead is enabled, set this to 1 to disable adaptive I-frame insertion at scene cuts",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "nonref_p": {
+              "defaultValue": false,
+              "help": "Set this to 1 to enable automatic insertion of non-reference P-frames",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "preset": {
+              "constValues": [
+                {
+                  "help": "",
+                  "name": "default",
+                  "value": 0
+                },
+                {
+                  "help": "hq 2 passes",
+                  "name": "slow",
+                  "value": 1
+                },
+                {
+                  "help": "hq 1 pass",
+                  "name": "medium",
+                  "value": 2
+                },
+                {
+                  "help": "hp 1 pass",
+                  "name": "fast",
+                  "value": 3
+                },
+                {
+                  "help": "",
+                  "name": "hp",
+                  "value": 4
+                },
+                {
+                  "help": "",
+                  "name": "hq",
+                  "value": 5
+                },
+                {
+                  "help": "",
+                  "name": "bd",
+                  "value": 6
+                },
+                {
+                  "help": "low latency",
+                  "name": "ll",
+                  "value": 7
+                },
+                {
+                  "help": "low latency hq",
+                  "name": "llhq",
+                  "value": 8
+                },
+                {
+                  "help": "low latency hp",
+                  "name": "llhp",
+                  "value": 9
+                },
+                {
+                  "help": "",
+                  "name": "lossless",
+                  "value": 10
+                },
+                {
+                  "help": "",
+                  "name": "losslesshp",
+                  "value": 11
+                },
+                {
+                  "help": "fastest (lowest quality)",
+                  "name": "p1",
+                  "value": 12
+                },
+                {
+                  "help": "faster (lower quality)",
+                  "name": "p2",
+                  "value": 13
+                },
+                {
+                  "help": "fast (low quality)",
+                  "name": "p3",
+                  "value": 14
+                },
+                {
+                  "help": "medium (default)",
+                  "name": "p4",
+                  "value": 15
+                },
+                {
+                  "help": "slow (good quality)",
+                  "name": "p5",
+                  "value": 16
+                },
+                {
+                  "help": "slower (better quality)",
+                  "name": "p6",
+                  "value": 17
+                },
+                {
+                  "help": "slowest (best quality)",
+                  "name": "p7",
+                  "value": 18
+                }
+              ],
+              "defaultValue": 17,
+              "help": "Set the encoding preset",
+              "max": 18,
+              "min": 0,
+              "type": "int",
+              "unit": "preset",
+              "value": 17
+            },
+            "qmax": {
+              "defaultValue": -1,
+              "help": "Specifies the maximum QP used for rate control",
+              "max": 51,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "qmin": {
+              "defaultValue": -1,
+              "help": "Specifies the minimum QP used for rate control",
+              "max": 51,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "qp": {
+              "defaultValue": -1,
+              "help": "Constant quantization parameter rate control method",
+              "max": 51,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "qp_cb_offset": {
+              "defaultValue": 0,
+              "help": "Quantization parameter offset for cb channel",
+              "max": 12,
+              "min": -12,
+              "type": "int",
+              "value": 0
+            },
+            "qp_cr_offset": {
+              "defaultValue": 0,
+              "help": "Quantization parameter offset for cr channel",
+              "max": 12,
+              "min": -12,
+              "type": "int",
+              "value": 0
+            },
+            "rc-lookahead": {
+              "defaultValue": 0,
+              "help": "Number of frames to look ahead for rate-control",
+              "max": 2147483647,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "s12m_tc": {
+              "defaultValue": true,
+              "help": "Use timecode (if available)",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": true
+            },
+            "spatial-aq": {
+              "defaultValue": true,
+              "help": "set to 1 to enable Spatial AQ",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": true
+            },
+            "spatial_aq": {
+              "defaultValue": false,
+              "help": "set to 1 to enable Spatial AQ",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "surfaces": {
+              "defaultValue": 0,
+              "help": "Number of concurrent surfaces",
+              "max": 64,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "temporal-aq": {
+              "defaultValue": true,
+              "help": "set to 1 to enable Temporal AQ",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": true
+            },
+            "temporal_aq": {
+              "defaultValue": false,
+              "help": "set to 1 to enable Temporal AQ",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "tune": {
+              "constValues": [
+                {
+                  "help": "High quality",
+                  "name": "hq",
+                  "value": 1
+                },
+                {
+                  "help": "Low latency",
+                  "name": "ll",
+                  "value": 2
+                },
+                {
+                  "help": "Ultra low latency",
+                  "name": "ull",
+                  "value": 3
+                },
+                {
+                  "help": "Lossless",
+                  "name": "lossless",
+                  "value": 4
+                }
+              ],
+              "defaultValue": 2,
+              "help": "Set the encoding tuning info",
+              "max": 4,
+              "min": 1,
+              "type": "int",
+              "unit": "tune",
+              "value": 2
+            },
+            "weighted_pred": {
+              "defaultValue": 0,
+              "help": "Set 1 to enable weighted prediction",
+              "max": 1,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "zerolatency": {
+              "defaultValue": true,
+              "help": "Set 1 to indicate zero latency operation (no reordering delay)",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": true
+            }
+          },
+          "longName": "NVIDIA NVENC H.264 encoder",
+          "name": "h264_nvenc"
+        },
+        "h264_qsv": {
+          "defaultOptions": {
+            "adaptive_b": {
+              "defaultValue": -1,
+              "help": "Adaptive B-frame placement",
+              "max": 1,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "adaptive_i": {
+              "defaultValue": -1,
+              "help": "Adaptive I-frame placement",
+              "max": 1,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "async_depth": {
+              "defaultValue": 1,
+              "help": "Maximum processing parallelism",
+              "max": 2147483647,
+              "min": 1,
+              "type": "int",
+              "value": 1
+            },
+            "aud": {
+              "defaultValue": false,
+              "help": "Insert the Access Unit Delimiter NAL",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "avbr_accuracy": {
+              "defaultValue": 0,
+              "help": "Accuracy of the AVBR ratecontrol (unit of tenth of percent)",
+              "max": 65535,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "avbr_convergence": {
+              "defaultValue": 0,
+              "help": "Convergence of the AVBR ratecontrol (unit of 100 frames)",
+              "max": 65535,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "b_strategy": {
+              "defaultValue": -1,
+              "help": "Strategy to choose between I/P/B-frames",
+              "max": 1,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "bitrate_limit": {
+              "defaultValue": -1,
+              "help": "Toggle bitrate limitations",
+              "max": 1,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "cavlc": {
+              "defaultValue": false,
+              "help": "Enable CAVLC",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "dblk_idc": {
+              "defaultValue": 0,
+              "help": "This option disable deblocking. It has value in range 0~2.",
+              "max": 2,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "dual_gfx": {
+              "constValues": [
+                {
+                  "help": "Disable HyperEncode mode",
+                  "name": "off",
+                  "value": 0
+                },
+                {
+                  "help": "Enable HyperEncode mode and return error if incompatible parameters during initialization",
+                  "name": "on",
+                  "value": 1
+                },
+                {
+                  "help": "Enable HyperEncode mode or fallback to single GPU if incompatible parameters during initialization",
+                  "name": "adaptive",
+                  "value": 2
+                }
+              ],
+              "defaultValue": 0,
+              "help": "Prefer processing on both iGfx and dGfx simultaneously",
+              "max": 2,
+              "min": 0,
+              "type": "int",
+              "unit": "dual_gfx",
+              "value": 0
+            },
+            "idr_interval": {
+              "defaultValue": 0,
+              "help": "Distance (in I-frames) between IDR frames",
+              "max": 2147483647,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "int_ref_cycle_dist": {
+              "defaultValue": -1,
+              "help": "Distance between the beginnings of the intra-refresh cycles in frames",
+              "max": 32767,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "int_ref_cycle_size": {
+              "defaultValue": -1,
+              "help": "Number of frames in the intra refresh cycle",
+              "max": 65535,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "int_ref_qp_delta": {
+              "defaultValue": -32768,
+              "help": "QP difference for the refresh MBs",
+              "max": 32767,
+              "min": -32768,
+              "type": "int",
+              "value": -32768
+            },
+            "int_ref_type": {
+              "constValues": [
+                {
+                  "help": "",
+                  "name": "none",
+                  "value": 0
+                },
+                {
+                  "help": "",
+                  "name": "vertical",
+                  "value": 1
+                },
+                {
+                  "help": "",
+                  "name": "horizontal",
+                  "value": 2
+                },
+                {
+                  "help": "",
+                  "name": "slice",
+                  "value": 3
+                }
+              ],
+              "defaultValue": -1,
+              "help": "Intra refresh type. B frames should be set to 0.",
+              "max": 65535,
+              "min": -1,
+              "type": "int",
+              "unit": "int_ref_type",
+              "value": -1
+            },
+            "look_ahead": {
+              "defaultValue": false,
+              "help": "Use VBR algorithm with look ahead",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "look_ahead_depth": {
+              "defaultValue": 0,
+              "help": "Depth of look ahead in number frames",
+              "max": 100,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "look_ahead_downsampling": {
+              "constValues": [
+                {
+                  "help": "",
+                  "name": "unknown",
+                  "value": 0
+                },
+                {
+                  "help": "",
+                  "name": "auto",
+                  "value": 0
+                },
+                {
+                  "help": "",
+                  "name": "off",
+                  "value": 1
+                },
+                {
+                  "help": "",
+                  "name": "2x",
+                  "value": 2
+                },
+                {
+                  "help": "",
+                  "name": "4x",
+                  "value": 3
+                }
+              ],
+              "defaultValue": 0,
+              "help": "Downscaling factor for the frames saved for the lookahead analysis",
+              "max": 3,
+              "min": 0,
+              "type": "int",
+              "unit": "look_ahead_downsampling",
+              "value": 0
+            },
+            "low_delay_brc": {
+              "constValues": [
+                {
+                  "name": "Automatic",
+                  "value": -1
+                },
+                {
+                  "name": "Disabled",
+                  "value": 0
+                },
+                {
+                  "name": "Enabled",
+                  "value": 1
+                }
+              ],
+              "defaultValue": 1,
+              "help": "Allow to strictly obey avg frame size",
+              "isBoolean": true,
+              "max": 1,
+              "min": -1,
+              "type": "int",
+              "value": 1
+            },
+            "max_dec_frame_buffering": {
+              "defaultValue": 0,
+              "help": "Maximum number of frames buffered in the DPB",
+              "max": 65535,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "max_frame_size": {
+              "defaultValue": -1,
+              "help": "Maximum encoded frame size in bytes",
+              "max": 2147483647,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "max_frame_size_i": {
+              "defaultValue": -1,
+              "help": "Maximum encoded I frame size in bytes",
+              "max": 2147483647,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "max_frame_size_p": {
+              "defaultValue": -1,
+              "help": "Maximum encoded P frame size in bytes",
+              "max": 2147483647,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "max_qp_b": {
+              "defaultValue": -1,
+              "help": "Maximum video quantizer scale for B frame",
+              "max": 51,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "max_qp_i": {
+              "defaultValue": -1,
+              "help": "Maximum video quantizer scale for I frame",
+              "max": 51,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "max_qp_p": {
+              "defaultValue": -1,
+              "help": "Maximum video quantizer scale for P frame",
+              "max": 51,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "mbbrc": {
+              "defaultValue": -1,
+              "help": "MB level bitrate control",
+              "max": 1,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "min_qp_b": {
+              "defaultValue": -1,
+              "help": "Minimum video quantizer scale for B frame",
+              "max": 51,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "min_qp_i": {
+              "defaultValue": -1,
+              "help": "Minimum video quantizer scale for I frame",
+              "max": 51,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "min_qp_p": {
+              "defaultValue": -1,
+              "help": "Minimum video quantizer scale for P frame",
+              "max": 51,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "p_strategy": {
+              "defaultValue": 0,
+              "help": "Enable P-pyramid: 0-default 1-simple 2-pyramid(bf need to be set to 0).",
+              "max": 2,
+              "min": 0,
+              "type": "int",
+              "value": 0
+            },
+            "pic_timing_sei": {
+              "defaultValue": true,
+              "help": "Insert picture timing SEI with pic_struct_syntax element",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": true
+            },
+            "preset": {
+              "constValues": [
+                {
+                  "help": "",
+                  "name": "veryfast",
+                  "value": 7
+                },
+                {
+                  "help": "",
+                  "name": "faster",
+                  "value": 6
+                },
+                {
+                  "help": "",
+                  "name": "fast",
+                  "value": 5
+                },
+                {
+                  "help": "",
+                  "name": "medium",
+                  "value": 4
+                },
+                {
+                  "help": "",
+                  "name": "slow",
+                  "value": 3
+                },
+                {
+                  "help": "",
+                  "name": "slower",
+                  "value": 2
+                },
+                {
+                  "help": "",
+                  "name": "veryslow",
+                  "value": 1
+                }
+              ],
+              "defaultValue": 4,
+              "help": "",
+              "max": 7,
+              "min": 0,
+              "type": "int",
+              "unit": "preset",
+              "value": 4
+            },
+            "rdo": {
+              "defaultValue": -1,
+              "help": "Enable rate distortion optimization",
+              "max": 1,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "recovery_point_sei": {
+              "defaultValue": -1,
+              "help": "Insert recovery point SEI messages",
+              "max": 1,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "repeat_pps": {
+              "defaultValue": false,
+              "help": "repeat pps for every frame",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "single_sei_nal_unit": {
+              "defaultValue": -1,
+              "help": "Put all the SEI messages into one NALU",
+              "max": 1,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            },
+            "skip_frame": {
+              "constValues": [
+                {
+                  "help": "Frame skipping is disabled",
+                  "name": "no_skip",
+                  "value": 0
+                },
+                {
+                  "help": "Encoder inserts into bitstream frame where all macroblocks are encoded as skipped",
+                  "name": "insert_dummy",
+                  "value": 1
+                },
+                {
+                  "help": "Encoder inserts nothing into bitstream",
+                  "name": "insert_nothing",
+                  "value": 2
+                },
+                {
+                  "help": "skip_frame metadata indicates the number of missed frames before the current frame",
+                  "name": "brc_only",
+                  "value": 3
+                }
+              ],
+              "defaultValue": 0,
+              "help": "Allow frame skipping",
+              "max": 3,
+              "min": 0,
+              "type": "int",
+              "unit": "skip_frame",
+              "value": 0
+            },
+            "vcm": {
+              "defaultValue": false,
+              "help": "Use the video conferencing mode ratecontrol",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            }
+          },
+          "longName": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (Intel Quick Sync Video acceleration)",
+          "name": "h264_qsv"
+        },
+        "openh264": {
+          "defaultOptions": {},
+          "longName": "Cisco H264 Encoder (Software)",
+          "name": "openh264"
+        }
+      },
+      "id": "h264",
+      "preferred": "h264_nvenc"
+    },
+    "vp8": {
+      "coders": {
+        "software": {
+          "defaultOptions": {},
+          "longName": "Internal (Software)",
+          "name": "software"
+        }
+      },
+      "id": "vp8",
+      "preferred": "software"
+    },
+    "vp9": {
+      "coders": {
+        "software": {
+          "defaultOptions": {},
+          "longName": "Internal (Software)",
+          "name": "software"
+        }
+      },
+      "id": "vp9",
+      "preferred": "software"
+    }
+  },
+  "decoders": {
+    "av1": {
+      "coders": {
+        "av1_cuvid": {
+          "defaultOptions": {
+            "deint": {
+              "constValues": [
+                {
+                  "help": "Weave deinterlacing (do nothing)",
+                  "name": "weave",
+                  "value": 0
+                },
+                {
+                  "help": "Bob deinterlacing",
+                  "name": "bob",
+                  "value": 1
+                },
+                {
+                  "help": "Adaptive deinterlacing",
+                  "name": "adaptive",
+                  "value": 2
+                }
+              ],
+              "defaultValue": 0,
+              "help": "Set deinterlacing mode",
+              "max": 2,
+              "min": 0,
+              "type": "int",
+              "unit": "deint",
+              "value": 0
+            },
+            "drop_second_field": {
+              "defaultValue": false,
+              "help": "Drop second field when deinterlacing",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "surfaces": {
+              "defaultValue": -1,
+              "help": "Maximum surfaces to be used for decoding",
+              "max": 2147483647,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            }
+          },
+          "longName": "Nvidia CUVID AV1 decoder",
+          "name": "av1_cuvid"
+        },
+        "av1_qsv": {
+          "defaultOptions": {
+            "async_depth": {
+              "defaultValue": 4,
+              "help": "Internal parallelization depth, the higher the value the higher the latency.",
+              "max": 2147483647,
+              "min": 1,
+              "type": "int",
+              "value": 4
+            },
+            "gpu_copy": {
+              "constValues": [
+                {
+                  "help": "",
+                  "name": "default",
+                  "value": 0
+                },
+                {
+                  "help": "",
+                  "name": "on",
+                  "value": 1
+                },
+                {
+                  "help": "",
+                  "name": "off",
+                  "value": 2
+                }
+              ],
+              "defaultValue": 0,
+              "help": "A GPU-accelerated copy between video and system memory",
+              "max": 2,
+              "min": 0,
+              "type": "int",
+              "unit": "gpu_copy",
+              "value": 0
+            }
+          },
+          "longName": "AV1 video (Intel Quick Sync Video acceleration)",
+          "name": "av1_qsv"
+        },
+        "software": {
+          "defaultOptions": {},
+          "longName": "Internal (Software)",
+          "name": "software"
+        }
+      },
+      "id": "av1",
+      "preferred": "av1_cuvid"
+    },
+    "h264": {
+      "coders": {
+        "h264_cuvid": {
+          "defaultOptions": {
+            "deint": {
+              "constValues": [
+                {
+                  "help": "Weave deinterlacing (do nothing)",
+                  "name": "weave",
+                  "value": 0
+                },
+                {
+                  "help": "Bob deinterlacing",
+                  "name": "bob",
+                  "value": 1
+                },
+                {
+                  "help": "Adaptive deinterlacing",
+                  "name": "adaptive",
+                  "value": 2
+                }
+              ],
+              "defaultValue": 0,
+              "help": "Set deinterlacing mode",
+              "max": 2,
+              "min": 0,
+              "type": "int",
+              "unit": "deint",
+              "value": 0
+            },
+            "drop_second_field": {
+              "defaultValue": false,
+              "help": "Drop second field when deinterlacing",
+              "isBoolean": true,
+              "max": 1,
+              "min": 0,
+              "type": "bool",
+              "value": false
+            },
+            "surfaces": {
+              "defaultValue": -1,
+              "help": "Maximum surfaces to be used for decoding",
+              "max": 2147483647,
+              "min": -1,
+              "type": "int",
+              "value": -1
+            }
+          },
+          "longName": "Nvidia CUVID H264 decoder",
+          "name": "h264_cuvid"
+        },
+        "h264_qsv": {
+          "defaultOptions": {
+            "async_depth": {
+              "defaultValue": 4,
+              "help": "Internal parallelization depth, the higher the value the higher the latency.",
+              "max": 2147483647,
+              "min": 1,
+              "type": "int",
+              "value": 4
+            },
+            "gpu_copy": {
+              "constValues": [
+                {
+                  "help": "",
+                  "name": "default",
+                  "value": 0
+                },
+                {
+                  "help": "",
+                  "name": "on",
+                  "value": 1
+                },
+                {
+                  "help": "",
+                  "name": "off",
+                  "value": 2
+                }
+              ],
+              "defaultValue": 0,
+              "help": "A GPU-accelerated copy between video and system memory",
+              "max": 2,
+              "min": 0,
+              "type": "int",
+              "unit": "gpu_copy",
+              "value": 0
+            }
+          },
+          "longName": "H264 video (Intel Quick Sync Video acceleration)",
+          "name": "h264_qsv"
+        },
+        "openh264": {
+          "defaultOptions": {},
+          "longName": "Cisco H264 Decoder (Software)",
+          "name": "openh264"
+        }
+      },
+      "id": "h264",
+      "preferred": "h264_cuvid"
+    },
+    "vp8": {
+      "coders": {
+        "software": {
+          "defaultOptions": {},
+          "longName": "Internal (Software)",
+          "name": "software"
+        }
+      },
+      "id": "vp8",
+      "preferred": "software"
+    },
+    "vp9": {
+      "coders": {
+        "software": {
+          "defaultOptions": {},
+          "longName": "Internal (Software)",
+          "name": "software"
+        }
+      },
+      "id": "vp9",
+      "preferred": "software"
+    }
+  }
+}

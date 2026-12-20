@@ -1,0 +1,89 @@
+{
+  "kind": "f08-channel-card-device-pixel-snap-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, locked to 127.0.0.1:9987, stopped after capture",
+    "sameState": "web duplicate localStorage.tsweb_identity = 11xOUrxL73imG27B+fNwVUxjV3k= (renamed Brokeyuan1), directory history seeded with TS6 Parity VM, local mic muted, remote Brokeyuan selected, duplicate self row hidden in the tree, pointer moved to (5,5)"
+  },
+  "problem": {
+    "before": "The 30px channel card is laid out at CSS y=151 with a 30px height. At DPR 1.5 that is a 226.5 device-pixel edge, so Chrome anti-aliased the top, bottom and right edges at 50% while CEF snapped the same card to full rows 227..271. Each of the 8 cards contributed two half-covered edge rows across its width.",
+    "beforeCardEdgeRowsOver16Pixels": 7499,
+    "beforeTreeOver16": 7.1868,
+    "beforeTreeAny": 8.9011,
+    "beforeTreeRawAny": 29.8763,
+    "beforeTreeOver32": 5.9119,
+    "beforeTreeMeanAbs": 4.1614
+  },
+  "diagnosis": {
+    "cardBands": "Native cards occupy rows 227..271, 353..397, 419..463, 485..529, 551..595, 617..661, 683..696 at x=405..1030. The web painted rows 227..270 plus 50% blends at 226 and 271; the right edge ended at device x=988.5 instead of 989.0.",
+    "rejectedFix": "Changing inset by 1/3 CSS px moved getBoundingClientRect to y=235.328 but the raster stayed at the old half-pixel edge, because Blink snaps layout boxes to whole CSS pixels before painting. The inset-only variant was reverted.",
+    "workingFix": "A transform is applied after layout snapping. translate(0.3333px, 0.3333px) moves the card half a device pixel at DPR 1.5, landing its raster edges on whole device pixels."
+  },
+  "fix": {
+    "css": "public/css/teamspeak.css: @media (min-resolution: 1.49dppx) and (max-resolution: 1.51dppx) { .tree-row .channel-item:not(.channel-spacer) > .ts-server-tree-item-background-no-image { transform: translate(0.3333px, 0.3333px); } }",
+    "scope": "Only the base channel-card background layer is transformed; other DPRs and the separate hover highlight layer are untouched.",
+    "test": "scripts/bottom-toolbar-native.node-test.mjs asserts the media query and transform declaration."
+  },
+  "after": {
+    "cardEdgeRowsOver16Pixels": 694,
+    "gradientCleanArea": {
+      "box": "x=700..980 inside card bands",
+      "over16PixelsByBand": [39, 0, 0, 0, 0, 39],
+      "note": "The pure-gradient interior matches within 1 unit; the 39-pixel residues are on the first/last partial cards, not the card gradient edges."
+    },
+    "tree": {"any": 7.1119, "rawAny": 27.3968, "over16": 5.4143, "over32": 4.4698, "meanAbs": 3.6571},
+    "full": {"any": 15.1916, "rawAny": 26.976, "over16": 8.3681, "over32": 6.5656, "meanAbs": 6.3791},
+    "topbar": {"any": 4.9651, "over16": 4.674},
+    "sidebar": {"any": 21.177, "rawAny": 29.8401, "over16": 14.3699},
+    "detailsHeader": {"any": 49.1922, "over16": 2.7849},
+    "detailsBody": {"any": 12.0673, "over16": 8.4654},
+    "failedRegions": []
+  },
+  "delta": {
+    "cardEdgeRowsOver16Pixels": -6805,
+    "treeAnyPoints": -1.7892,
+    "treeRawAnyPoints": -2.4795,
+    "treeOver16Points": -1.7725,
+    "treeOver32Points": -1.4421,
+    "treeMeanAbs": -0.5043,
+    "fullAnyPoints": -0.6144,
+    "fullRawAnyPoints": -0.8517,
+    "fullOver16Points": -0.6087,
+    "fullOver32Points": -0.4952,
+    "fullMeanAbs": -0.1744
+  },
+  "remaining": {
+    "cardInterior": "Within the same card bands, about 8669 pixels remain over 16. They are channel icons, avatars, text and interior +/-1 dithering, not the card gradient edges. The gradient interior now matches pixel-for-pixel apart from occasional 1-unit dithering.",
+    "notClaimed": "tree rawAny is 27.3968% and full rawAny 26.976%; this is not byte-identical.",
+    "icon": "The server-header icon still contributes about 1.98 over16 points."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1632/1632 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-channel-card-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-channel-card-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak client connected to Primaryuan read-only; no channel switch, permission, ban or Talk Power writes",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-channel-card-web-982-20261213.png",
+    "treeSideBySide": "artifacts/ts6-f07-channel-card-sbs-tree-20261213.png",
+    "treeDiffOver16": "artifacts/ts6-f07-channel-card-diff-tree-20261213.png",
+    "measure": "artifacts/ts6-f07-channel-card-web-measure-20261213.json",
+    "gateJson": "artifacts/ts6-f07-channel-card-gates-982-20261213.json",
+    "nativeGeometry": "artifacts/ts6-f07-channel-card-native-bands-20261213.json"
+  }
+}

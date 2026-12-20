@@ -1,0 +1,31 @@
+{
+  "realTS3": true,
+  "baseUrl": "http://127.0.0.1:2027/",
+  "sourceHashes": {
+    "main": "5ffa53f4942ece9bab11bd02c17e41195d2458be6ca768a2a7cd62f45ce8698f",
+    "module": "71f063dce96246c005dbcd21ad2061c37d3ae166fc62b94b1f92ce93bf403294",
+    "css": "58e9c22068a0ebf5cca8fa00d8c7d28370cbe0556a9385bb67dffc7f9db4f730",
+    "html": "5f63c51e88d0a6b8bf163df97edbc233f0a674cc7f68d2d26834da84961ef6f5"
+  },
+  "geometry": {
+    "width1280": 480,
+    "height1280": 756,
+    "width854": 260,
+    "width521": 260,
+    "resizeHandleWidth": 9,
+    "grabberWidth": 2,
+    "grabberHeight": 60
+  },
+  "drag": {
+    "transitionWhileDragging": "all 0s",
+    "edgesShown": true,
+    "closeHighlightAtDelta365": false,
+    "closeHighlightAtDelta366": true,
+    "closeTransitionOnRelease": "0.2s",
+    "expandHighlightAtDelta421": false,
+    "expandHighlightAtDelta422": true,
+    "expandedToServerInformation": true
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

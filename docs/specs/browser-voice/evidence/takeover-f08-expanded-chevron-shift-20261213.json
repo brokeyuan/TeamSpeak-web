@@ -1,0 +1,115 @@
+{
+  "kind": "f08-expanded-chevron-shift-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 14856 on 127.0.0.1:9987 read-only, --force-device-scale-factor=1.5, placement 981x519 normal restored before launch",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "tree": {
+      "any": 0.511,
+      "rawAny": 18.1707,
+      "over16": 0.0383,
+      "over32": 0.0241,
+      "meanAbs": 0.1534
+    },
+    "full": {
+      "any": 12.458,
+      "rawAny": 23.7003,
+      "over16": 6.13,
+      "over32": 4.5246,
+      "meanAbs": 4.8157
+    },
+    "treeOver16Pixels": 151,
+    "treeOver32Pixels": 95,
+    "largestClusters": [
+      "x=958..970, y=244..250: 21 px expanded chevron",
+      "x=958..970, y=634..640: 21 px expanded chevron",
+      "x=958..968, y=247..253: 17 px chevron AA",
+      "x=958..968, y=637..643: 17 px chevron AA"
+    ]
+  },
+  "findings": {
+    "cause": "The remaining x=958..970 cluster is the expanded channel chevron, not a group badge. Its computed transform was none while CEF places the expanded chevron half a device row lower than Chrome.",
+    "collapsedFree": "The pry and CS2 rows are expanded, so the existing .collapsed rotate rule did not apply. CSS overrides on .collapsed produced no change (151).",
+    "fit": {
+      "translateY03333": 73,
+      "translateY025": 103,
+      "translateY04": 97,
+      "translateY05": 117,
+      "translateY06667": 137,
+      "translateYneg06667": 205
+    },
+    "decision": "translateY(0.3333px) on .ts-expander:not(.collapsed) .ts-expander-chevron is the only tested value that removes both chevron clusters."
+  },
+  "fix": "Inside the DPR 1.5 media query: .tree-row .ts-expander:not(.collapsed) .ts-expander-chevron { transform: translateY(0.3333px); }. Collapsed rotation remains untouched.",
+  "after": {
+    "tree": {
+      "any": 0.4912,
+      "rawAny": 17.7244,
+      "over16": 0.0185,
+      "over32": 0.0043,
+      "meanAbs": 0.1407
+    },
+    "full": {
+      "any": 12.4559,
+      "rawAny": 23.551,
+      "over16": 6.1277,
+      "over32": 4.5227,
+      "meanAbs": 4.8198
+    },
+    "treeOver16Pixels": 73,
+    "treeOver32Pixels": 17,
+    "expandedChevronOver16": 0,
+    "largestRemainingClusters": [
+      "x=1019..1029, y=595..599: 14 px scrollbar cap",
+      "x=719, y=193..203: 11 px single column",
+      "x=436..442, y=196..202: 10 px heading shadow edge",
+      "x=457..464, y=283: 8 px member top edge",
+      "x=981..985, y=199..202: 5 px heading right corner"
+    ],
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.0198,
+    "treeOver16Pixels": -78,
+    "treeOver32Points": -0.0198,
+    "treeOver32Pixels": -78,
+    "treeRawAnyPoints": -0.4463,
+    "treeMeanAbs": -0.0127,
+    "fullOver16Points": -0.0023,
+    "fullOver32Points": -0.0019,
+    "fullRawAnyPoints": -0.1493,
+    "fullMeanAbs": 0.0041,
+    "note": "Full meanAbs rises slightly because the live sidebar state in this capture differs from the previous frame; tree metrics isolate the chevron change."
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-chevronfinal-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-chevronfinal-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-chevronfinal-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-chevronfinal-web-982-20261213.png",
+    "screenshotSha256": "158bc6f1ac95db4108b84e6a04a6154d9761782c43aed0f1b2f4b1bee177877d",
+    "measure": "artifacts/ts6-f07-chevronfinal-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-chevronfinal-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-chevronfinal-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-chevronfinal-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-headingcorner-final-web-982-20261213.png",
+    "nativeStable": "artifacts/ts6-native-stable5-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui client page remains",
+    "native14856": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "kind": "f08-native-svg-header-icon-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "nativeSource": {
+    "structure": "The header icon is not a CSS ring stack: .tsv-view-banner .tsv-view-image contains an inline SVG name=\"server\" (viewBox 0 0 22 22, 55x55 CSS) plus the 55x55 server <img> masked by images/icons/server_mask.svg.",
+    "svgRect": [310, 71.75, 55, 55],
+    "stackRect": [310, 71.75, 55, 55],
+    "mask": "url(\"tsui://default/images/icons/server_mask.svg\") 50% 50% no-repeat",
+    "image": {
+      "src": "tsic://.../icons/icon_924762630",
+      "rect": [310, 71.75, 55, 55],
+      "objectFit": "fill",
+      "width": "55px",
+      "height": "55px"
+    },
+    "filter": "The native stylesheet applies drop-shadow(0 0 2px var(--tsv-shadow-color)) to the SVG only; computed value is drop-shadow(rgba(29, 31, 32, 0.4) 0px 0px 2px).",
+    "fills": {
+      "outer": "rgb(226,236,247)",
+      "shade2": "rgb(161,183,204)",
+      "shade1": "rgb(205,221,242)",
+      "bg": "rgb(47,51,55)",
+      "shade3": "rgb(227,237,248)"
+    }
+  },
+  "implementation": {
+    "assets": [
+      "public/images/icons/server_mask.svg copied byte-for-byte from the MSI extract",
+      "public/images/icons/server_header.svg baked from artifacts/ts6-native-icon-svg-20261213.json svgHtml with the native class fills inlined"
+    ],
+    "markup": "public/index.html now renders <img class=\"server-heading-icon-frame\" src=\"/images/icons/server_header.svg\"> under the existing #server-heading-icon-image.",
+    "css": "The old CSS approximation (clip-path hexagon, background rgb(190 198 207), ::before/::after rings, scale(1.025), 0 2px 4px shadow) is removed. The image uses the native server_mask.svg, the frame uses the native drop-shadow, and the image is phase-fitted with translateY(-0.1667px).",
+    "fallback": "With no server icon the JS hides #server-heading-icon-image and the native SVG frame remains visible, matching the native no-icon state."
+  },
+  "findings": {
+    "standaloneSvgNamespace": "The native inline SVG has no xmlns on its root. Served as image/svg+xml it rendered blank in Chrome; adding xmlns=\"http://www.w3.org/2000/svg\" to the root fixed the frame. This is why the first capture still showed Chrome's broken-image placeholder.",
+    "svgVsInline": "An inline SVG replacement of the frame produced exactly the same raster as the baked SVG image (icon over16 1390 at the same offsets), so the file stays an <img>.",
+    "maskAndFit": "mask-size:auto, mask-size:100% 100% and object-fit:contain all measured identically; the mask is the correct native mask and edge fit is not the residual driver.",
+    "shadowRequired": "Removing the native drop-shadow raised icon over16 from 1390 to 2003. The previous 0 2px 4px 25% shadow measured 1150 versus 872 for the native shadow at the final phase.",
+    "phase": "Y-phase sweep at container level: 0 1037, -0.1667 915, -0.25 1010, +0.25 1464, +0.5 1549. Moving only the server image by -0.1667 with the frame at the natural 71.5 box gave 872, the best combination."
+  },
+  "metrics": {
+    "baselineNote": "Before values are remeasured on artifacts/ts6-f07-title-multiply-layout2-web-982-20261213.png (the 3429 tree baseline). The older header-over16 2043 belonged to a pre-multiply capture; on this baseline the same header crop is 1926.",
+    "iconCropDevicePx": [465, 107, 548, 191],
+    "iconOver16": {
+      "before": 1221,
+      "after": 872,
+      "delta": -349
+    },
+    "headerCropDevicePx": [420, 66, 1004, 204],
+    "headerOver16": {
+      "before": 1926,
+      "after": 1577,
+      "delta": -349
+    },
+    "tree": {
+      "before": {
+        "any": 5.4989,
+        "rawAny": 39.8672,
+        "over16": 3.406,
+        "over32": 2.5163,
+        "meanAbs": 2.145
+      },
+      "after": {
+        "any": 5.1363,
+        "rawAny": 39.7178,
+        "over16": 3.3173,
+        "over32": 2.4833,
+        "meanAbs": 2.1073
+      },
+      "delta": {
+        "any": -0.3626,
+        "rawAny": -0.1494,
+        "over16": -0.0887,
+        "over32": -0.033,
+        "meanAbs": -0.0377,
+        "over16Pixels": -349
+      }
+    },
+    "full": {
+      "before": {
+        "any": 14.2641,
+        "rawAny": 31.2475,
+        "over16": 7.3267,
+        "over32": 5.421,
+        "meanAbs": 5.5311
+      },
+      "after": {
+        "any": 14.1395,
+        "rawAny": 31.1962,
+        "over16": 7.2963,
+        "over32": 5.4096,
+        "meanAbs": 5.5182
+      },
+      "delta": {
+        "any": -0.1246,
+        "rawAny": -0.0513,
+        "over16": -0.0304,
+        "over32": -0.0114,
+        "meanAbs": -0.0129
+      }
+    },
+    "failedRegions": []
+  },
+  "remaining": {
+    "icon": "872 over16 remain in the icon crop, mostly the 64x64 server image scaled to 55x55 by Chrome versus CEF and the hexagon edge antialias; the SVG frame, mask and shadow are now the native structures.",
+    "title": "The title stays at 3429 over16 from the previous multiply calibration; this change touches only the header icon.",
+    "scrollbar": "The scrollbar edge remains about 589 over16."
+  },
+  "verification": {
+    "capturePageErrors": [],
+    "captureFailedRequests": [],
+    "captureHttpErrors": [
+      "501 POST http://127.0.0.1:2055/api/myts/verify (x2, pre-existing, TSWEB_MYTS_VERIFY_CDP not configured)"
+    ],
+    "typecheck": "exit 0, artifacts/ts6-header-icon-native-svg-typecheck-20261213.log",
+    "full": "1635/1635 pass, 0 fail, artifacts/ts6-header-icon-native-svg-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-header-icon-native-svg-web-982-20261213.png",
+    "screenshotSha256": "079d36fb19ced7b3f917362da33518f13c6268217d0ade1e2a4cbd9ac2b4c385",
+    "measure": "artifacts/ts6-f07-header-icon-native-svg-measure-20261213.json",
+    "gates": "artifacts/ts6-f07-header-icon-native-svg-gates-982-20261213.json",
+    "sideBySide": "artifacts/ts6-f07-header-icon-native-svg-sbs-20261213.png",
+    "diff": "artifacts/ts6-f07-header-icon-native-svg-diff-20261213.png",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native21992": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "no stop/restart of 22828, 47956, 19652 or 66604",
+    "parityProgress": "unchanged"
+  }
+}

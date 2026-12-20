@@ -1,0 +1,37 @@
+{
+  "kind": "dark-channel-title-direct-frame-fix",
+  "date": "2026-12-14",
+  "component": "component:tsservertreeitemchannel",
+  "symptom": {
+    "observed": "the current dark channel title 摸鱼休息区 rendered as an opaque white slab with black text",
+    "whiteRun": "11 consecutive device rows (509..519) each containing a 97px contiguous #fafafa+ run at x=513..609",
+    "cause": "native-title.js treated every dark white title as selected and used the direct native capture path; direct alpha extraction inverts white-on-transparent glyphs into an opaque white background",
+    "source": "public/js/native-title.js: applyNativeTitle selected -> ensureDirectFrame"
+  },
+  "fix": {
+    "file": "public/js/native-title.js",
+    "change": "add shouldUseDirectNativeTitle({selected, theme, color}); return false for theme=dark, so dark selected/current titles use the tinted alpha frame instead of direct capture",
+    "lightBehavior": "unchanged: selected/current or non-#1a1a1a light titles still use direct frames",
+    "test": "scripts/native-title.node-test.mjs dark selected titles avoid opaque direct captures"
+  },
+  "verification": {
+    "beforeScreenshot": "artifacts/ts6-dark-parity-web-982-20261214.png",
+    "beforeSha256": "1c942e5de47bc281f026ec8935f92e4a89b3ec2a9ba5f6506e08e6522b02b8c4",
+    "beforeLongestWhiteRunPx": 97,
+    "beforeWhiteRunRows": [509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519],
+    "afterScreenshot": "artifacts/ts6-dark-parity-web-titlefix-982-20261214.png",
+    "afterSha256": "183616c09f1d51fa735297d9da3d055c73f850a750a6aaec73e82dc70cff68d6",
+    "afterLongestWhiteRunPx": 16,
+    "afterWhiteSlabRemoved": true,
+    "targetedTest": "5/5 pass",
+    "typecheck": "exit 0, artifacts/ts6-dark-titlefix-typecheck-20261214.log",
+    "fullTest": "1639/1639 pass, artifacts/ts6-dark-titlefix-full-test-final-20261214.log"
+  },
+  "boundary": {
+    "darkStrictVisual": "superseded by the 400x200 dark member-row pass at 0.9940556 after the opaque-band guard and avatar wait",
+    "confound": "the grey channel icons in the earlier post-fix run were unloaded channel avatars, not native icon capture failures; the capture now waits for avatars before measuring",
+    "darkReference": "docs/specs/browser-voice/evidence/dark/native-dark-reference-20261214.json",
+    "darkVisualEvidence": "docs/specs/browser-voice/evidence/visual/component-tsservertreeclientinactivestatus-dark-crop-20261214.json",
+    "parityProgress": "components CSV hash is now 44c8e1aa...20aa036e0 after the active-status external blocker marker; strict canonical components remain 10/413"
+  }
+}

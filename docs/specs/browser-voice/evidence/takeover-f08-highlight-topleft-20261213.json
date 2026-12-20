@@ -1,0 +1,104 @@
+{
+  "kind": "f08-highlight-top-left-cap-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "baseline": {
+    "tree": {
+      "any": 0.914,
+      "rawAny": 18.8937,
+      "over16": 0.3302,
+      "over32": 0.2291,
+      "meanAbs": 0.3362
+    },
+    "full": {
+      "any": 12.601,
+      "rawAny": 23.9523,
+      "over16": 6.2346,
+      "over32": 4.5999,
+      "meanAbs": 4.8869
+    },
+    "topBorderOver16": 32,
+    "rowOver16": 251
+  },
+  "findings": {
+    "leftCurve": "The 4-row top strip covers y=283..286 but the capsule's left curve continues to y=295 at x=441..459, leaving 32 over16.",
+    "narrowStrip": "A 30x14 device native strip from clip [290,188.6667,20,9] covers x=435..465, y=283..296. Overlaying it at the highlight left/top with z-index 3 removes the top residual without covering the name.",
+    "result": "topBorder 32→0, row 251→202, tree over16 1300→1251; over32 also 902→861."
+  },
+  "fix": "Server highlight-caps now also returns topLeft/topLeftWidth/topLeftHeight from the native highlight. Client appends a third pixelated cap at the highlight top-left.",
+  "after": {
+    "tree": {
+      "any": 0.8973,
+      "rawAny": 18.7314,
+      "over16": 0.3177,
+      "over32": 0.2187,
+      "meanAbs": 0.325
+    },
+    "full": {
+      "any": 12.5952,
+      "rawAny": 23.897,
+      "over16": 6.2303,
+      "over32": 4.5964,
+      "meanAbs": 4.883
+    },
+    "topBorderOver16": 0,
+    "rowOver16": 202,
+    "muteCropOver16": 20,
+    "avatarCropOver16": 23,
+    "nameCropOver16": 0,
+    "bottomBorderOver16": 0,
+    "pillOver16": 0,
+    "pryOver16": 0,
+    "scrollbarRegionOver16": 0,
+    "serverIconOver16": 0,
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.0125,
+    "treeOver16Pixels": -49,
+    "treeOver32Points": -0.0104,
+    "treeOver32Pixels": -41,
+    "treeRawAnyPoints": -0.1623,
+    "treeRawAnyPixels": -639,
+    "treeMeanAbs": -0.0112,
+    "fullOver16Points": -0.0043,
+    "fullOver16Pixels": -49,
+    "fullOver32Points": -0.0035,
+    "fullOver32Pixels": -41,
+    "fullRawAnyPoints": -0.0553,
+    "fullRawAnyPixels": -634,
+    "fullMeanAbs": -0.0039
+  },
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-topleft-final-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-topleft-final-full-test-20261213.log",
+    "capturePageErrors": [],
+    "captureHttpErrors": [
+      "501 POST http://127.0.0.1:2055/api/myts/verify (x3, pre-existing, TSWEB_MYTS_VERIFY_CDP not configured)"
+    ]
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-topleft-web-982-20261213.png",
+    "screenshotSha256": "15f9230aebd5ca8c7529347fdc2b47a6b9dfda402617843b2a5d61a1295f7374",
+    "measure": "artifacts/ts6-f07-topleft-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-topleft-final-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-topleft-gates-982-20261213.json",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "nativeStrip": "artifacts/ts6-native-highlight-topleft-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui page remains",
+    "native21992": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "no stop/restart of 22828, 47956, 19652 or 66604",
+    "parityProgress": "unchanged"
+  }
+}

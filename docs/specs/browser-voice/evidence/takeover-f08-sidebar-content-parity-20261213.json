@@ -1,0 +1,125 @@
+{
+  "kind": "f08-sidebar-content-parity-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 14856 at capture time, read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree/sidebar from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "sidebar": {
+      "any": 20.1848,
+      "rawAny": 30.7931,
+      "over16": 13.7162,
+      "over32": 9.7611,
+      "meanAbs": 10.1887
+    },
+    "tree": {
+      "any": 0.4731,
+      "rawAny": 17.8974,
+      "over16": 0.0036,
+      "over32": 0.0003,
+      "meanAbs": 0.1368
+    },
+    "full": {
+      "any": 12.3683,
+      "rawAny": 23.6594,
+      "over16": 6.102,
+      "over32": 4.5163,
+      "meanAbs": 4.8057
+    },
+    "sidebarOver16Pixels": 39552
+  },
+  "findings": {
+    "structure": "Native sidebar order is servers, Create Community, bookmarks (primaryuan.top), Contacts, Add contact, Offline contacts(3), scrollbar. Web previously showed Online members, empty Bookmarks and no contacts model.",
+    "dataModels": [
+      "directory-server-bookmarks.js: store tsweb_directory_server_bookmarks_v1 with address/name entries.",
+      "directory-contacts.js: store tsweb_directory_contacts_v1 with id/name/status/avatarUrl contacts."
+    ],
+    "rendering": [
+      "Bookmark list renders channel bookmarks and server bookmarks, using the native server icon for the latter.",
+      "Contacts resource uses the native two-section tab title and renders an Add contact row plus a collapsed Offline contacts count group.",
+      "data-native-sidebar hides the web Online members section, History tab and Group chats stack, preserving bookmarks then contacts ordering.",
+      "The native sidebar 11-device scrollbar strip remains connected."
+    ],
+    "seed": "Capture seeds primaryuan.top server bookmark and three offline contacts; runtime stores remain empty unless populated by user/native data, so no online production state is written."
+  },
+  "fix": [
+    "Added directory-server-bookmarks.js and directory-contacts.js data models.",
+    "Extended directory.js rendering with addServerBookmark, renderContacts, Add contact and Offline contacts rows.",
+    "main.js toggles data-native-sidebar from runtime nativeIcons.",
+    "directory.css hides online/history/rooms under data-native-sidebar and styles contacts/offline rows."
+  ],
+  "after": {
+    "sidebar": {
+      "any": 17.0776,
+      "rawAny": 25.0038,
+      "over16": 12.8541,
+      "over32": 9.0016,
+      "meanAbs": 9.4765
+    },
+    "tree": {
+      "any": 0.4729,
+      "rawAny": 17.8974,
+      "over16": 0.0036,
+      "over32": 0.0003,
+      "meanAbs": 0.1368
+    },
+    "full": {
+      "any": 11.5864,
+      "rawAny": 22.2026,
+      "over16": 5.885,
+      "over32": 4.3252,
+      "meanAbs": 4.6265
+    },
+    "sidebarOver16Pixels": 37066,
+    "treeOver16Pixels": 14,
+    "treeOver32Pixels": 1,
+    "failedRegions": []
+  },
+  "delta": {
+    "sidebarAnyPoints": -3.1072,
+    "sidebarOver16Points": -0.8621,
+    "sidebarOver16Pixels": -2486,
+    "sidebarOver32Points": -0.7595,
+    "sidebarOver32Pixels": -2190,
+    "sidebarRawAnyPoints": -5.7893,
+    "sidebarMeanAbs": -0.7122,
+    "fullAnyPoints": -0.7819,
+    "fullOver16Points": -0.217,
+    "fullOver16Pixels": -2480,
+    "fullOver32Points": -0.1911,
+    "fullOver32Pixels": -2190,
+    "fullRawAnyPoints": -1.4568,
+    "fullMeanAbs": -0.1792,
+    "tree": "unchanged 14 px / 1 over32"
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-sidebarcontent-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-sidebarcontent-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-sidebarcontent-full-test2-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-sidebarcontent-web-982-20261213.png",
+    "screenshotSha256": "8edaae8437685547e4f03065ea892c16e66678f4f3fab234b1a1164346d2621f",
+    "measure": "artifacts/ts6-f07-sidebarcontent-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-sidebarcontent-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-sidebarcontent-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-sidebarcontent-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-sidebarstripfinal-web-982-20261213.png",
+    "sidebarComparison": "artifacts/ts6-inspect-sidebar-content-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui client page remains",
+    "native": "PID 25072 running read-only on 127.0.0.1:9987 after the capture-time 14856 exited during probing",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

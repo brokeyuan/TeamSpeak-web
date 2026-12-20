@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeamSpeak Web 主题目录</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+      background: #1e2538;
+      color: #e0e0e0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px; }
+    main { max-width: 820px; margin: 0 auto; }
+    h1 { margin: 0 0 10px; font-size: 24px; font-weight: 600; }
+    p, li { color: #b4c0d2; line-height: 1.65; }
+    code {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: #121a2c;
+      font-family: "Cascadia Code", Consolas, monospace;
+    }
+    pre {
+      overflow: auto;
+      padding: 16px;
+      border: 1px solid #34405a;
+      border-radius: 8px;
+      background: #121a2c;
+    }
+    a {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 5px;
+      color: #fff;
+      background: #1c82cc;
+      text-decoration: none;
+    }
+    a:hover { background: #2b96e4; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>TeamSpeak Web 主题目录</h1>
+    <p>浏览器不能直接打开程序安装目录。这个页面提供与客户端主题文件夹入口等价的网页主题目录。当前仓库的主题登记文件是 <code>/themes/registry.json</code>。</p>
+    <p>主题 CSS 和预览图必须放在网站同源路径下。页面会拒绝跨域地址、协议地址和脚本地址。</p>
+    <pre>{
+  "schemaVersion": 1,
+  "extensions": [{
+    "identifier": "com.example.theme",
+    "name": "示例主题",
+    "themes": [{
+      "name": "夜间蓝",
+      "source": "/themes/night-blue.css",
+      "image": "/themes/night-blue.png"
+    }]
+  }]
+}</pre>
+    <p>站点部署者把主题文件放入 <code>public/themes</code>，更新登记文件后刷新客户端主题列表即可。</p>
+    <a href="/themes/docs.html">查看主题制作说明</a>
+  </main>
+</body>
+</html>

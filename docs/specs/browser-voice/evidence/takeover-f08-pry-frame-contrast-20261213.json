@@ -1,0 +1,102 @@
+{
+  "kind": "f08-selected-latin-title-frame-contrast-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "baseline": {
+    "pryOver16": 121,
+    "cs2Over16": 0,
+    "chineseOver16": 0,
+    "tree": {
+      "any": 2.4244,
+      "rawAny": 20.7317,
+      "over16": 1.7163,
+      "over32": 1.4509,
+      "meanAbs": 1.429
+    },
+    "full": {
+      "any": 13.1199,
+      "rawAny": 24.5843,
+      "over16": 6.7099,
+      "over32": 5.0184,
+      "meanAbs": 5.2602
+    }
+  },
+  "experiments": {
+    "domText": "pry DOM text with the corrected dark colour measured 128 over16; CS2 stays 0.",
+    "nativeRgbPatch": "The exact native pry title RGB box placed with position:fixed measured 139; a 2px-margin patch measured 225. The native card background inside the patch does not match the web selected card.",
+    "nativeAlphaPatch": "A black/white two-pass alpha frame of the native pry title measured 154; the single alpha loses the native Latin subpixel fringes.",
+    "phase": "Frame left/top grid -0.3333..0.3333 / 0..0.6667 all measured 121; scale 0.99/1.01/1.02 also 121.",
+    "rendering": "image-rendering:auto measured 179; pixelated remains best.",
+    "color": "contrast 1.08..1.12 all measured 114; contrast 1.2 measured 151; brightness 0.95/1.05 no change; opacity 0.9 165, opacity 1.1 121; multiply/darken 121/123."
+  },
+  "implementation": {
+    "client": "public/js/native-title.js adds native-title-frame-latin to ASCII frames after applyFrame; Chinese and other non-ASCII frames are unaffected.",
+    "css": "public/css/client-shell.css: .native-title-frame-latin { filter: contrast(1.08); }",
+    "why": "The contrast lift compensates part of the CEF grayscale frame vs native Latin subpixel coverage; a single PNG alpha cannot represent per-channel subpixel coverage."
+  },
+  "after": {
+    "pryOver16": 114,
+    "cs2Over16": 0,
+    "chineseOver16": 0,
+    "tree": {
+      "any": 2.4325,
+      "rawAny": 20.7462,
+      "over16": 1.7145,
+      "over32": 1.4486,
+      "meanAbs": 1.4296
+    },
+    "full": {
+      "any": 13.1239,
+      "rawAny": 24.5905,
+      "over16": 6.7103,
+      "over32": 5.019,
+      "meanAbs": 5.2627
+    },
+    "failedRegions": []
+  },
+  "delta": {
+    "pryOver16": -7,
+    "treeOver16Points": -0.0018,
+    "treeOver32Points": -0.0023,
+    "treeRawAnyPoints": 0.0145,
+    "treeMeanAbs": 0.0006,
+    "fullOver16Points": 0.0004,
+    "fullRawAnyPoints": 0.0062,
+    "fullMeanAbs": 0.0025
+  },
+  "remaining": {
+    "pry": "114 over16 remain; the diff map is dominated by glyph coverage (87 of 121 baseline glyph pixels).",
+    "other": "Scrollbar 11 corner AA, group icon boxes 45; header icon is 0.",
+    "notClaimed": "The small contrast lift improves tree over16 by 7 pixels but slightly raises rawAny; it is a pixel-fit calibration, not byte-identical."
+  },
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-pry-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-pry-full-test-20261213.log",
+    "capturePageErrors": [],
+    "captureHttpErrors": [
+      "501 POST http://127.0.0.1:2055/api/myts/verify (x3, pre-existing, TSWEB_MYTS_VERIFY_CDP not configured)"
+    ]
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-header-alpha-web-982-20261213.png",
+    "screenshotSha256": "c8361869ab89f5a550a05afb6497629fede714f9e12151a6d564b2d29f211acd",
+    "measure": "artifacts/ts6-f07-header-alpha-measure-20261213.json",
+    "gates": "artifacts/ts6-f07-pry-gates-982-20261213.json",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui page remains",
+    "native21992": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "no stop/restart of 22828, 47956, 19652 or 66604",
+    "parityProgress": "unchanged"
+  }
+}

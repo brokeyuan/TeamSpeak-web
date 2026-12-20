@@ -1,0 +1,38 @@
+{
+  "kind": "canonical-component-visual-verification",
+  "componentId": "component:tsservertreeitem",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "sameState": {
+    "tree": "server tree pane, selected member Brokeyuan, current channel 1",
+    "capture": "982x519 DPR1.5 light"
+  },
+  "viewportCss": {
+    "width": 400,
+    "height": 400
+  },
+  "dpr": 1.5,
+  "devicePixels": {
+    "width": 600,
+    "height": 600,
+    "total": 360000
+  },
+  "cropCss": {
+    "x": 270,
+    "y": 60,
+    "width": 400,
+    "height": 400
+  },
+  "metric": "max-channel-delta > 2",
+  "differentPixels": 1855,
+  "differentPixelsOver16": 12,
+  "matchRatio": 0.9948472222222222,
+  "threshold": 0.99,
+  "passed": true,
+  "nativeCrop": "artifacts/canonical/servertree-native-crop-20261214.png",
+  "webCrop": "artifacts/canonical/servertree-web-crop-20261214.png",
+  "webCropSha256": "c4808aeacd317279684ff99a7ab278792bebf48b5ce76119f6e9f6393e8bf8d1",
+  "nativeReference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+  "webScreenshot": "artifacts/ts6-f07-sidebar-headingpatch1-web-982-20261214.png"
+}

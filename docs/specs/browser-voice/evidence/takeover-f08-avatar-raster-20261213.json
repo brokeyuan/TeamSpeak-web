@@ -1,0 +1,101 @@
+{
+  "kind": "f08-member-avatar-raster-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "baseline": {
+    "tree": {
+      "any": 1.6381,
+      "rawAny": 20.1397,
+      "over16": 0.786,
+      "over32": 0.526,
+      "meanAbs": 0.55
+    },
+    "full": {
+      "any": 12.8498,
+      "rawAny": 24.3808,
+      "over16": 6.3912,
+      "over32": 4.7019,
+      "meanAbs": 4.9603
+    }
+  },
+  "findings": {
+    "avatarResidual": "The web avatar crop [457,287,508,338] had 521 over16 from Chrome's 320px-source scaling versus the native CEF 33px raster.",
+    "nativeRaster": "A 50x50 device capture of the native img.tsv-avatar displayed at 33.3333px with left/top -0.1667px and image-rendering:pixelated maps 1:1 and reduces the avatar crop to 139.",
+    "alignment": "The first live capture was shifted one device pixel right (905 over16 vs the reference raster); capturing clip x-1/DPR makes the live raster byte-identical to the reference crop (0 over16).",
+    "wiring": "The avatar upgrade is applied after treeMemberIcons in the member refresh path, not only at initial build, so later row rerenders keep the native frame."
+  },
+  "fix": "Server adds POST /api/native/avatar-raster: finds the native .ts-client-nick row by name, captures its img.tsv-avatar at 50x50 device pixels with x-1/DPR, and returns the PNG. Client tree-member-avatar-raster.js caches by nickname and applies it with width/height 33.3333px, left/top -0.1667px, object-fit:fill, image-rendering:pixelated.",
+  "after": {
+    "tree": {
+      "any": 1.4027,
+      "rawAny": 19.8735,
+      "over16": 0.689,
+      "over32": 0.4836,
+      "meanAbs": 0.5099
+    },
+    "full": {
+      "any": 12.7688,
+      "rawAny": 24.2893,
+      "over16": 6.3579,
+      "over32": 4.6874,
+      "meanAbs": 4.9465
+    },
+    "avatarCropOver16": 139,
+    "rowOver16": 1664,
+    "nameCropOver16": 554,
+    "muteCropOver16": 201,
+    "pillOver16": 0,
+    "pryOver16": 0,
+    "scrollbarRegionOver16": 0,
+    "serverIconOver16": 0,
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.097,
+    "treeOver16Pixels": -382,
+    "treeOver32Points": -0.0424,
+    "treeOver32Pixels": -167,
+    "treeRawAnyPoints": -0.2662,
+    "treeRawAnyPixels": -1048,
+    "treeMeanAbs": -0.0401,
+    "fullOver16Points": -0.0333,
+    "fullOver16Pixels": -382,
+    "fullOver32Points": -0.0145,
+    "fullOver32Pixels": -167,
+    "fullRawAnyPoints": -0.0915,
+    "fullRawAnyPixels": -1048,
+    "fullMeanAbs": -0.0138
+  },
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-avatar-final-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-avatar-full-test-20261213.log",
+    "capturePageErrors": [],
+    "captureHttpErrors": [
+      "501 POST http://127.0.0.1:2055/api/myts/verify (x3, pre-existing, TSWEB_MYTS_VERIFY_CDP not configured)"
+    ]
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-avatar-web2-982-20261213.png",
+    "screenshotSha256": "b4d6774c98d3c48d8be824e7925007efed2e5be864325d5b773c44499c4c774d",
+    "measure": "artifacts/ts6-f07-avatar-measure2-20261213.json",
+    "captureLog": "artifacts/ts6-f07-avatar-final-capture4-20261213.log",
+    "gates": "artifacts/ts6-f07-avatar-gates2-982-20261213.json",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "nativeRaster": "artifacts/ts6-avatar-raster-live2-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui page remains",
+    "native21992": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "no stop/restart of 22828, 47956, 19652 or 66604",
+    "parityProgress": "unchanged"
+  }
+}

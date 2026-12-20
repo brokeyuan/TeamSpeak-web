@@ -1,0 +1,98 @@
+{
+  "kind": "f08-member-mute-raster-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "baseline": {
+    "tree": {
+      "any": 1.8057,
+      "rawAny": 20.2601,
+      "over16": 0.9592,
+      "over32": 0.6898,
+      "meanAbs": 0.6703
+    },
+    "full": {
+      "any": 12.9073,
+      "rawAny": 24.4221,
+      "over16": 6.4507,
+      "over32": 4.7582,
+      "meanAbs": 5.0017
+    }
+  },
+  "findings": {
+    "svgResidual": "Chrome rasterizing the native 22x22 SVG at 15-15.25px still leaves 484 mute-crop over16; 16px=544, 17px=535, 22px=1318.",
+    "nativeRaster": "A 24x24 device crop of the native 16x16 mute icon (crop [488,308,512,332]) displayed at background-size 16px 16px with image-rendering:pixelated reduces the mute crop to 360 at background-position 2.9167-3.1667px. Position 3.25px regresses to 613.",
+    "asset": "The raster includes the native blue circle immediately behind the icon, so it blends into the web circle; no alpha extraction is needed.",
+    "remaining": "Mute crop still has 360 over16 from the surrounding circle/avatar and edge pixels outside the 16x16 patch."
+  },
+  "fix": "public/images/icons/audio_input_muted_native.png copied from the native CEF 24x24 device raster; tree-member-appearance.js references it; .tree-person-state uses background-size:16px 16px, background-position:3.0833px 3.0833px, image-rendering:pixelated.",
+  "after": {
+    "tree": {
+      "any": 1.7686,
+      "rawAny": 20.2227,
+      "over16": 0.9277,
+      "over32": 0.6613,
+      "meanAbs": 0.6536
+    },
+    "full": {
+      "any": 12.8946,
+      "rawAny": 24.4093,
+      "over16": 6.4399,
+      "over32": 4.7485,
+      "meanAbs": 4.9959
+    },
+    "muteCropOver16": 360,
+    "pillOver16": 0,
+    "pryOver16": 0,
+    "scrollbarRegionOver16": 0,
+    "serverIconOver16": 0,
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.0315,
+    "treeOver16Pixels": -124,
+    "treeOver32Points": -0.0285,
+    "treeOver32Pixels": -112,
+    "treeRawAnyPoints": -0.0374,
+    "treeRawAnyPixels": -147,
+    "treeMeanAbs": -0.0167,
+    "fullOver16Points": -0.0108,
+    "fullOver16Pixels": -124,
+    "fullOver32Points": -0.0097,
+    "fullOver32Pixels": -112,
+    "fullRawAnyPoints": -0.0128,
+    "fullRawAnyPixels": -147,
+    "fullMeanAbs": -0.0058
+  },
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-mute-raster-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-mute-raster-full-test-20261213.log",
+    "capturePageErrors": [],
+    "captureHttpErrors": [
+      "501 POST http://127.0.0.1:2055/api/myts/verify (x3, pre-existing, TSWEB_MYTS_VERIFY_CDP not configured)"
+    ]
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-mute-raster-web-982-20261213.png",
+    "screenshotSha256": "84c8a7116c31be1ffb50b33dedeac56ebbb88ed85230b535d9dd3ca41f6204a3",
+    "measure": "artifacts/ts6-f07-mute-raster-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-mute-raster-final-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-mute-raster-gates-982-20261213.json",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "raster": "public/images/icons/audio_input_muted_native.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui page remains",
+    "native21992": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "no stop/restart of 22828, 47956, 19652 or 66604",
+    "parityProgress": "unchanged"
+  }
+}

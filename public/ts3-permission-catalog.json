@@ -1,0 +1,1250 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "serverVersion": "3.13.9",
+    "platform": "Linux"
+  },
+  "groupEndIds": [],
+  "permissions": [
+    {
+      "id": 1,
+      "name": "b_serverinstance_help_view",
+      "description": "Retrieve\\sinformation\\sabout\\sServerQuery\\scommands"
+    },
+    {
+      "id": 2,
+      "name": "b_serverinstance_info_view",
+      "description": "Retrieve\\sglobal\\sserver\\sinformation"
+    },
+    {
+      "id": 3,
+      "name": "b_serverinstance_virtualserver_list",
+      "description": "List\\svirtual\\sservers\\sstored\\sin\\sthe\\sdatabase"
+    },
+    {
+      "id": 4,
+      "name": "b_serverinstance_binding_list",
+      "description": "List\\sactive\\sIP\\sbindings\\son\\smulti-homed\\smachines"
+    },
+    {
+      "id": 5,
+      "name": "b_serverinstance_permission_list",
+      "description": "List\\spermissions\\savailable\\savailable\\son\\sthe\\sserver\\sinstance"
+    },
+    {
+      "id": 6,
+      "name": "b_serverinstance_permission_find",
+      "description": "Search\\spermission\\sassignments\\sby\\sname\\sor\\sID"
+    },
+    {
+      "id": 7,
+      "name": "b_virtualserver_create",
+      "description": "Create\\svirtual\\sservers"
+    },
+    {
+      "id": 8,
+      "name": "b_virtualserver_delete",
+      "description": "Delete\\svirtual\\sservers"
+    },
+    {
+      "id": 9,
+      "name": "b_virtualserver_start_any",
+      "description": "Start\\sany\\svirtual\\sserver\\sin\\sthe\\sserver\\sinstance"
+    },
+    {
+      "id": 10,
+      "name": "b_virtualserver_stop_any",
+      "description": "Stop\\sany\\svirtual\\sserver\\sin\\sthe\\sserver\\sinstance"
+    },
+    {
+      "id": 11,
+      "name": "b_virtualserver_change_machine_id",
+      "description": "Change\\sa\\svirtual\\sservers\\smachine\\sID"
+    },
+    {
+      "id": 12,
+      "name": "b_virtualserver_change_template",
+      "description": "Edit\\svirtual\\sserver\\sdefault\\stemplate\\svalues"
+    },
+    {
+      "id": 13,
+      "name": "b_serverquery_login",
+      "description": "Login\\sto\\sServerQuery"
+    },
+    {
+      "id": 14,
+      "name": "b_serverquery_login_create",
+      "description": "Create\\sa\\snew\\sserver\\squery\\slogin"
+    },
+    {
+      "id": 15,
+      "name": "b_serverquery_login_delete",
+      "description": "Delete\\sa\\sserver\\squery\\slogin"
+    },
+    {
+      "id": 16,
+      "name": "b_serverquery_login_list",
+      "description": "List\\sserver\\squery\\slogins"
+    },
+    {
+      "id": 17,
+      "name": "b_serverinstance_textmessage_send",
+      "description": "Send\\stext\\smessages\\sto\\sall\\svirtual\\sservers\\sat\\sonce"
+    },
+    {
+      "id": 18,
+      "name": "b_serverinstance_log_view",
+      "description": "Retrieve\\sglobal\\sserver\\slog"
+    },
+    {
+      "id": 19,
+      "name": "b_serverinstance_log_add",
+      "description": "Write\\sto\\sglobal\\sserver\\slog"
+    },
+    {
+      "id": 20,
+      "name": "b_serverinstance_stop",
+      "description": "Shutdown\\sthe\\sserver\\sprocess"
+    },
+    {
+      "id": 21,
+      "name": "b_serverinstance_modify_settings",
+      "description": "Edit\\sglobal\\ssettings"
+    },
+    {
+      "id": 22,
+      "name": "b_serverinstance_modify_querygroup",
+      "description": "Edit\\sglobal\\sServerQuery\\sgroups"
+    },
+    {
+      "id": 23,
+      "name": "b_serverinstance_modify_templates",
+      "description": "Edit\\sglobal\\stemplate\\sgroups"
+    },
+    {
+      "id": 24,
+      "name": "b_virtualserver_select",
+      "description": "Select\\sa\\svirtual\\sserver"
+    },
+    {
+      "id": 25,
+      "name": "b_virtualserver_info_view",
+      "description": "Retrieve\\svirtual\\sserver\\sinformation"
+    },
+    {
+      "id": 26,
+      "name": "b_virtualserver_connectioninfo_view",
+      "description": "Retrieve\\svirtual\\sserver\\sconnection\\sinformation"
+    },
+    {
+      "id": 27,
+      "name": "b_virtualserver_channel_list",
+      "description": "List\\schannels\\son\\sa\\svirtual\\sserver"
+    },
+    {
+      "id": 28,
+      "name": "b_virtualserver_channel_search",
+      "description": "Search\\sfor\\schannels\\son\\sa\\svirtual\\sserver"
+    },
+    {
+      "id": 29,
+      "name": "b_virtualserver_client_list",
+      "description": "List\\sclients\\sonline\\son\\sa\\svirtual\\sserver"
+    },
+    {
+      "id": 30,
+      "name": "b_virtualserver_client_search",
+      "description": "Search\\sfor\\sclients\\sonline\\son\\sa\\svirtual\\sserver"
+    },
+    {
+      "id": 31,
+      "name": "b_virtualserver_client_dblist",
+      "description": "List\\sclient\\sidentities\\sknown\\sby\\sthe\\svirtual\\sserver"
+    },
+    {
+      "id": 32,
+      "name": "b_virtualserver_client_dbsearch",
+      "description": "Search\\sfor\\sclient\\sidentities\\sknown\\sby\\sthe\\svirtual\\sserver"
+    },
+    {
+      "id": 33,
+      "name": "b_virtualserver_client_dbinfo",
+      "description": "Retrieve\\sclient\\sinformation"
+    },
+    {
+      "id": 34,
+      "name": "b_virtualserver_permission_find",
+      "description": "Find\\spermissions"
+    },
+    {
+      "id": 35,
+      "name": "b_virtualserver_custom_search",
+      "description": "Find\\scustom\\sfields"
+    },
+    {
+      "id": 36,
+      "name": "b_virtualserver_start",
+      "description": "Start\\sown\\svirtual\\sserver"
+    },
+    {
+      "id": 37,
+      "name": "b_virtualserver_stop",
+      "description": "Stop\\sown\\svirtual\\sserver"
+    },
+    {
+      "id": 38,
+      "name": "b_virtualserver_token_list",
+      "description": "List\\sprivilege\\skeys\\savailable"
+    },
+    {
+      "id": 39,
+      "name": "b_virtualserver_token_add",
+      "description": "Create\\snew\\sprivilege\\skeys"
+    },
+    {
+      "id": 40,
+      "name": "b_virtualserver_token_use",
+      "description": "Use\\sa\\sprivilege\\skeys\\sto\\sgain\\saccess\\sto\\sgroups"
+    },
+    {
+      "id": 41,
+      "name": "b_virtualserver_token_delete",
+      "description": "Delete\\sa\\sprivilege\\skey"
+    },
+    {
+      "id": 42,
+      "name": "b_virtualserver_apikey_add",
+      "description": "Create\\sa\\snew\\sAPI\\skey"
+    },
+    {
+      "id": 43,
+      "name": "b_virtualserver_apikey_manage",
+      "description": "Manage\\sexisting\\sAPI\\skeys"
+    },
+    {
+      "id": 44,
+      "name": "b_virtualserver_log_view",
+      "description": "Retrieve\\svirtual\\sserver\\slog"
+    },
+    {
+      "id": 45,
+      "name": "b_virtualserver_log_add",
+      "description": "Write\\sto\\svirtual\\sserver\\slog"
+    },
+    {
+      "id": 46,
+      "name": "b_virtualserver_join_ignore_password",
+      "description": "Join\\svirtual\\sserver\\signoring\\sits\\spassword"
+    },
+    {
+      "id": 47,
+      "name": "b_virtualserver_notify_register",
+      "description": "Register\\sfor\\sserver\\snotifications"
+    },
+    {
+      "id": 48,
+      "name": "b_virtualserver_notify_unregister",
+      "description": "Unregister\\sfrom\\sserver\\snotifications"
+    },
+    {
+      "id": 49,
+      "name": "b_virtualserver_snapshot_create",
+      "description": "Create\\sserver\\ssnapshots"
+    },
+    {
+      "id": 50,
+      "name": "b_virtualserver_snapshot_deploy",
+      "description": "Deploy\\sserver\\ssnapshots"
+    },
+    {
+      "id": 51,
+      "name": "b_virtualserver_permission_reset",
+      "description": "Reset\\sthe\\sserver\\spermission\\ssettings\\sto\\sdefault\\svalues"
+    },
+    {
+      "id": 52,
+      "name": "b_virtualserver_modify_name",
+      "description": "Modify\\sserver\\sname"
+    },
+    {
+      "id": 53,
+      "name": "b_virtualserver_modify_welcomemessage",
+      "description": "Modify\\swelcome\\smessage"
+    },
+    {
+      "id": 54,
+      "name": "b_virtualserver_modify_maxclients",
+      "description": "Modify\\sservers\\smax\\sclients"
+    },
+    {
+      "id": 55,
+      "name": "b_virtualserver_modify_reserved_slots",
+      "description": "Modify\\sreserved\\sslots"
+    },
+    {
+      "id": 56,
+      "name": "b_virtualserver_modify_password",
+      "description": "Modify\\sserver\\spassword"
+    },
+    {
+      "id": 57,
+      "name": "b_virtualserver_modify_default_servergroup",
+      "description": "Modify\\sdefault\\sServer\\sGroup"
+    },
+    {
+      "id": 58,
+      "name": "b_virtualserver_modify_default_channelgroup",
+      "description": "Modify\\sdefault\\sChannel\\sGroup"
+    },
+    {
+      "id": 59,
+      "name": "b_virtualserver_modify_default_channeladmingroup",
+      "description": "Modify\\sdefault\\sChannel\\sAdmin\\sGroup"
+    },
+    {
+      "id": 60,
+      "name": "b_virtualserver_modify_channel_forced_silence",
+      "description": "Modify\\schannel\\sforce\\ssilence\\svalue"
+    },
+    {
+      "id": 61,
+      "name": "b_virtualserver_modify_complain",
+      "description": "Modify\\sindividual\\scomplain\\ssettings"
+    },
+    {
+      "id": 62,
+      "name": "b_virtualserver_modify_antiflood",
+      "description": "Modify\\sindividual\\santiflood\\ssettings"
+    },
+    {
+      "id": 63,
+      "name": "b_virtualserver_modify_ft_settings",
+      "description": "Modify\\sfile\\stransfer\\ssettings"
+    },
+    {
+      "id": 64,
+      "name": "b_virtualserver_modify_ft_quotas",
+      "description": "Modify\\sfile\\stransfer\\squotas"
+    },
+    {
+      "id": 65,
+      "name": "b_virtualserver_modify_hostmessage",
+      "description": "Modify\\sindividual\\shostmessage\\ssettings"
+    },
+    {
+      "id": 66,
+      "name": "b_virtualserver_modify_hostbanner",
+      "description": "Modify\\sindividual\\shostbanner\\ssettings"
+    },
+    {
+      "id": 67,
+      "name": "b_virtualserver_modify_hostbutton",
+      "description": "Modify\\sindividual\\shostbutton\\ssettings"
+    },
+    {
+      "id": 68,
+      "name": "b_virtualserver_modify_port",
+      "description": "Modify\\sserver\\sport"
+    },
+    {
+      "id": 69,
+      "name": "b_virtualserver_modify_autostart",
+      "description": "Modify\\sserver\\sautostart"
+    },
+    {
+      "id": 70,
+      "name": "b_virtualserver_modify_needed_identity_security_level",
+      "description": "Modify\\srequired\\sidentity\\ssecurity\\slevel"
+    },
+    {
+      "id": 71,
+      "name": "b_virtualserver_modify_priority_speaker_dimm_modificator",
+      "description": "Modify\\spriority\\sspeaker\\sdimm\\smodificator"
+    },
+    {
+      "id": 72,
+      "name": "b_virtualserver_modify_log_settings",
+      "description": "Modify\\slog\\ssettings"
+    },
+    {
+      "id": 73,
+      "name": "b_virtualserver_modify_min_client_version",
+      "description": "Modify\\smin\\sclient\\sversion"
+    },
+    {
+      "id": 74,
+      "name": "b_virtualserver_modify_icon_id",
+      "description": "Modify\\sserver\\sicon"
+    },
+    {
+      "id": 75,
+      "name": "b_virtualserver_modify_weblist",
+      "description": "Modify\\sweb\\sserver\\slist\\sreporting\\ssettings"
+    },
+    {
+      "id": 76,
+      "name": "b_virtualserver_modify_codec_encryption_mode",
+      "description": "Modify\\scodec\\sencryption\\smode"
+    },
+    {
+      "id": 77,
+      "name": "b_virtualserver_modify_temporary_passwords",
+      "description": "Modify\\stemporary\\sserverpasswords"
+    },
+    {
+      "id": 78,
+      "name": "b_virtualserver_modify_temporary_passwords_own",
+      "description": "Modify\\sown\\stemporary\\sserverpasswords"
+    },
+    {
+      "id": 79,
+      "name": "b_virtualserver_modify_channel_temp_delete_delay_default",
+      "description": "Modify\\sdefault\\stemporary\\schannel\\sdelete\\sdelay"
+    },
+    {
+      "id": 80,
+      "name": "b_virtualserver_modify_nickname",
+      "description": "Modify\\sserver\\snicknames"
+    },
+    {
+      "id": 81,
+      "name": "b_virtualserver_modify_integrations",
+      "description": "Modify\\sintegrations"
+    },
+    {
+      "id": 82,
+      "name": "i_channel_min_depth",
+      "description": "Min\\schannel\\screation\\sdepth\\sin\\shierarchy"
+    },
+    {
+      "id": 83,
+      "name": "i_channel_max_depth",
+      "description": "Max\\schannel\\screation\\sdepth\\sin\\shierarchy"
+    },
+    {
+      "id": 84,
+      "name": "b_channel_group_inheritance_end",
+      "description": "Stop\\sinheritance\\sof\\schannel\\sgroup\\spermissions"
+    },
+    {
+      "id": 85,
+      "name": "i_channel_permission_modify_power",
+      "description": "Modify\\schannel\\spermission\\spower"
+    },
+    {
+      "id": 86,
+      "name": "i_channel_needed_permission_modify_power",
+      "description": "Needed\\smodify\\schannel\\spermission\\spower"
+    },
+    {
+      "id": 87,
+      "name": "b_channel_info_view",
+      "description": "Retrieve\\schannel\\sinformation"
+    },
+    {
+      "id": 88,
+      "name": "b_channel_create_child",
+      "description": "Create\\ssub-channels"
+    },
+    {
+      "id": 89,
+      "name": "b_channel_create_permanent",
+      "description": "Create\\spermanent\\schannels"
+    },
+    {
+      "id": 90,
+      "name": "b_channel_create_semi_permanent",
+      "description": "Create\\ssemi-permanent\\schannels"
+    },
+    {
+      "id": 91,
+      "name": "b_channel_create_temporary",
+      "description": "Create\\stemporary\\schannels"
+    },
+    {
+      "id": 92,
+      "name": "b_channel_create_with_topic",
+      "description": "Create\\schannels\\swith\\sa\\stopic"
+    },
+    {
+      "id": 93,
+      "name": "b_channel_create_with_description",
+      "description": "Create\\schannels\\swith\\sa\\sdescription"
+    },
+    {
+      "id": 94,
+      "name": "b_channel_create_with_password",
+      "description": "Create\\spassword\\sprotected\\schannels"
+    },
+    {
+      "id": 95,
+      "name": "b_channel_create_with_banner",
+      "description": "Create\\schannel\\swith\\sa\\sbanner"
+    },
+    {
+      "id": 96,
+      "name": "b_channel_create_modify_with_codec_opusvoice",
+      "description": "Create\\schannels\\susing\\sOPUS\\s(voice)\\scodec"
+    },
+    {
+      "id": 97,
+      "name": "b_channel_create_modify_with_codec_opusmusic",
+      "description": "Create\\schannels\\susing\\sOPUS\\s(music)\\scodec"
+    },
+    {
+      "id": 98,
+      "name": "i_channel_create_modify_with_codec_maxquality",
+      "description": "Create\\schannels\\swith\\scustom\\scodec\\squality"
+    },
+    {
+      "id": 99,
+      "name": "i_channel_create_modify_with_codec_latency_factor_min",
+      "description": "Create\\schannels\\swith\\sminimal\\scustom\\scodec\\slatency\\sfactor"
+    },
+    {
+      "id": 100,
+      "name": "b_channel_create_with_maxclients",
+      "description": "Create\\schannels\\swith\\scustom\\smax\\sclients"
+    },
+    {
+      "id": 101,
+      "name": "b_channel_create_with_maxfamilyclients",
+      "description": "Create\\schannels\\swith\\scustom\\smax\\sfamily\\sclients"
+    },
+    {
+      "id": 102,
+      "name": "b_channel_create_with_sortorder",
+      "description": "Create\\schannels\\swith\\scustom\\ssort\\sorder"
+    },
+    {
+      "id": 103,
+      "name": "b_channel_create_with_default",
+      "description": "Create\\sdefault\\schannels"
+    },
+    {
+      "id": 104,
+      "name": "b_channel_create_with_needed_talk_power",
+      "description": "Create\\schannels\\swith\\sneeded\\stalk\\spower"
+    },
+    {
+      "id": 105,
+      "name": "b_channel_create_modify_with_force_password",
+      "description": "Create\\snew\\schannels\\sonly\\swith\\spassword"
+    },
+    {
+      "id": 106,
+      "name": "i_channel_create_modify_with_temp_delete_delay",
+      "description": "Max\\sdelete\\sdelay\\sfor\\stemporary\\schannels"
+    },
+    {
+      "id": 107,
+      "name": "b_channel_modify_parent",
+      "description": "Move\\schannels"
+    },
+    {
+      "id": 108,
+      "name": "b_channel_modify_make_default",
+      "description": "Make\\schannel\\sdefault"
+    },
+    {
+      "id": 109,
+      "name": "b_channel_modify_make_permanent",
+      "description": "Make\\schannel\\spermanent"
+    },
+    {
+      "id": 110,
+      "name": "b_channel_modify_make_semi_permanent",
+      "description": "Make\\schannel\\ssemi-permanent"
+    },
+    {
+      "id": 111,
+      "name": "b_channel_modify_make_temporary",
+      "description": "Make\\schannel\\stemporary"
+    },
+    {
+      "id": 112,
+      "name": "b_channel_modify_name",
+      "description": "Modify\\schannel\\sname"
+    },
+    {
+      "id": 113,
+      "name": "b_channel_modify_topic",
+      "description": "Modify\\schannel\\stopic"
+    },
+    {
+      "id": 114,
+      "name": "b_channel_modify_description",
+      "description": "Modify\\schannel\\sdescription"
+    },
+    {
+      "id": 115,
+      "name": "b_channel_modify_password",
+      "description": "Modify\\schannel\\spassword"
+    },
+    {
+      "id": 116,
+      "name": "b_channel_modify_banner",
+      "description": "Modify\\schannel\\sbanner"
+    },
+    {
+      "id": 117,
+      "name": "b_channel_modify_codec",
+      "description": "Modify\\schannel\\scodec"
+    },
+    {
+      "id": 118,
+      "name": "b_channel_modify_codec_quality",
+      "description": "Modify\\schannel\\scodec\\squality"
+    },
+    {
+      "id": 119,
+      "name": "b_channel_modify_codec_latency_factor",
+      "description": "Modify\\schannel\\scodec\\slatency\\sfactor"
+    },
+    {
+      "id": 120,
+      "name": "b_channel_modify_maxclients",
+      "description": "Modify\\schannels\\smax\\sclients"
+    },
+    {
+      "id": 121,
+      "name": "b_channel_modify_maxfamilyclients",
+      "description": "Modify\\schannels\\smax\\sfamily\\sclients"
+    },
+    {
+      "id": 122,
+      "name": "b_channel_modify_sortorder",
+      "description": "Modify\\schannel\\ssort\\sorder"
+    },
+    {
+      "id": 123,
+      "name": "b_channel_modify_needed_talk_power",
+      "description": "Change\\sneeded\\schannel\\stalk\\spower"
+    },
+    {
+      "id": 124,
+      "name": "i_channel_modify_power",
+      "description": "Channel\\smodify\\spower"
+    },
+    {
+      "id": 125,
+      "name": "i_channel_needed_modify_power",
+      "description": "Needed\\schannel\\smodify\\spower"
+    },
+    {
+      "id": 126,
+      "name": "b_channel_modify_make_codec_encrypted",
+      "description": "Make\\schannel\\scodec\\sencrypted"
+    },
+    {
+      "id": 127,
+      "name": "b_channel_modify_temp_delete_delay",
+      "description": "Modify\\stemporary\\schannel\\sdelete\\sdelay"
+    },
+    {
+      "id": 128,
+      "name": "b_channel_delete_permanent",
+      "description": "Delete\\spermanent\\schannels"
+    },
+    {
+      "id": 129,
+      "name": "b_channel_delete_semi_permanent",
+      "description": "Delete\\ssemi-permanent\\schannels"
+    },
+    {
+      "id": 130,
+      "name": "b_channel_delete_temporary",
+      "description": "Delete\\stemporary\\schannels"
+    },
+    {
+      "id": 131,
+      "name": "b_channel_delete_flag_force",
+      "description": "Force\\schannel\\sdelete"
+    },
+    {
+      "id": 132,
+      "name": "i_channel_delete_power",
+      "description": "Delete\\schannel\\spower"
+    },
+    {
+      "id": 133,
+      "name": "i_channel_needed_delete_power",
+      "description": "Needed\\sdelete\\schannel\\spower"
+    },
+    {
+      "id": 134,
+      "name": "b_channel_join_permanent",
+      "description": "Join\\spermanent\\schannels"
+    },
+    {
+      "id": 135,
+      "name": "b_channel_join_semi_permanent",
+      "description": "Join\\ssemi-permanent\\schannels"
+    },
+    {
+      "id": 136,
+      "name": "b_channel_join_temporary",
+      "description": "Join\\stemporary\\schannels"
+    },
+    {
+      "id": 137,
+      "name": "b_channel_join_ignore_password",
+      "description": "Join\\schannel\\signoring\\sits\\spassword"
+    },
+    {
+      "id": 138,
+      "name": "b_channel_join_ignore_maxclients",
+      "description": "Ignore\\schannels\\smax\\sclients\\slimit"
+    },
+    {
+      "id": 139,
+      "name": "i_channel_join_power",
+      "description": "Channel\\sjoin\\spower"
+    },
+    {
+      "id": 140,
+      "name": "i_channel_needed_join_power",
+      "description": "Needed\\schannel\\sjoin\\spower"
+    },
+    {
+      "id": 141,
+      "name": "i_channel_subscribe_power",
+      "description": "Channel\\ssubscribe\\spower"
+    },
+    {
+      "id": 142,
+      "name": "i_channel_needed_subscribe_power",
+      "description": "Needed\\schannel\\ssubscribe\\spower"
+    },
+    {
+      "id": 143,
+      "name": "i_channel_description_view_power",
+      "description": "Channel\\sdescription\\sview\\spower"
+    },
+    {
+      "id": 144,
+      "name": "i_channel_needed_description_view_power",
+      "description": "Needed\\schannel\\sneeded\\sdescription\\sview\\spower"
+    },
+    {
+      "id": 145,
+      "name": "i_icon_id",
+      "description": "Group\\sicon\\sidentifier"
+    },
+    {
+      "id": 146,
+      "name": "i_max_icon_filesize",
+      "description": "Max\\sicon\\sfilesize\\sin\\sbytes"
+    },
+    {
+      "id": 147,
+      "name": "b_icon_manage",
+      "description": "Enables\\sicon\\smanagement"
+    },
+    {
+      "id": 148,
+      "name": "b_group_is_permanent",
+      "description": "Group\\sis\\spermanent"
+    },
+    {
+      "id": 149,
+      "name": "i_group_auto_update_type",
+      "description": "Group\\sauto-update\\stype"
+    },
+    {
+      "id": 150,
+      "name": "i_group_auto_update_max_value",
+      "description": "Group\\sauto-update\\smax\\svalue"
+    },
+    {
+      "id": 151,
+      "name": "i_group_sort_id",
+      "description": "Group\\ssort\\sid"
+    },
+    {
+      "id": 152,
+      "name": "i_group_show_name_in_tree",
+      "description": "Show\\sgroup\\sname\\sin\\stree\\sdepending\\son\\sselected\\smode"
+    },
+    {
+      "id": 153,
+      "name": "b_virtualserver_servergroup_list",
+      "description": "List\\sserver\\sgroups"
+    },
+    {
+      "id": 154,
+      "name": "b_virtualserver_servergroup_permission_list",
+      "description": "List\\sserver\\sgroup\\spermissions"
+    },
+    {
+      "id": 155,
+      "name": "b_virtualserver_servergroup_client_list",
+      "description": "List\\sclients\\sfrom\\sa\\sserver\\sgroup"
+    },
+    {
+      "id": 156,
+      "name": "b_virtualserver_channelgroup_list",
+      "description": "List\\schannel\\sgroups"
+    },
+    {
+      "id": 157,
+      "name": "b_virtualserver_channelgroup_permission_list",
+      "description": "List\\schannel\\sgroup\\spermissions"
+    },
+    {
+      "id": 158,
+      "name": "b_virtualserver_channelgroup_client_list",
+      "description": "List\\sclients\\sfrom\\sa\\schannel\\sgroup"
+    },
+    {
+      "id": 159,
+      "name": "b_virtualserver_client_permission_list",
+      "description": "List\\sclient\\spermissions"
+    },
+    {
+      "id": 160,
+      "name": "b_virtualserver_channel_permission_list",
+      "description": "List\\schannel\\spermissions"
+    },
+    {
+      "id": 161,
+      "name": "b_virtualserver_channelclient_permission_list",
+      "description": "List\\schannel\\sclient\\spermissions"
+    },
+    {
+      "id": 162,
+      "name": "b_virtualserver_servergroup_create",
+      "description": "Create\\sserver\\sgroups"
+    },
+    {
+      "id": 163,
+      "name": "b_virtualserver_channelgroup_create",
+      "description": "Create\\schannel\\sgroups"
+    },
+    {
+      "id": 164,
+      "name": "i_group_modify_power",
+      "description": "Group\\smodify\\spower"
+    },
+    {
+      "id": 165,
+      "name": "i_group_needed_modify_power",
+      "description": "Needed\\sgroup\\smodify\\spower"
+    },
+    {
+      "id": 166,
+      "name": "i_group_member_add_power",
+      "description": "Group\\smember\\sadd\\spower"
+    },
+    {
+      "id": 167,
+      "name": "i_group_needed_member_add_power",
+      "description": "Needed\\sgroup\\smember\\sadd\\spower"
+    },
+    {
+      "id": 168,
+      "name": "i_group_member_remove_power",
+      "description": "Group\\smember\\sdelete\\spower"
+    },
+    {
+      "id": 169,
+      "name": "i_group_needed_member_remove_power",
+      "description": "Needed\\sgroup\\smember\\sdelete\\spower"
+    },
+    {
+      "id": 170,
+      "name": "i_permission_modify_power",
+      "description": "Permission\\smodify\\spower"
+    },
+    {
+      "id": 171,
+      "name": "b_permission_modify_power_ignore",
+      "description": "Ignore\\sneeded\\spermission\\smodify\\spower"
+    },
+    {
+      "id": 172,
+      "name": "b_virtualserver_servergroup_delete",
+      "description": "Delete\\sserver\\sgroups"
+    },
+    {
+      "id": 173,
+      "name": "b_virtualserver_channelgroup_delete",
+      "description": "Delete\\schannel\\sgroups"
+    },
+    {
+      "id": 174,
+      "name": "i_client_permission_modify_power",
+      "description": "Client\\spermission\\smodify\\spower"
+    },
+    {
+      "id": 175,
+      "name": "i_client_needed_permission_modify_power",
+      "description": "Needed\\sclient\\spermission\\smodify\\spower"
+    },
+    {
+      "id": 176,
+      "name": "i_client_max_clones_uid",
+      "description": "Max\\sadditional\\sconnections\\sper\\sclient\\sidentity"
+    },
+    {
+      "id": 177,
+      "name": "i_client_max_idletime",
+      "description": "Max\\sidle\\stime\\sin\\sseconds"
+    },
+    {
+      "id": 178,
+      "name": "i_client_max_avatar_filesize",
+      "description": "Max\\savatar\\sfilesize\\sin\\sbytes"
+    },
+    {
+      "id": 179,
+      "name": "i_client_max_channel_subscriptions",
+      "description": "Max\\schannel\\ssubscriptions"
+    },
+    {
+      "id": 180,
+      "name": "b_client_is_priority_speaker",
+      "description": "Client\\sis\\spriority\\sspeaker"
+    },
+    {
+      "id": 181,
+      "name": "b_client_skip_channelgroup_permissions",
+      "description": "Ignore\\schannel\\sgroup\\spermissions"
+    },
+    {
+      "id": 182,
+      "name": "b_client_force_push_to_talk",
+      "description": "Force\\sPush-To-Talk\\scapture\\smode"
+    },
+    {
+      "id": 183,
+      "name": "b_client_ignore_bans",
+      "description": "Ignore\\sbans"
+    },
+    {
+      "id": 184,
+      "name": "b_client_ignore_antiflood",
+      "description": "Ignore\\santiflood\\smeasurements"
+    },
+    {
+      "id": 185,
+      "name": "b_client_use_reserved_slot",
+      "description": "Use\\san\\sreserved\\sslot"
+    },
+    {
+      "id": 186,
+      "name": "b_client_use_channel_commander",
+      "description": "Use\\schannel\\scommander"
+    },
+    {
+      "id": 187,
+      "name": "b_client_request_talker",
+      "description": "Allow\\sto\\srequest\\stalk\\spower"
+    },
+    {
+      "id": 188,
+      "name": "b_client_avatar_delete_other",
+      "description": "Allow\\sdeletion\\sof\\savatars\\sfrom\\sother\\sclients"
+    },
+    {
+      "id": 189,
+      "name": "b_client_is_sticky",
+      "description": "Client\\swill\\sbe\\ssticked\\sto\\scurrent\\schannel"
+    },
+    {
+      "id": 190,
+      "name": "b_client_ignore_sticky",
+      "description": "Client\\signores\\ssticky\\sflag"
+    },
+    {
+      "id": 191,
+      "name": "b_client_info_view",
+      "description": "Retrieve\\sclient\\sinformation"
+    },
+    {
+      "id": 192,
+      "name": "b_client_permissionoverview_view",
+      "description": "Retrieve\\sclient\\spermissions\\soverview"
+    },
+    {
+      "id": 193,
+      "name": "b_client_permissionoverview_own",
+      "description": "Retrieve\\sclients\\sown\\spermissions\\soverview"
+    },
+    {
+      "id": 194,
+      "name": "b_client_remoteaddress_view",
+      "description": "View\\sclient\\sIP\\saddress\\sand\\sport"
+    },
+    {
+      "id": 195,
+      "name": "i_client_serverquery_view_power",
+      "description": "ServerQuery\\sview\\spower"
+    },
+    {
+      "id": 196,
+      "name": "i_client_needed_serverquery_view_power",
+      "description": "Needed\\sServerQuery\\sview\\spower"
+    },
+    {
+      "id": 197,
+      "name": "b_client_custom_info_view",
+      "description": "View\\scustom\\sfields"
+    },
+    {
+      "id": 198,
+      "name": "i_client_kick_from_server_power",
+      "description": "Client\\skick\\spower\\sfrom\\sserver"
+    },
+    {
+      "id": 199,
+      "name": "i_client_needed_kick_from_server_power",
+      "description": "Needed\\sclient\\skick\\spower\\sfrom\\sserver"
+    },
+    {
+      "id": 200,
+      "name": "i_client_kick_from_channel_power",
+      "description": "Client\\skick\\spower\\sfrom\\schannel"
+    },
+    {
+      "id": 201,
+      "name": "i_client_needed_kick_from_channel_power",
+      "description": "Needed\\sclient\\skick\\spower\\sfrom\\schannel"
+    },
+    {
+      "id": 202,
+      "name": "i_client_ban_power",
+      "description": "Client\\sban\\spower"
+    },
+    {
+      "id": 203,
+      "name": "i_client_needed_ban_power",
+      "description": "Needed\\sclient\\sban\\spower"
+    },
+    {
+      "id": 204,
+      "name": "i_client_move_power",
+      "description": "Client\\smove\\spower"
+    },
+    {
+      "id": 205,
+      "name": "i_client_needed_move_power",
+      "description": "Needed\\sclient\\smove\\spower"
+    },
+    {
+      "id": 206,
+      "name": "i_client_complain_power",
+      "description": "Complain\\spower"
+    },
+    {
+      "id": 207,
+      "name": "i_client_needed_complain_power",
+      "description": "Needed\\scomplain\\spower"
+    },
+    {
+      "id": 208,
+      "name": "b_client_complain_list",
+      "description": "Show\\scomplain\\slist"
+    },
+    {
+      "id": 209,
+      "name": "b_client_complain_delete_own",
+      "description": "Delete\\sown\\scomplains"
+    },
+    {
+      "id": 210,
+      "name": "b_client_complain_delete",
+      "description": "Delete\\scomplains"
+    },
+    {
+      "id": 211,
+      "name": "b_client_ban_list",
+      "description": "Show\\sbanlist"
+    },
+    {
+      "id": 212,
+      "name": "b_client_ban_create",
+      "description": "Add\\sa\\sban"
+    },
+    {
+      "id": 213,
+      "name": "b_client_ban_delete_own",
+      "description": "Delete\\sown\\sbans"
+    },
+    {
+      "id": 214,
+      "name": "b_client_ban_delete",
+      "description": "Delete\\sbans"
+    },
+    {
+      "id": 215,
+      "name": "i_client_ban_max_bantime",
+      "description": "Max\\sbantime"
+    },
+    {
+      "id": 216,
+      "name": "i_client_private_textmessage_power",
+      "description": "Client\\sprivate\\smessage\\spower"
+    },
+    {
+      "id": 217,
+      "name": "i_client_needed_private_textmessage_power",
+      "description": "Needed\\sclient\\sprivate\\smessage\\spower"
+    },
+    {
+      "id": 218,
+      "name": "b_client_server_textmessage_send",
+      "description": "Send\\stext\\smessages\\sto\\svirtual\\sserver"
+    },
+    {
+      "id": 219,
+      "name": "b_client_channel_textmessage_send",
+      "description": "Send\\stext\\smessages\\sto\\schannel"
+    },
+    {
+      "id": 220,
+      "name": "b_client_offline_textmessage_send",
+      "description": "Send\\soffline\\smessages\\sto\\sclients"
+    },
+    {
+      "id": 221,
+      "name": "i_client_talk_power",
+      "description": "Client\\stalk\\spower"
+    },
+    {
+      "id": 222,
+      "name": "i_client_needed_talk_power",
+      "description": "Needed\\sclient\\stalk\\spower"
+    },
+    {
+      "id": 223,
+      "name": "i_client_poke_power",
+      "description": "Client\\spoke\\spower"
+    },
+    {
+      "id": 224,
+      "name": "i_client_needed_poke_power",
+      "description": "Needed\\sclient\\spoke\\spower"
+    },
+    {
+      "id": 225,
+      "name": "b_client_set_flag_talker",
+      "description": "Set\\sthe\\stalker\\sflag\\sfor\\sclients\\sand\\sallow\\sthem\\sto\\sspeak"
+    },
+    {
+      "id": 226,
+      "name": "i_client_whisper_power",
+      "description": "Client\\swhisper\\spower"
+    },
+    {
+      "id": 227,
+      "name": "i_client_needed_whisper_power",
+      "description": "Client\\sneeded\\swhisper\\spower"
+    },
+    {
+      "id": 228,
+      "name": "b_client_modify_description",
+      "description": "Edit\\sa\\sclients\\sdescription"
+    },
+    {
+      "id": 229,
+      "name": "b_client_modify_own_description",
+      "description": "Allow\\sclient\\sto\\sedit\\sown\\sdescription"
+    },
+    {
+      "id": 230,
+      "name": "b_client_modify_dbproperties",
+      "description": "Edit\\sa\\sclients\\sproperties\\sin\\sthe\\sdatabase"
+    },
+    {
+      "id": 231,
+      "name": "b_client_delete_dbproperties",
+      "description": "Delete\\sa\\sclients\\sproperties\\sin\\sthe\\sdatabase"
+    },
+    {
+      "id": 232,
+      "name": "b_client_create_modify_serverquery_login",
+      "description": "Create\\sor\\smodify\\sown\\sServerQuery\\saccount"
+    },
+    {
+      "id": 233,
+      "name": "b_ft_ignore_password",
+      "description": "Browse\\sfiles\\swithout\\schannel\\spassword"
+    },
+    {
+      "id": 234,
+      "name": "b_ft_transfer_list",
+      "description": "Retrieve\\slist\\sof\\srunning\\sfiletransfers"
+    },
+    {
+      "id": 235,
+      "name": "i_ft_file_upload_power",
+      "description": "File\\supload\\spower"
+    },
+    {
+      "id": 236,
+      "name": "i_ft_needed_file_upload_power",
+      "description": "Needed\\sfile\\supload\\spower"
+    },
+    {
+      "id": 237,
+      "name": "i_ft_file_download_power",
+      "description": "File\\sdownload\\spower"
+    },
+    {
+      "id": 238,
+      "name": "i_ft_needed_file_download_power",
+      "description": "Needed\\sfile\\sdownload\\spower"
+    },
+    {
+      "id": 239,
+      "name": "i_ft_file_delete_power",
+      "description": "File\\sdelete\\spower"
+    },
+    {
+      "id": 240,
+      "name": "i_ft_needed_file_delete_power",
+      "description": "Needed\\sfile\\sdelete\\spower"
+    },
+    {
+      "id": 241,
+      "name": "i_ft_file_rename_power",
+      "description": "File\\srename\\spower"
+    },
+    {
+      "id": 242,
+      "name": "i_ft_needed_file_rename_power",
+      "description": "Needed\\sfile\\srename\\spower"
+    },
+    {
+      "id": 243,
+      "name": "i_ft_file_browse_power",
+      "description": "File\\sbrowse\\spower"
+    },
+    {
+      "id": 244,
+      "name": "i_ft_needed_file_browse_power",
+      "description": "Needed\\sfile\\sbrowse\\spower"
+    },
+    {
+      "id": 245,
+      "name": "i_ft_directory_create_power",
+      "description": "Create\\sdirectory\\spower"
+    },
+    {
+      "id": 246,
+      "name": "i_ft_needed_directory_create_power",
+      "description": "Needed\\screate\\sdirectory\\spower"
+    },
+    {
+      "id": 247,
+      "name": "i_ft_quota_mb_download_per_client",
+      "description": "Download\\squota\\sper\\sclient\\sin\\sMByte"
+    },
+    {
+      "id": 248,
+      "name": "i_ft_quota_mb_upload_per_client",
+      "description": "Upload\\squota\\sper\\sclient\\sin\\sMByte"
+    }
+  ]
+}

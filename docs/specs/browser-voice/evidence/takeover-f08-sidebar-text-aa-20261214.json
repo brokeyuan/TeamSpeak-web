@@ -1,0 +1,153 @@
+{
+  "kind": "f08-sidebar-text-aa-evidence",
+  "date": "2026-12-14",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 25072 at capture time, read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree/sidebar from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "sidebar": {
+      "any": 7.6866,
+      "rawAny": 12.6079,
+      "over16": 5.5698,
+      "over32": 4.6223,
+      "meanAbs": 4.5821
+    },
+    "tree": {
+      "any": 0.4879,
+      "rawAny": 19.086,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1464
+    },
+    "full": {
+      "any": 9.2288,
+      "rawAny": 19.4919,
+      "over16": 4.0532,
+      "over32": 3.2238,
+      "meanAbs": 3.3983
+    },
+    "sidebarOver16Pixels": 16061,
+    "fullOver16Pixels": 46449
+  },
+  "findings": {
+    "header": "Native server-title glyph bbox is (31,185)-(86,201); web was (31,184)-(87,202), one device taller at both edges. A translateY(0.3333px) on the servers section title reduces the cluster from 707 to 632 px.",
+    "offline": "Native offline label is (31,666)-(154,684); web is (31,665)-(153,684). Font-size 12.6667px worsened the region 985→1297; weight 600 worsened 985→1091; weight 500 changed the region count 985→973 but left the 770 px cluster unchanged.",
+    "addContact": "Add-contact text bbox is aligned (native x79..173, web x79..174) and font size/weight are already native 13px/450 tint2. Shifting the row -0.6667px worsened the region 792→925; +0.3333px left it at 792; font weight 500 also left it unchanged.",
+    "renderingMode": "Native CEF text shows LCD subpixel color fringes (e.g. rgb(118,93,119) around navy strokes) while headless Chrome uses grayscale antialiasing. --enable-lcd-text produced byte-identical metrics. Headed Chrome lowered sidebar over16 to 5.40 but exploded tree over16 to 4.21 (from 0.06) and was rejected.",
+    "conclusion": "Header was improved by a half-device shift; offline/add-contact residuals are renderer AA, not layout. No further CSS metric changes were found that reduce those clusters."
+  },
+  "fix": [
+    "Add transform: translateY(0.3333px) to the native servers section title in directory.css.",
+    "Set the native offline toggle font-weight to 500 (small region/mean improvement; cluster unchanged)."
+  ],
+  "experimentsRejected": [
+    "font-size 12.6667px for header/add/offline: header 707→741, add 792→998, offline 985→1297.",
+    "add-contact translateY(-0.6667px): add 792→925; +0.3333px: unchanged.",
+    "offline font-weight 600: 985→1091.",
+    "Chrome --enable-lcd-text: no metric change.",
+    "Headed Chrome: sidebar 5.40 but tree over16 4.21, full 5.36; rejected."
+  ],
+  "after": {
+    "sidebar": {
+      "any": 7.6616,
+      "rawAny": 12.5853,
+      "over16": 5.54,
+      "over32": 4.5929,
+      "meanAbs": 4.5401
+    },
+    "tree": {
+      "any": 0.4879,
+      "rawAny": 18.91,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1453
+    },
+    "full": {
+      "any": 9.2226,
+      "rawAny": 19.4258,
+      "over16": 4.0457,
+      "over32": 3.2163,
+      "meanAbs": 3.3873
+    },
+    "sidebarOver16Pixels": 15975,
+    "sidebarOver32Pixels": 13244,
+    "fullOver16Pixels": 46363,
+    "fullOver32Pixels": 36859,
+    "treeOver16Pixels": 25,
+    "treeOver32Pixels": 6,
+    "failedRegions": []
+  },
+  "clusterDelta": {
+    "serverHeader": "707→632",
+    "offlineRow": "770→770",
+    "addContact": "757→757",
+    "remainingTop": [
+      "1503 footer avatar identity",
+      "1035 merged divider/footer/right-edge",
+      "797 footer name content",
+      "770 offline AA",
+      "757 add-contact AA",
+      "632 server header AA",
+      "595 bookmark row icon",
+      "593 server icon",
+      "543 divider band",
+      "512 bookmark folder position",
+      "481 create button text",
+      "438+400 search placeholder AA",
+      "393 bookmark tab label AA"
+    ]
+  },
+  "delta": {
+    "sidebarAnyPoints": -0.025,
+    "sidebarRawAnyPoints": -0.0226,
+    "sidebarOver16Points": -0.0298,
+    "sidebarOver16Pixels": -86,
+    "sidebarOver32Points": -0.0294,
+    "sidebarOver32Pixels": -85,
+    "sidebarMeanAbs": -0.042,
+    "fullAnyPoints": -0.0062,
+    "fullRawAnyPoints": -0.0661,
+    "fullOver16Points": -0.0075,
+    "fullOver16Pixels": -86,
+    "fullOver32Points": -0.0075,
+    "fullOver32Pixels": -85,
+    "fullMeanAbs": -0.011,
+    "tree": "unchanged 25 px over16 / 6 px over32"
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-sidebar-aafinal-gates-982-20261214.json",
+    "typecheck": "exit 0, artifacts/ts6-sidebar-aa-typecheck-20261214.log",
+    "full": "1638/1638 pass, 0 fail, artifacts/ts6-sidebar-aa-full-test-20261214.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-sidebar-aafinal-web-982-20261214.png",
+    "screenshotSha256": "4efe8df70174f59c69dd76c0b8ebdc71666a24dc1fd52633b28578ac44282753",
+    "measure": "artifacts/ts6-f07-sidebar-aafinal-measure-20261214.json",
+    "captureLog": "artifacts/ts6-f07-sidebar-aafinal-capture-20261214.log",
+    "gates": "artifacts/ts6-f07-sidebar-aafinal-gates-982-20261214.json",
+    "gatesLog": "artifacts/ts6-f07-sidebar-aafinal-gates-982-20261214.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-sidebar-stripfix2-web-982-20261213.png",
+    "fontSizeExperiment": "artifacts/ts6-f07-sidebar-aa1-web-982-20261214.png",
+    "shiftExperiment": "artifacts/ts6-f07-sidebar-aa2-web-982-20261214.png",
+    "weightExperiment": "artifacts/ts6-f07-sidebar-aa3-web-982-20261214.png",
+    "headerComparison": "artifacts/ts6-inspect-header-aa-20261214.png",
+    "offlineComparison": "artifacts/ts6-inspect-offline-aa-20261214.png",
+    "addComparison": "artifacts/ts6-inspect-addcontact-aa-20261214.png",
+    "headedExperiment": "artifacts/ts6-f07-sidebar-headed1-web-982-20261214.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture (PID 58560)",
+    "nativeBlanks": "isolated about:blank target closed; only the tsui client page remains",
+    "native": "PID 25072 running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

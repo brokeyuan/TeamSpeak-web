@@ -1,0 +1,71 @@
+{
+  "kind": "canonical-component-ui-verification",
+  "componentId": "component:tsavatar",
+  "componentName": "ts-avatar",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "nativeSource": {
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      3988588,
+      4129389,
+      4528255,
+      4540675,
+      4543984
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRows": [
+      51,
+      307
+    ]
+  },
+  "webImplementation": [
+    "public/js/main.js:1457",
+    "public/js/workspace-actions.js:313"
+  ],
+  "sameState": {
+    "tree": "selected member Brokeyuan avatar",
+    "footer": "native footer Brokeyuan profile",
+    "capture": "982x519 DPR1.5 light"
+  },
+  "nativeAvatar": {
+    "className": "tsv-icon tsv-avatar single-frame",
+    "rectCss": [
+      305,
+      191.5,
+      33,
+      33
+    ],
+    "natural": [
+      320,
+      320
+    ]
+  },
+  "webAvatar": {
+    "tree": "tree-member-avatar native raster inside tree-person-avatar",
+    "footer": "native footer patch + 320x320 clean tree avatar at 30px + red muted dot",
+    "serverRows": "22px native server icon rasters"
+  },
+  "behavior": {
+    "references": [
+      "scripts/avatar-live-readback.node-test.mjs",
+      "scripts/account-avatar.node-test.mjs",
+      "artifacts/ts6-component-tsavatar-behavior-20261214.log"
+    ],
+    "result": "12/12 Node tests pass for avatar live readback and account/identity avatar behavior."
+  },
+  "visualEvidence": "docs/specs/browser-voice/evidence/visual/component-tsavatar-light-crop-20261214.json",
+  "screenshots": [
+    "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "artifacts/ts6-f07-sidebar-headingpatch1-web-982-20261214.png",
+    "artifacts/ts6-f07-sidebar-footerpatch3-web-982-20261214.png",
+    "artifacts/ts6-footerpatch-live-20261214.png"
+  ],
+  "limitations": [
+    "Only light-theme selected member avatar and footer identity slice are verified.",
+    "Animated/avatar editing/paused states, dark theme and other member avatars are outside this slice.",
+    "Footer photo is rendered from the same 320x320 tree source but remains slightly softer than the native footer raster; the red muted dot is recreated in CSS."
+  ]
+}

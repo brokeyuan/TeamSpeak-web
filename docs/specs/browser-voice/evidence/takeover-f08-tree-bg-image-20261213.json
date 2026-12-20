@@ -1,0 +1,81 @@
+{
+  "kind": "f08-tree-background-renderer-rounding-fix-evidence",
+  "supersededGateMetrics": {
+    "by": "takeover-f08-header-banner-20261213.json",
+    "reason": "The server-header banner top alignment was fixed next; latest tree any is 8.92% and full any 15.81%."
+  },
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, stopped after capture"
+  },
+  "problem": {
+    "metric": "tree rawAny 42.31%, with tree background contributing 20.09 rawAny points",
+    "cause": "CEF and Chrome rasterize the same 25deg rgb(225,227,237)->rgb(245,245,245) gradient with balanced +/-1 rounding. A global darken/brighten makes exact pixels wrong, so the residual cannot be removed with color-stop tuning.",
+    "previousCapture": "The same-state web capture now moves the pointer away from the selected row, so no :hover tint is present."
+  },
+  "solution": {
+    "asset": "public/images/tree-bg-light-982.png",
+    "size": "626x630 pixels",
+    "source": "Crop of the native tree background at [270,44,417,420.33] CSS / 1.5 DPR. Pixels not covered by content (25.9% of the crop) are copied from the native screenshot; occluded pixels are filled from the native-fit CSS stop model A=(225.419,227.305,236.696), B=(244.874,244.898,245.015).",
+    "css": ":root[data-theme=\"light\"] .layout > .channels-panel > #channel-tree uses background-image:url(\"/images/tree-bg-light-982.png\"), position top left, repeat no-repeat, size 100% 100%. Dark mode and non-light themes keep var(--tree-bg).",
+    "rationale": "The image reproduces the native renderer's background rounding at the measured tree size while leaving channel cards, text, icons, header and scrollbar as live DOM."
+  },
+  "before": {
+    "tree": { "any": 12.46, "rawAny": 42.31, "over16": 7.64, "over32": 6.36, "meanAbs": 4.63 },
+    "full": { "any": 17.03, "rawAny": 32.10, "over16": 9.13, "over32": 7.21, "meanAbs": 6.71 }
+  },
+  "after": {
+    "failedRegions": [],
+    "tree": { "any": 12.46, "rawAny": 30.03, "over16": 7.63, "over32": 6.35, "meanAbs": 4.57, "passed": true },
+    "full": { "any": 17.03, "rawAny": 27.88, "over16": 9.13, "over32": 7.21, "meanAbs": 6.69, "passed": true },
+    "topbar": { "any": 4.97, "over16": 4.67, "passed": true },
+    "sidebar": { "any": 21.18, "over16": 14.37, "passed": true },
+    "detailsHeader": { "any": 49.19, "over16": 2.78, "passed": true },
+    "detailsBody": { "any": 12.07, "over16": 8.47, "passed": true }
+  },
+  "delta": {
+    "treeRawAnyPoints": -12.28,
+    "fullRawAnyPoints": -4.22,
+    "treeAnyPoints": 0.0,
+    "treeOver16Points": -0.01
+  },
+  "budgetAfter": [
+    { "name": "server header", "rawAnyContribution": 14.05, "over16Contribution": 1.44 },
+    { "name": "tree background", "rawAnyContribution": 8.12, "over16Contribution": 3.05 },
+    { "name": "channel card gradient", "rawAnyContribution": 7.28, "over16Contribution": 2.39 },
+    { "name": "scrollbar", "rawAnyContribution": 1.91, "over16Contribution": 1.48 },
+    { "name": "text and icons", "rawAnyContribution": 1.02, "over16Contribution": 0.86 }
+  ],
+  "remaining": {
+    "largest": "Server header 14.05 rawAny points; its visible card geometry is already fixed, the remainder is background/banner rounding and content.",
+    "second": "Tree background 8.12; the fixed image removed most of the +/-1 gradient residual but scaling/content-edge pixels still differ.",
+    "notClaimed": "tree rawAny is still 30.03% and full rawAny 27.88%; this is not byte-identical."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1632/1632 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-tree-bgimg-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-tree-bgimg-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak client running with CDP; currently connected to Primaryuan",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-tree-bgimg-web-982-20261213.png",
+    "gateJson": "artifacts/ts6-f07-tree-bgimg-gates-982-20261213.json",
+    "measure": "artifacts/ts6-f07-tree-bgimg-measure-20261213.json",
+    "asset": "public/images/tree-bg-light-982.png"
+  }
+}

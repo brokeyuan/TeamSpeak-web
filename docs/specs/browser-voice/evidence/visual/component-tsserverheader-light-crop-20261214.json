@@ -1,0 +1,38 @@
+{
+  "kind": "canonical-component-visual-verification",
+  "componentId": "component:tsserverheader",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "sameState": {
+    "treeHeader": "server header/banner at top of tree pane",
+    "capture": "982x519 DPR1.5 light"
+  },
+  "viewportCss": {
+    "width": 400,
+    "height": 400
+  },
+  "dpr": 1.5,
+  "devicePixels": {
+    "width": 600,
+    "height": 600,
+    "total": 360000
+  },
+  "cropCss": {
+    "x": 270,
+    "y": 44,
+    "width": 400,
+    "height": 400
+  },
+  "metric": "max-channel-delta > 2",
+  "differentPixels": 1879,
+  "differentPixelsOver16": 12,
+  "matchRatio": 0.9947805555555556,
+  "threshold": 0.99,
+  "passed": true,
+  "nativeCrop": "artifacts/canonical/tsserverheader-native-crop-20261214.png",
+  "webCrop": "artifacts/canonical/tsserverheader-web-crop-20261214.png",
+  "webCropSha256": "72c49e5232be1092de06c06b6ff4c09dd5dc1b7207cfb9c5be4a1c0603db1752",
+  "nativeReference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+  "webScreenshot": "artifacts/ts6-f07-sidebar-headingpatch1-web-982-20261214.png"
+}

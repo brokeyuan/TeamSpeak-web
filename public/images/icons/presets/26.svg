@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22">
+  <circle style="fill: #6f9;" cx="11" cy="10.9369" r="11"/>
+  <g>
+    <polygon points="14.6091 3.8107 7.3909 3.8107 6.3909 6.1925 15.6091 6.1925 14.6091 3.8107"/>
+    <polygon points="16.5 7.4633 5.5 7.4633 5.5 9.4633 6.5626 9.4633 7.391 18.0631 14.6092 18.0631 15.4375 9.4633 16.5 9.4633 16.5 7.4633"/>
+    <g>
+      <rect style="fill: #fff;" x="8.884" y="10.6608" width="1.1189" height="5.8897"/>
+      <rect style="fill: #fff;" x="11.9971" y="10.6608" width="1.1189" height="5.8897"/>
+    </g>
+  </g>
+</svg>

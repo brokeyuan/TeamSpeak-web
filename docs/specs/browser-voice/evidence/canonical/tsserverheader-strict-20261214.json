@@ -1,0 +1,82 @@
+{
+  "kind": "canonical-component-strict-evidence",
+  "componentId": "component:tsserverheader",
+  "componentName": "TSServerHeader",
+  "date": "2026-12-14",
+  "source": {
+    "recordTypes": [
+      "组件注册名"
+    ],
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      1348238
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRow": 475
+  },
+  "webImplementation": [
+    "public/js/workspace-actions.js:182",
+    "server/src/session.ts:427"
+  ],
+  "behavior": {
+    "references": [
+      "scripts/server-host-banner.node-test.mjs",
+      "artifacts/ts6-component-tsserverheader-behavior-20261214.log",
+      "artifacts/ts6-workspace-cross-pane-selection-2027.json"
+    ],
+    "result": "10/10 Node tests pass for host-banner classes, image contract, toolbar geometry, 60s refresh, scaling, ts3image URLs, cache, HTTPS/scheme policy and load states; 2027 real-server screenshot includes the header."
+  },
+  "ui": {
+    "reference": "docs/specs/browser-voice/evidence/ui/tsserverheader-ui-20261214.json",
+    "native": "live ts-server-header (280,44,225,92) / tsv-view-banner (290,44,205,92); live name Primaryuan differs from frozen reference.",
+    "web": "server-heading (290,62,369,74), gradient background, workspace/chat buttons; frozen/web text TS6 Parity VM."
+  },
+  "visual": {
+    "reference": "docs/specs/browser-voice/evidence/visual/component-tsserverheader-light-crop-20261214.json?threshold=0.99&passed=true&theme=light&viewport=400x400&dpr=1.5&differentPixels=1879&totalPixels=360000&screenshotSha256=72c49e5232be1092de06c06b6ff4c09dd5dc1b7207cfb9c5be4a1c0603db1752",
+    "cropCss": [
+      270,
+      44,
+      400,
+      400
+    ],
+    "deviceCrop": [
+      405,
+      66,
+      1005,
+      666
+    ],
+    "differentPixels": 1879,
+    "totalPixels": 360000,
+    "matchRatio": 0.9947805555555556,
+    "tolerance": "max-channel-delta > 2",
+    "threshold": 0.99,
+    "passed": true
+  },
+  "strictAggregation": {
+    "csvRowsUpdated": 1,
+    "generatedEvidenceTier": "strict",
+    "generatedStrictRows": 7,
+    "generatedStrictCanonicalIds": 5,
+    "parityProgress": {
+      "strictEvidence.componentCanonicalIds": {
+        "passed": 5,
+        "total": 413
+      },
+      "components.strictEvidenceCanonicalIds": 5,
+      "nativeApiRows": {
+        "passed": 0,
+        "total": 338
+      },
+      "formalParityGates": {
+        "passed": 0,
+        "total": 6
+      }
+    }
+  },
+  "limitations": [
+    "Only light-theme banner host crop is visually verified; dark theme, image banners, editing controls and hover states are outside this slice.",
+    "Live native header text drifted to Primaryuan; visual claim is frozen same-state.",
+    "Overall client strict completion remains 0%; native API and formal gates remain 0."
+  ]
+}

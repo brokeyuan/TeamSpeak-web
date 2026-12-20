@@ -1,0 +1,194 @@
+{
+  "kind": "t72-2027-live-and-f07-page-diff",
+  "date": "2026-12-13",
+  "environment": {
+    "original": {
+      "pid": 33312,
+      "cdp": "http://127.0.0.1:39728",
+      "server": "Primaryuan"
+    },
+    "web": {
+      "port": 2027,
+      "pid": 66604,
+      "server": "Primaryuan",
+      "addressEditable": false
+    },
+    "viewport": {
+      "width": 854,
+      "height": 522,
+      "deviceScaleFactor": 1.25
+    },
+    "theme": "light",
+    "language": "zh-Hans"
+  },
+  "t72_2027_live": {
+    "steps": [
+      "connected",
+      "member-details",
+      "tooltip"
+    ],
+    "websocketFramesBeforeDetails": 1,
+    "frameTypes": [
+      "clientEnter",
+      "clientUpdated"
+    ],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "memberPanel": {
+      "text": "无描述 组 此用户不在任何组中。 文件传输信息 已连接: 未知 首次连接：未知 位置: 未知 总连接数：0 UID：MgLTFVfidTeBn1jrr5BDEXIJGzw=",
+      "banner": [
+        584,
+        127,
+        245,
+        87
+      ],
+      "status": null
+    },
+    "tooltip": {
+      "shownAfterMs": 377,
+      "popper": {
+        "tag": "DIV",
+        "className": "ts-details__tooltip-popper v-popper__popper v-popper--theme-tooltip ts-tooltip v-popper__popper--shown v-popper__popper--show-from",
+        "rect": [
+          646.98,
+          381.59,
+          119.03,
+          46.41
+        ],
+        "padding": "0px",
+        "borderRadius": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(26, 26, 26)",
+        "fontSize": "15px",
+        "lineHeight": "normal",
+        "whiteSpace": "pre-line",
+        "position": "absolute",
+        "zIndex": "1000001"
+      },
+      "inner": {
+        "tag": "DIV",
+        "className": "v-popper__inner",
+        "rect": [
+          646.98,
+          381.59,
+          119.03,
+          46.41
+        ],
+        "padding": "4px 10px",
+        "borderRadius": "4px",
+        "background": "rgb(201, 217, 229)",
+        "color": "rgb(68, 93, 119)",
+        "fontSize": "13px",
+        "lineHeight": "19.2px",
+        "whiteSpace": "pre-line",
+        "position": "static",
+        "zIndex": "auto"
+      },
+      "placement": "top",
+      "dismissed": true
+    }
+  },
+  "originalPair": {
+    "memberPanel": {
+      "text": "无描述 用户标签 Brokeyuan@myteamspeak.com 状态 麦克风已禁用 组 Channel Admin 频道组 Server Admin 文件传输信息 已连接: a minute ago 首次连接：a year ago 位置: 未知 总连接数：188 UID：11xOUrxL73imG27B+fNwVUxjV3k= 6.0.0-beta5.2 • Windows",
+      "banner": [
+        574,
+        127,
+        255.4,
+        80
+      ],
+      "status": [
+        574,
+        302,
+        255.4,
+        93
+      ]
+    },
+    "tooltip": {
+      "shownAfterMs": 421,
+      "popper": {
+        "tag": "DIV",
+        "className": "v-popper__popper v-popper--theme-tooltip ts-tooltip v-popper__popper--shown v-popper__popper--show-from",
+        "rect": [
+          646,
+          428,
+          111.59,
+          46.4
+        ],
+        "padding": "0px",
+        "borderRadius": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(26, 26, 26)",
+        "fontSize": "15px",
+        "lineHeight": "normal",
+        "whiteSpace": "pre-line",
+        "position": "absolute",
+        "zIndex": "1000001"
+      },
+      "inner": {
+        "tag": "DIV",
+        "className": "v-popper__inner",
+        "rect": [
+          646,
+          428,
+          111.59,
+          46.4
+        ],
+        "padding": "4px 10px",
+        "borderRadius": "4px",
+        "background": "rgb(201, 217, 229)",
+        "color": "rgb(68, 93, 119)",
+        "fontSize": "13px",
+        "lineHeight": "normal",
+        "whiteSpace": "pre-line",
+        "position": "static",
+        "zIndex": "auto"
+      },
+      "placement": "top",
+      "dismissed": true
+    }
+  },
+  "t72Comparison": {
+    "portalHierarchy": "Both: v-popper__popper > v-popper__backdrop + v-popper__wrapper > v-popper__inner + v-popper__arrow-container{outer,inner}",
+    "popperHeight": "46.4 (original) vs 46.41 (2027)",
+    "inner": "padding 4px 10px, radius 4, background rgb(201,217,229), color rgb(68,93,119), font-size 13px",
+    "rootFontSize": "15px both",
+    "visibleClasses": "v-popper__popper v-popper--theme-tooltip ts-tooltip v-popper__popper--shown v-popper__popper--show-from (2027 also carries the scoping class ts-details__tooltip-popper)",
+    "placement": "top both",
+    "showTimingMs": {
+      "original": 421,
+      "web": 377
+    },
+    "widthDelta": "119.03 vs 111.59 because the tooltip content (UID/DB ID) differs per identity",
+    "dismissal": "pointer leave hides on both; 2027 click/Escape/resize/scroll handlers are the same current build as 2044"
+  },
+  "boundaries": [
+    "The two clients use different identities: original Brokeyuan (avatar, myTeamSpeak tag, Channel Admin/Server Admin groups, muted status, version) vs a fresh 2027 guest (no avatar, no groups, no status rows, unknown connection dates).",
+    "The details column starts at x=574 (original, width 255.4) vs x=584 (2027, width 245) at 854px, so the page is not aligned column-for-column.",
+    "Original banner is 80px tall because the identity has an avatar (tsv-client-avatar-banner min-height 80); the guest uses the 87px default banner.",
+    "The original panel was measured in the tsv-view-size-category-h-compressed activity view; tokens are identical at this viewport, so the banner delta is data-driven, not token-driven."
+  ],
+  "f07": {
+    "fullPageDpr125": true,
+    "size": [
+      1068,
+      653
+    ],
+    "anyDiffPct": 65.5872,
+    "over16Pct": 36.5937,
+    "over32Pct": 16.6764,
+    "meanAbs": 21.4909,
+    "screenshots": {
+      "original": "artifacts/ts6-f07-original-854-20261213.png",
+      "web2027": "artifacts/ts6-f07-2027-854-20261213.png",
+      "over16": "artifacts/ts6-f07-diff-over16-20261213.png",
+      "heat": "artifacts/ts6-f07-diff-heat-20261213.png"
+    },
+    "verdict": "Not F07-complete. The whole-page diff is dominated by different identities, avatar/status/group content and a 10px column offset; a meaningful F07 pixel comparison needs matched identity and state (or component-scoped diffs)."
+  },
+  "actionableFindings": [
+    "P2: web permissions/member layouts can differ by ~10px in the details column start at 854px; needs a layout-width comparison pass.",
+    "P2: F07 cannot be measured with different identities; either import the same identity into the web client or restrict pixel gates to identity-independent regions.",
+    "P3: tooltip width follows content length; compare with equal UID/DB strings next time."
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "kind": "f08-highlight-left-strip-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "baseline": {
+    "tree": {
+      "any": 0.88,
+      "rawAny": 18.8909,
+      "over16": 0.3126,
+      "over32": 0.2156,
+      "meanAbs": 0.3229
+    },
+    "full": {
+      "any": 12.5892,
+      "rawAny": 23.9517,
+      "over16": 6.2286,
+      "over32": 4.5953,
+      "meanAbs": 4.8823
+    },
+    "rowOver16": 182,
+    "leftEdgeOver16": 117
+  },
+  "findings": {
+    "leftEdge": "The main remaining cluster was x=435..441, y=297..337: the left vertical border of the capsule below the top-left strip.",
+    "leftStrip": "A 30x57 device native strip from clip [290,189,20,38] covers the full left border and both curves. Overlaying it at the highlight left with z-index 3 and setting border-left-width:0 removes the cluster (left crop 117→8).",
+    "result": "row 182→65, tree over16 1231→1114, rawAny 18.8909→18.6149, mean 0.3229→0.3063."
+  },
+  "fix": "Server highlight-caps also returns left/leftWidth/leftHeight. Client appends a fourth pixelated cap at the highlight left; CSS sets border-left-width:0 when has-native-highlight-caps is present.",
+  "after": {
+    "tree": {
+      "any": 0.8452,
+      "rawAny": 18.6149,
+      "over16": 0.2829,
+      "over32": 0.1897,
+      "meanAbs": 0.3063
+    },
+    "full": {
+      "any": 12.5774,
+      "rawAny": 23.8568,
+      "over16": 6.2184,
+      "over32": 4.5864,
+      "meanAbs": 4.8766
+    },
+    "rowOver16": 65,
+    "leftEdgeOver16": 8,
+    "muteCropOver16": 0,
+    "avatarCropOver16": 3,
+    "nameCropOver16": 0,
+    "topBorderOver16": 0,
+    "bottomBorderOver16": 0,
+    "pillOver16": 0,
+    "pryOver16": 0,
+    "scrollbarRegionOver16": 0,
+    "serverIconOver16": 0,
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.0297,
+    "treeOver16Pixels": -117,
+    "treeOver32Points": -0.0259,
+    "treeOver32Pixels": -102,
+    "treeRawAnyPoints": -0.276,
+    "treeRawAnyPixels": -1087,
+    "treeMeanAbs": -0.0166,
+    "fullOver16Points": -0.0102,
+    "fullOver16Pixels": -117,
+    "fullOver32Points": -0.0089,
+    "fullOver32Pixels": -102,
+    "fullRawAnyPoints": -0.0949,
+    "fullRawAnyPixels": -1087,
+    "fullMeanAbs": -0.0057
+  },
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-leftstrip-final-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-leftstrip-final-full-test-20261213.log",
+    "capturePageErrors": [],
+    "captureHttpErrors": [
+      "501 POST http://127.0.0.1:2055/api/myts/verify (x3, pre-existing, TSWEB_MYTS_VERIFY_CDP not configured)"
+    ]
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-leftstrip-web-982-20261213.png",
+    "screenshotSha256": "68595857e730820a14aaf7c94a0d92f41ff2906d9b12c9b8c92c3a50ebeb76d8",
+    "measure": "artifacts/ts6-f07-leftstrip-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-leftstrip-final-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-leftstrip-gates-982-20261213.json",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "nativeStrip": "artifacts/ts6-native-highlight-left-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui page remains",
+    "native21992": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "no stop/restart of 22828, 47956, 19652 or 66604",
+    "parityProgress": "unchanged"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "kind": "f08-member-mute-icon-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "baseline": {
+    "tree": {
+      "any": 1.999,
+      "rawAny": 20.414,
+      "over16": 1.1497,
+      "over32": 0.8653,
+      "meanAbs": 0.792
+    },
+    "full": {
+      "any": 12.9737,
+      "rawAny": 24.4749,
+      "over16": 6.5162,
+      "over32": 4.8185,
+      "meanAbs": 5.0435
+    }
+  },
+  "findings": {
+    "nativeIcon": "Native .mute-indicator.input-muted is a 22x22 rgb(201,217,229) circle at [322.25,202.25] containing the 22x22 'microphone-slash-small' SVG rendered at 16x16 with 3px inset. Its paths use red #df0f0f for the microphone and black #1a1a1a with a #282f40 stroke for the slash.",
+    "webIcon": "The web used the sprite symbol audio_input_muted (different colors/shape) at 16x16 inside a 3px-padded circle; the red mic was 15px wide in native and 22px wide in web.",
+    "position": "Web right:-11.25px placed the indicator at x=327.25 instead of native x=322.25; right:-6.25px restores the native offset.",
+    "size": "The native SVG was added as /images/icons/audio_input_muted_native.svg. With a 22px box, background-size 15px 15px gives the closest AA (mute crop 484 over16); 16px gives 544, 17px 535, 22px 1318.",
+    "remaining": "Mute crop still has 484 over16 from Chrome-vs-CEF SVG path AA and color edge differences."
+  },
+  "fix": "public/js/tree-member-appearance.js uses the native SVG for detailed input-muted indicators; public/css/teamspeak.css sets .tree-person-state right:-6.25px, padding:0, background-size:15px 15px, centered; new asset public/images/icons/audio_input_muted_native.svg.",
+  "after": {
+    "tree": {
+      "any": 1.8057,
+      "rawAny": 20.2601,
+      "over16": 0.9592,
+      "over32": 0.6898,
+      "meanAbs": 0.6703
+    },
+    "full": {
+      "any": 12.9073,
+      "rawAny": 24.4221,
+      "over16": 6.4507,
+      "over32": 4.7582,
+      "meanAbs": 5.0017
+    },
+    "pillOver16": 0,
+    "pryOver16": 0,
+    "scrollbarRegionOver16": 0,
+    "serverIconOver16": 0,
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.1905,
+    "treeOver16Pixels": -750,
+    "treeOver32Points": -0.1755,
+    "treeOver32Pixels": -691,
+    "treeRawAnyPoints": -0.1539,
+    "treeRawAnyPixels": -606,
+    "treeMeanAbs": -0.1217,
+    "fullOver16Points": -0.0655,
+    "fullOver16Pixels": -750,
+    "fullOver32Points": -0.0603,
+    "fullOver32Pixels": -691,
+    "fullRawAnyPoints": -0.0528,
+    "fullRawAnyPixels": -605,
+    "fullMeanAbs": -0.0418
+  },
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-mute-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-mute-full-test-20261213.log",
+    "capturePageErrors": [],
+    "captureHttpErrors": [
+      "501 POST http://127.0.0.1:2055/api/myts/verify (x3, pre-existing, TSWEB_MYTS_VERIFY_CDP not configured)"
+    ]
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-mute-web-982-20261213.png",
+    "screenshotSha256": "9e082a291363485eb4e6b781f5cce4977ae8981334c45583eb68b7e3fda75431",
+    "measure": "artifacts/ts6-f07-mute-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-mute-final-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-mute-gates-982-20261213.json",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "nativeSvg": "artifacts/ts6-native-input-muted.svg",
+    "zoomComparison": "artifacts/ts6-mute-compare2-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui page remains",
+    "native21992": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "no stop/restart of 22828, 47956, 19652 or 66604",
+    "parityProgress": "unchanged"
+  }
+}

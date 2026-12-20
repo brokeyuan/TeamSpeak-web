@@ -1,0 +1,122 @@
+{
+  "kind": "f08-sidebar-search-create-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 25072 at capture time, read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree/sidebar from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "sidebar": {
+      "any": 17.0776,
+      "rawAny": 25.0038,
+      "over16": 12.8541,
+      "over32": 9.0016,
+      "meanAbs": 9.4765
+    },
+    "tree": {
+      "any": 0.4729,
+      "rawAny": 17.8974,
+      "over16": 0.0036,
+      "over32": 0.0003,
+      "meanAbs": 0.1368
+    },
+    "full": {
+      "any": 11.5864,
+      "rawAny": 22.2026,
+      "over16": 5.885,
+      "over32": 4.3252,
+      "meanAbs": 4.6265
+    },
+    "sidebarOver16Pixels": 37066,
+    "fullOver16Pixels": 67442
+  },
+  "findings": {
+    "searchBands": "Native .tsv-search-bar is [10,76,250,26]. Web .directory-search was [10,71,250,36] with margin 27px 10px 0px, leaving the two 2481 px top/bottom vertical bands reported in the previous round.",
+    "searchReflowConstraint": "Setting flex-basis 26px, height 26px and margin-top 32px alone moved every following sidebar section up 5 px and regressed sidebar to 47000 / full 104524. Matching native requires margin-bottom 5px so the search margin box stays 63 px (32+26+5), preserving server rows, Create Community, bookmarks and contacts positions.",
+    "createButton": "Native blue pill device bbox x=79..313 y=364..408; web x=72..308 y=365..409, i.e. 4 CSS px left and 0.6667 CSS px low. Native button text is dark; web used --button-text (white).",
+    "liveStateDrift": "A first capture failed detailsBody at 17.50% because the live Brokeyuan client now also reports output disabled (扬声器/耳机已禁用), adding one status row absent in the frozen reference. The final capture hides li[data-status-kind=outputDisabled] for comparability only; no production state was written.",
+    "nativeMuteDrift": "tree shows 251 px over16 (197 px over32) at the avatar mute glyph, the known native live-state drift that predates this round; thresholds still pass and no tree CSS changed here."
+  },
+  "fix": [
+    "Under data-native-sidebar, set .directory-search flex/height/min-height 26px and margin 32px 10px 5px, matching native rect [10,76,250,26] while keeping the 63 px flow height.",
+    "Set .directory-create-community color to var(--tsv-font-color) and offset it 4px right and 0.6667px up to match the native pill."
+  ],
+  "after": {
+    "sidebar": {
+      "any": 14.2606,
+      "rawAny": 20.4356,
+      "over16": 10.3135,
+      "over32": 8.1814,
+      "meanAbs": 8.2213
+    },
+    "tree": {
+      "any": 0.5336,
+      "rawAny": 17.9578,
+      "over16": 0.0637,
+      "over32": 0.05,
+      "meanAbs": 0.1836
+    },
+    "full": {
+      "any": 10.9084,
+      "rawAny": 21.084,
+      "over16": 5.278,
+      "over32": 4.1483,
+      "meanAbs": 4.3488
+    },
+    "sidebarOver16Pixels": 29740,
+    "sidebarOver32Pixels": 23592,
+    "fullOver16Pixels": 60486,
+    "fullOver32Pixels": 47539,
+    "treeOver16Pixels": 251,
+    "treeOver32Pixels": 197,
+    "failedRegions": []
+  },
+  "delta": {
+    "sidebarAnyPoints": -2.817,
+    "sidebarOver16Points": -2.5406,
+    "sidebarOver16Pixels": -7326,
+    "sidebarOver32Points": -0.8202,
+    "sidebarOver32Pixels": -2365,
+    "sidebarRawAnyPoints": -4.5682,
+    "sidebarMeanAbs": -1.2552,
+    "fullAnyPoints": -0.678,
+    "fullOver16Points": -0.607,
+    "fullOver16Pixels": -6956,
+    "fullOver32Points": -0.1769,
+    "fullOver32Pixels": -2026,
+    "fullRawAnyPoints": -1.1186,
+    "fullMeanAbs": -0.2777,
+    "tree": "live mute glyph drift, 251 px over16 / 197 over32; no tree change in this round"
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-sidebar-searchfix4-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-searchfix-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-searchfix-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-sidebar-searchfix4-web-982-20261213.png",
+    "screenshotSha256": "7cb75ca12ec4703b4450f7bd707c03db858ec9b8d75fa081a86d073ecf8fd16e",
+    "measure": "artifacts/ts6-f07-sidebar-searchfix4-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-sidebar-searchfix4-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-sidebar-searchfix4-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-sidebar-searchfix4-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-sidebarcontent-web-982-20261213.png",
+    "sidebarComparison": "artifacts/ts6-inspect-sidebar-searchfix3-20261213.png",
+    "createButtonComparison": "artifacts/ts6-inspect-create-btn-20261213.png",
+    "regressedExperiment": "artifacts/ts6-f07-sidebar-searchfix-web-982-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui client page remains",
+    "native": "PID 25072 running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

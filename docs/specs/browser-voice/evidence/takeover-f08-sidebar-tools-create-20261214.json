@@ -1,0 +1,146 @@
+{
+  "kind": "f08-sidebar-bookmark-tools-create-evidence",
+  "date": "2026-12-14",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 25072 at capture time, read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree/sidebar from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "sidebar": {
+      "any": 7.3713,
+      "rawAny": 12.3276,
+      "over16": 5.2025,
+      "over32": 4.3137,
+      "meanAbs": 4.1911
+    },
+    "tree": {
+      "any": 0.4881,
+      "rawAny": 18.9128,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1453
+    },
+    "full": {
+      "any": 9.1496,
+      "rawAny": 19.3619,
+      "over16": 3.9608,
+      "over32": 3.1461,
+      "meanAbs": 3.2995
+    },
+    "sidebarOver16Pixels": 15002,
+    "fullOver16Pixels": 45391
+  },
+  "findings": {
+    "tools": "Native bookmark tools are search 217..239 (23w), plain folder 256..280 (25w), plus 301..317 (17w), chevron 340..352. Web used search 215..240 (26w), folder_add 261..290 (30w plus a separate 70px plus component), plus 315..332, chevron 346..355.",
+    "folderIcon": "The native folder tool has no plus inside; web used folder_add. Switching to the plain folder sprite, search SVG 20px, folder SVG 18px, and per-tool margins aligns search 216..239, folder 258..281, plus 302..318. Tool-region over16 falls 1020→463 and the 512 px folder cluster disappears.",
+    "toolLayout": "Right-anchored tools with margin-right 9.3px, gap 0, second tool margin-left 6px and third 4.7px keep search fixed while moving folder/plus left 4–9 CSS px, without shifting the chevron.",
+    "createText": "Native create text glyph bbox is (101,378)-(292,398) with 1018 dark pixels; web was (100,377)-(292,398) with 897. Weight 500 worsened the create region 930→1278 and translate(0.3333,0.3333) worsened it to 1458; translateY(0.3333) left the text cluster at 481 but aligned the pill edges and reduced overall sidebar over16 by 377 px, so only the vertical shift is kept.",
+    "createPill": "The create pill edge remains the only measurable gain from the vertical shift; the 481 px text cluster is glyph AA/phase and is not reduced by weight or horizontal shift."
+  },
+  "fix": [
+    "Use the plain #folder sprite for the bookmark folder tool and size search/folder SVGs at 20px/18px under native sidebar.",
+    "Set bookmark tools gap 0, margin-left auto, margin-right 9.3px, second tool margin-left 6px, third tool margin-left 4.7px.",
+    "Add transform: translateY(0.3333px) to the native Create TeamSpeak Community button."
+  ],
+  "experimentsRejected": [
+    "Create font-weight 500: create region 930→1278.",
+    "Create translate(0.3333px,0.3333px): create region 1458.",
+    "Uniform tool gap 4.6667px with 13px right margin: tool region 1020→996 and search moved 5 device left; superseded by the per-tool margins."
+  ],
+  "after": {
+    "sidebar": {
+      "any": 7.0433,
+      "rawAny": 11.8418,
+      "over16": 4.8786,
+      "over32": 3.9818,
+      "meanAbs": 3.88
+    },
+    "tree": {
+      "any": 0.4881,
+      "rawAny": 18.9128,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1453
+    },
+    "full": {
+      "any": 9.0671,
+      "rawAny": 19.2396,
+      "over16": 3.8793,
+      "over32": 3.0626,
+      "meanAbs": 3.2212
+    },
+    "sidebarOver16Pixels": 14068,
+    "sidebarOver32Pixels": 11482,
+    "fullOver16Pixels": 44457,
+    "fullOver32Pixels": 35097,
+    "treeOver16Pixels": 25,
+    "treeOver32Pixels": 6,
+    "failedRegions": []
+  },
+  "clusterDelta": {
+    "bookmarkFolder": "512→0",
+    "toolRegion": "1020→463",
+    "remainingTop": [
+      "1503 footer avatar identity",
+      "1035 merged divider/footer/right-edge",
+      "797 footer name content",
+      "770 offline glyph AA",
+      "757 add-contact glyph AA",
+      "632 server header AA",
+      "481 create button text AA",
+      "438+400 search placeholder AA",
+      "393 bookmark tab label AA",
+      "299 bookmark name text AA",
+      "260+260 server-row audio glyphs",
+      "255 footer chat button"
+    ]
+  },
+  "delta": {
+    "sidebarAnyPoints": -0.328,
+    "sidebarRawAnyPoints": -0.4858,
+    "sidebarOver16Points": -0.3239,
+    "sidebarOver16Pixels": -934,
+    "sidebarOver32Points": -0.3319,
+    "sidebarOver32Pixels": -957,
+    "sidebarMeanAbs": -0.3111,
+    "fullAnyPoints": -0.0825,
+    "fullRawAnyPoints": -0.1223,
+    "fullOver16Points": -0.0815,
+    "fullOver16Pixels": -934,
+    "fullOver32Points": -0.0835,
+    "fullOver32Pixels": -957,
+    "fullMeanAbs": -0.0783,
+    "tree": "unchanged 25 px over16 / 6 px over32"
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-sidebar-createfinal-gates-982-20261214.json",
+    "typecheck": "exit 0, artifacts/ts6-sidebar-folder-typecheck-20261214.log",
+    "full": "1638/1638 pass, 0 fail, artifacts/ts6-sidebar-folder-full-test-20261214.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-sidebar-createfinal-web-982-20261214.png",
+    "screenshotSha256": "6b05b171bd3477f71ad827d2bae9b04a7325d7cb2d3429e0eb3bb238c836fb72",
+    "measure": "artifacts/ts6-f07-sidebar-createfinal-measure-20261214.json",
+    "captureLog": "artifacts/ts6-f07-sidebar-createfinal-capture-20261214.log",
+    "gates": "artifacts/ts6-f07-sidebar-createfinal-gates-982-20261214.json",
+    "gatesLog": "artifacts/ts6-f07-sidebar-createfinal-gates-982-20261214.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-sidebar-icons4-web-982-20261214.png",
+    "folder2": "artifacts/ts6-f07-sidebar-folder2-web-982-20261214.png",
+    "folder3": "artifacts/ts6-f07-sidebar-folder3-web-982-20261214.png",
+    "createShiftOnly": "artifacts/ts6-f07-sidebar-create2-web-982-20261214.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture (PID 27224)",
+    "nativeBlanks": "no about:blank target remained after capture",
+    "native": "PID 25072 running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

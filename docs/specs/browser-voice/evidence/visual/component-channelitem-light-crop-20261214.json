@@ -1,0 +1,44 @@
+{
+  "kind": "canonical-component-visual-verification",
+  "componentId": "component:channelitem",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "sameState": {
+    "channel": "项目处理室",
+    "rectCss": [
+      280,
+      228,
+      389,
+      44
+    ],
+    "native": "unselected channel row"
+  },
+  "viewportCss": {
+    "width": 400,
+    "height": 200
+  },
+  "dpr": 1.5,
+  "devicePixels": {
+    "width": 600,
+    "height": 300,
+    "total": 180000
+  },
+  "cropCss": {
+    "x": 270,
+    "y": 220,
+    "width": 400,
+    "height": 200
+  },
+  "metric": "max-channel-delta > 2",
+  "differentPixels": 166,
+  "differentPixelsOver16": 9,
+  "matchRatio": 0.9990777777777777,
+  "threshold": 0.99,
+  "passed": true,
+  "nativeCrop": "artifacts/canonical/tsservertreeitemchannel-native-crop-20261214.png",
+  "webCrop": "artifacts/canonical/tsservertreeitemchannel-web-crop-20261214.png",
+  "webCropSha256": "9bf848ed3aefd510b2aa1b319108bc5f0e1cd6aa26b8b312ce6c592c3e272b3d",
+  "nativeReference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+  "webScreenshot": "artifacts/ts6-f07-sidebar-headingpatch1-web-982-20261214.png"
+}

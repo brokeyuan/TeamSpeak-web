@@ -1,0 +1,65 @@
+{
+  "kind": "f08-server-header-icon-two-ring-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, stopped after capture"
+  },
+  "problem": {
+    "before": "After the 55px logo scale, icon crop over16 was 19.32% and the header icon contributed 2.12 over16 points. The remaining error was concentrated at the outer ring/shadow and white-green logo edge.",
+    "beforeIconCropOver16": 19.32,
+    "beforeHeaderIconOver16Contribution": 2.12,
+    "beforeIconMeanAbs": 9.36
+  },
+  "fix": {
+    "css": "public/css/teamspeak.css: outer .server-heading-icon background rgb(190 198 207); ::before inset 2px rgb(213 218 224); ::after inset 5px #fff; image z-index 2; outer drop-shadow 0 2px 4px rgb(0 0 0 / 25%). This reproduces the native dark outer edge -> light inner ring -> white hex.",
+    "note": "The same two-ring attempt was rejected earlier when the logo was still 41px; with the native 55px logo scale it now improves the icon and does not regress tree any/rawAny."
+  },
+  "after": {
+    "iconCropOver16": 18.02,
+    "headerIconOver16Contribution": 1.98,
+    "headerIconMeanAbs": 8.94,
+    "headerOver16": 4.55,
+    "tree": { "any": 8.90, "rawAny": 29.88, "over16": 7.19, "over32": 5.91, "meanAbs": 4.16 },
+    "full": { "any": 15.81, "rawAny": 27.83, "over16": 8.98, "over32": 7.06, "meanAbs": 6.55 },
+    "failedRegions": []
+  },
+  "delta": {
+    "iconCropOver16Points": -1.30,
+    "headerIconOver16Points": -0.14,
+    "headerIconMeanAbs": -0.42,
+    "treeOver16Points": -0.03,
+    "treeOver32Points": -0.03,
+    "fullOver16Points": -0.01
+  },
+  "remaining": {
+    "icon": "1.98 header over16 points remain at the ring/shadow outer antialias and the white-to-green logo boundary.",
+    "notClaimed": "tree rawAny is 29.88% and full rawAny 27.83%; this is not byte-identical."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1632/1632 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-header-icon3-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-header-icon3-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak client running with CDP; connected to Primaryuan",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-header-icon3-web-982-20261213.png",
+    "iconSideBySide": "artifacts/ts6-f07-header-icon3-sbs-20261213.png",
+    "gateJson": "artifacts/ts6-f07-header-icon3-gates-982-20261213.json",
+    "measure": "artifacts/ts6-f07-header-icon3-measure-20261213.json"
+  }
+}

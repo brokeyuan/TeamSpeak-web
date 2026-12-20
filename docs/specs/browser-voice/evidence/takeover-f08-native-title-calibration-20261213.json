@@ -1,0 +1,104 @@
+{
+  "kind": "f08-native-title-frame-subpixel-calibration-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [
+      982,
+      519
+    ],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "capture": "Playwright ignoreDefaultArgs:['--hide-scrollbars']; same UID, TS6 Parity VM history, local mic muted, remote Brokeyuan selected, self row hidden in tree, pointer at (5,5)"
+  },
+  "before": {
+    "titleOver16": 3450,
+    "tree": {
+      "any": 5.38,
+      "rawAny": 23.49,
+      "over16": 3.45,
+      "over32": 2.63,
+      "meanAbs": 2.15
+    },
+    "full": {
+      "any": 14.22,
+      "rawAny": 25.62,
+      "over16": 7.34,
+      "over32": 5.46,
+      "meanAbs": 5.53
+    }
+  },
+  "attempts": {
+    "textRendering": "CEF canvas exposes textRendering; geometricPrecision and optimizeSpeed produced the identical frame hash 139dd46167f120b3729eaf291e48880f as auto.",
+    "svgText": "SVG <text> with the same Noto Sans stack produced title over16 3453, statistically identical to canvas 3450.",
+    "oneToOne": "Displaying the 98x30 device canvas at its natural 65.333x20 CSS size removed the 0.5px downscale but worsened title over16 to 5132; the downscale is part of the best phase.",
+    "placementGrid": "Grid over top 1.1667/1.3333/1.5 and left 0/0.1667/0.3333/0.5: current top 1.3333 left 0.3333 is optimal (3450). top 1.1667 regressed to 4282-4296, top 1.5 to 3630-3652, left 0.5 to 4938.",
+    "frameFilters": "opacity/blur/brightness/contrast grid on the frame: contrast(1.08) brightness(0.97) was best (title 3312 in-session), contrast(1.05) 3366, brightness(0.95) 3427; opacity 0.95 regressed 3695."
+  },
+  "fix": {
+    "css": "public/css/client-shell.css: .channel-name.has-native-title > .native-title-frame adds filter: contrast(1.08) brightness(0.97). The 1.3333px/0.3333px placement is unchanged.",
+    "server": "The bridge remains the canvas renderer; the SVG and textRendering experiments were reverted."
+  },
+  "after": {
+    "titleOver16": 3362,
+    "tree": {
+      "any": 5.4,
+      "rawAny": 23.52,
+      "over16": 3.42,
+      "over32": 2.61,
+      "meanAbs": 2.14
+    },
+    "full": {
+      "any": 14.23,
+      "rawAny": 25.63,
+      "over16": 7.33,
+      "over32": 5.45,
+      "meanAbs": 5.53
+    },
+    "sidebar": {
+      "any": 20.49,
+      "over16": 13.78
+    },
+    "detailsBody": {
+      "any": 11.18,
+      "over16": 7.57
+    },
+    "failedRegions": []
+  },
+  "delta": {
+    "titleOver16Pixels": -88,
+    "treeOver16Points": -0.03,
+    "treeOver32Points": -0.02,
+    "treeMeanAbs": -0.01,
+    "fullOver16Points": -0.01,
+    "note": "tree any/rawAny moved by +0.02/+0.03, within capture noise; over16/over32/mean improved."
+  },
+  "remaining": {
+    "title": "3362 over16 remain. Canvas CEF coverage is still not byte-identical to CEF DOM text. Extracting true DOM glyph alpha needs a separate native render surface: the shared CEF page returns stale/partial surfaces when a probe is toggled (a white-background probe produced a 59% opaque dark frame), so that path is documented as blocked rather than reused.",
+    "other": "Header icon about 1262, scrollbar edges about 589, right-side status/fold icons remain.",
+    "notClaimed": "tree rawAny 23.52% and full rawAny 25.63% are not byte-identical; the bridge is opt-in and standalone falls back to DOM text."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1634/1634 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-native-title-calibrated-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-native-title-calibrated-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "original TeamSpeak client connected to Primaryuan read-only; away=false; no channel switch, permission, ban or Talk Power writes",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-native-title-calibrated-web-982-20261213.png",
+    "measure": "artifacts/ts6-f07-native-title-calibrated-measure-20261213.json",
+    "gateJson": "artifacts/ts6-f07-native-title-calibrated-gates-982-20261213.json"
+  }
+}

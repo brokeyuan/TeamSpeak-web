@@ -1,0 +1,109 @@
+{
+  "kind": "f08-server-heading-right-edge-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 55504 on 127.0.0.1:9987 read-only, --force-device-scale-factor=1.5",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "tree": {
+      "any": 0.531,
+      "rawAny": 18.2067,
+      "over16": 0.0965,
+      "over32": 0.0434,
+      "meanAbs": 0.1623
+    },
+    "full": {
+      "any": 12.4649,
+      "rawAny": 23.7127,
+      "over16": 6.1499,
+      "over32": 4.5313,
+      "meanAbs": 4.8187
+    },
+    "treeOver16Pixels": 380,
+    "largestClusters": [
+      "x=988, y=107..136: server-heading right edge, 30 px",
+      "x=450, y=428..454: leaf card left cap, 27 px",
+      "x=435, y=236..262: group card left cap, 27 px",
+      "x=450, y=362..388: leaf left cap, 27 px",
+      "x=450, y=560..585: leaf left cap, 26 px",
+      "x=435, y=627..651: group left cap, 25 px"
+    ]
+  },
+  "findings": {
+    "rightEdge": "x=988 is the server-heading banner right edge, not a channel connector. Native paints one extra banner column; Chrome's card ends half a device pixel earlier and shows tree background (225,232,237) instead of banner (207,220,230).",
+    "headingMove": "Moving .server-heading right by 0.6667px fixed x=988 but moved the heading accessory and broke the native heading-icon patch: tree rose to 1024. Compensating the accessory with translateX still left 823.",
+    "shadow": "A 0.6667px right box-shadow fixed the column but painted the rounded edge area and produced a 112 px x=978..989 cluster: 441 total.",
+    "strip": "A sibling strip in .channels-panel can paint outside the heading's overflow clip. right:27.3333 painted x=989 (417 total); right:27.6667 still hit x=989; right:28px paints only x=988 and leaves x=989 background.",
+    "leftCapRefit": "With the strip active, left cap radius 8.1667px is best: 321 total. 8.3333=330, 8.25=323, 8.2=323, 8.0=340, mixed group/leaf variants 324 and 327."
+  },
+  "fix": "In the DPR 1.5 light-theme media query, add .channels-panel:has(> .server-heading)::after at top 70px, right 28px, width 0.6667px, height 58px, background var(--server-header) with background-size 100% 74px. This paints only the straight right segment, leaving both rounded caps untouched. Refit channel-card left radius from 8.3333px to 8.1667px.",
+  "after": {
+    "tree": {
+      "any": 0.5516,
+      "rawAny": 18.1956,
+      "over16": 0.0815,
+      "over32": 0.0434,
+      "meanAbs": 0.1618
+    },
+    "full": {
+      "any": 12.4721,
+      "rawAny": 23.7089,
+      "over16": 6.1448,
+      "over32": 4.5313,
+      "meanAbs": 4.8186
+    },
+    "treeOver16Pixels": 321,
+    "treeOver32Pixels": 171,
+    "rightEdgeOver16": 0,
+    "largestRemainingClusters": [
+      "x=450, y=428..454: 27 px single-device left cap column",
+      "x=435, y=236..262: 27 px group left cap column",
+      "x=450, y=362..388: 27 px leaf left cap column",
+      "x=450, y=560..585: 26 px leaf left cap column",
+      "x=435, y=627..651: 25 px group left cap column",
+      "x=435..445, y=93..103: 23 px heading banner left edge"
+    ],
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.015,
+    "treeOver16Pixels": -59,
+    "treeOver32Points": 0,
+    "treeOver32Pixels": 0,
+    "treeRawAnyPoints": -0.0111,
+    "treeMeanAbs": -0.0005,
+    "fullOver16Points": -0.0051,
+    "fullOver32Points": 0,
+    "fullRawAnyPoints": -0.0038,
+    "fullMeanAbs": -0.0001
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-edgefinal-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-edgefinal-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-edgefinal-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-edgefinal-web-982-20261213.png",
+    "screenshotSha256": "707a259725aa7b90f24ac8efe07e335992b702813cf9e64dd7157fb6d7232591",
+    "measure": "artifacts/ts6-f07-edgefinal-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-edgefinal-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-edgefinal-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-edgefinal-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-cardradius-web-982-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui connection page remains",
+    "native55504": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

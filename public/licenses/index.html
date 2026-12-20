@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="TeamSpeak 6 客户端随附的开源软件许可证"
+    />
+    <title>开源许可证 · TeamSpeak</title>
+    <script>
+      (() => {
+        let mode = "dark";
+        try {
+          const saved = localStorage.getItem("tsweb_theme");
+          if (["auto", "light", "dark"].includes(saved)) mode = saved;
+        } catch {}
+        const dark =
+          mode === "dark" ||
+          (mode === "auto" &&
+            matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+
+        let language = "zh";
+        try {
+          const saved = localStorage.getItem("tsweb_language");
+          if (["en", "zh"].includes(saved)) language = saved;
+        } catch {}
+        document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+        document.documentElement.dataset.language = language;
+      })();
+    </script>
+    <link rel="stylesheet" href="./licenses.css" />
+    <script src="./licenses.js" defer></script>
+  </head>
+  <body>
+    <div class="ts-license-window">
+      <header class="ts-license-header">
+        <button class="ts-license-back" type="button" data-back aria-label="返回">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M10.5 2.5 5 8l5.5 5.5-1.4 1.4L2.2 8l6.9-6.9z" />
+          </svg>
+        </button>
+        <div class="ts-license-title-group">
+          <span class="ts-license-wordmark" aria-hidden="true">
+            <span class="ts-license-wordmark-main">Team</span><span>Speak</span><sup>6</sup>
+          </span>
+          <h1 data-title>开源许可证</h1>
+        </div>
+        <span class="ts-license-count" data-count></span>
+      </header>
+
+      <section class="ts-license-toolbar" data-catalog-toolbar>
+        <label class="ts-license-search">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M6.9 1A5.9 5.9 0 1 0 10.5 11.6l3.1 3.1 1.1-1.1-3.1-3.1A5.9 5.9 0 0 0 6.9 1zm0 1.6a4.3 4.3 0 1 1 0 8.6 4.3 4.3 0 0 1 0-8.6z"
+            />
+          </svg>
+          <input
+            type="search"
+            data-license-search
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="搜索名称、存储库或许可证"
+            aria-label="搜索开源许可证"
+          />
+        </label>
+        <p class="ts-license-status" data-license-status role="status" aria-live="polite">
+          正在读取原版许可证清单…
+        </p>
+      </section>
+
+      <main class="ts-license-main" data-main>
+        <div class="tsv-body tsv-view tsv-scroll-area tsv-clearance">
+          <div class="tsv-readability ts-widget-container">
+            <section
+              class="ts-card ts-widget full"
+              data-license-list
+              aria-busy="true"
+              aria-label="开源许可证"
+            ></section>
+
+            <section class="ts-card ts-widget full" data-license-detail hidden>
+              <div class="ts-license-detail-header">
+                <div>
+                  <h2 data-detail-heading>许可证</h2>
+                  <p data-detail-name></p>
+                </div>
+                <a
+                  data-detail-repository
+                  target="_blank"
+                  rel="noopener noreferrer"
+                ></a>
+              </div>
+              <div class="ts-license-detail-meta">
+                <span data-detail-license></span>
+              </div>
+              <div class="ts-oss-lincese-detail">
+                <pre data-license-text></pre>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <template data-license-template>
+      <button class="tsv-item tsv-item-content ts-about-oss-license" type="button">
+        <span class="ts-about-oss-license-spacer" aria-hidden="true"></span>
+        <img class="ts-about-oss-license-icon" alt="" width="40" height="40" hidden />
+        <span class="ts-about-oss-license-right">
+          <span class="ts-about-oss-license-name"></span>
+          <span class="ts-about-oss-license-link"></span>
+          <span class="ts-about-oss-license-kind"></span>
+        </span>
+        <span class="ts-license-forward" aria-hidden="true">
+          <svg viewBox="0 0 16 16">
+            <path d="m5.5 2.5 5.5 5.5-5.5 5.5 1.4 1.4L13.8 8 6.9 1.1z" />
+          </svg>
+        </span>
+        <span class="tsv-item-highlight" aria-hidden="true"></span>
+      </button>
+    </template>
+  </body>
+</html>

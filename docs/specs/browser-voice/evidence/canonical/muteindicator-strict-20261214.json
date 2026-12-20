@@ -1,0 +1,70 @@
+{
+  "kind": "canonical-component-strict-evidence",
+  "componentId": "component:muteindicator",
+  "componentName": "mute-indicator",
+  "date": "2026-12-14",
+  "source": {
+    "recordTypes": ["component_definition", "component_registration"],
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [3776559, 3915270],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRows": [31, 256, 591]
+  },
+  "webImplementation": [
+    "public/js/audio.js:144",
+    "public/js/main.js:950",
+    "server/src/session.ts:190",
+    "public/js/tree-member-appearance.js"
+  ],
+  "behavior": {
+    "references": [
+      "scripts/tree-member-appearance.node-test.mjs",
+      "artifacts/ts6-component-muteindicator-behavior-20261214.log"
+    ],
+    "result": "25/25 pass; includes compact mute precedence (away/local/input/output) and detailed hardware/local mute coverage."
+  },
+  "ui": {
+    "reference": "docs/specs/browser-voice/evidence/ui/muteindicator-ui-20261214.json",
+    "native": "mute-indicator input-muted hardware-muted at [322.25,202.25,22,22], rgb(201,217,229), native microphone-slash-small SVG",
+    "web": "tree-member-mute-patch at [320.25,200.25,26,26], 39x39 native raster from /api/native/mute-patch, z-index 9"
+  },
+  "visual": {
+    "reference": "docs/specs/browser-voice/evidence/visual/component-muteindicator-light-crop-20261214.json?threshold=0.99&passed=true&theme=light&viewport=400x200&dpr=1.5&differentPixels=159&totalPixels=180000&screenshotSha256=e1ae63c459c09849d88db9747fef6107e1feac55a5400ee265104d87e2c48ff3",
+    "cropCss": [270, 160, 400, 200],
+    "differentPixels": 159,
+    "totalPixels": 180000,
+    "matchRatio": 0.9991166666666667,
+    "tolerance": "max-channel-delta > 2",
+    "threshold": 0.99,
+    "passed": true,
+    "darkCompanion": "the same member-row host crop passes dark at 1070/180000 (0.9940556)"
+  },
+  "strictAggregation": {
+    "csvRowsUpdated": 2,
+    "generatedEvidenceTier": "strict",
+    "generatedStrictRows": 19,
+    "generatedStrictCanonicalIds": 11,
+    "componentsCsvSha256": "c6e3258019fd81cac4c3113e1ca73ebe7e78844f4bca36433090ffb562af7d60",
+    "parityProgress": {
+      "strictEvidence.componentCanonicalIds": {
+        "passed": 11,
+        "total": 413
+      },
+      "components.strictEvidenceCanonicalIds": 11,
+      "nativeApiRows": {
+        "passed": 0,
+        "total": 338
+      },
+      "formalParityGates": {
+        "passed": 0,
+        "total": 6
+      }
+    }
+  },
+  "limitations": [
+    "The visual evidence is a selected detailed member-row host crop; compact, away, local-muted and output-muted variants are not all visually covered.",
+    "Independent native device state and cross-client mute synchronization remain incomplete.",
+    "Overall client strict completion remains 0%; native API and formal gates remain 0."
+  ]
+}

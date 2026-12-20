@@ -1,0 +1,133 @@
+{
+  "kind": "f08-sidebar-server-rows-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 25072 at capture time, read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree/sidebar from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "sidebar": {
+      "any": 14.2606,
+      "rawAny": 20.4356,
+      "over16": 10.3135,
+      "over32": 8.1814,
+      "meanAbs": 8.2213
+    },
+    "tree": {
+      "any": 0.5336,
+      "rawAny": 17.9578,
+      "over16": 0.0637,
+      "over32": 0.05,
+      "meanAbs": 0.1836
+    },
+    "full": {
+      "any": 10.9084,
+      "rawAny": 21.084,
+      "over16": 5.278,
+      "over32": 4.1483,
+      "meanAbs": 4.3488
+    },
+    "sidebarOver16Pixels": 29740,
+    "fullOver16Pixels": 60486
+  },
+  "findings": {
+    "rowWidth": "Native server group/list is 262 CSS wide with row highlight inset 2px 10px (card x=10..252). Web .directory-scroll kept an 8px right padding, so rows stopped at 254 and the card at x=244, producing the x=366..377 device right-edge band in both rows.",
+    "rowPhase": "Native rows start at y=142.6667 and the card at 144.6667; web rows started 0.1302 CSS lower (142.7969), snapping the card top to 218 instead of 217 and the bottom to 277 instead of 276.",
+    "header": "Native sidebar tab header is 13px/19px weight 450 at x=20 (10px header padding + 10px title margin), with no count. Web title was weight 600 at x=10 and rendered a '2' count badge at x=226..244.",
+    "accessory": "Native current-row accessory is 22px wide at x=220..242; non-current rows are 59px at x=183..242 with a 42px white status pill then close. Web actions were right:10 width:69 with a 42px bluish pill (rgb(201,217,229)) and a 22px action; non-current rows rendered the extra server_connect shield instead of an X.",
+    "pillGeometry": "Native pill exact background bbox x=260..322, y=231..262 device (rgb(245,245,245)); web pill already shared the same x bbox but was 1 device row lower (y=232..263) and used rgb(201,217,229).",
+    "liveStateDrift": "Web still paints the speaker as audio_output_muted (red slashed) because the live client currently reports output disabled/muted, while the frozen native reference shows the plain navy speaker. The details outputDisabled live row is hidden for comparability only; no production state was written. The tree mute glyph returned to the frozen state this capture (251→25 px), which is native live drift resolution, not this round's code."
+  },
+  "fix": [
+    "Under data-native-sidebar, remove .directory-scroll right padding so server/bookmark/contact content is 262 CSS wide.",
+    "Shift .directory-servers by translateY(-0.6667px) to align the 1-device row phase; set header padding-left 20px, title weight 450 / line-height 19px, hide .directory-server-count.",
+    "Set .directory-server-status margin-right 5px and background var(--tsv-bg); set .directory-server-actions right 20px so pill and X sit at native x=173..215 and x=220..242.",
+    "In directory.js, native sidebar non-current rows now use directory-server-close instead of the connect shield; clicking it calls removeServer, filters state.serverHistory and rewrites tsweb_server_directory_history_v1 before render().",
+    "Removed the temporary create-community left:4px offset because the widened 262px content centers the 240px button at the native center."
+  ],
+  "after": {
+    "sidebar": {
+      "any": 12.5645,
+      "rawAny": 18.5522,
+      "over16": 8.7311,
+      "over32": 7.6956,
+      "meanAbs": 8.2374
+    },
+    "tree": {
+      "any": 0.4879,
+      "rawAny": 19.1634,
+      "over16": 0.0063,
+      "over32": 0.0015,
+      "meanAbs": 0.1468
+    },
+    "full": {
+      "any": 10.4563,
+      "rawAny": 21.0142,
+      "over16": 4.8486,
+      "over32": 3.9971,
+      "meanAbs": 4.3182
+    },
+    "sidebarOver16Pixels": 25177,
+    "sidebarOver32Pixels": 22191,
+    "fullOver16Pixels": 55565,
+    "fullOver32Pixels": 45807,
+    "treeOver16Pixels": 25,
+    "treeOver32Pixels": 6,
+    "failedRegions": []
+  },
+  "delta": {
+    "sidebarAnyPoints": -1.6961,
+    "sidebarOver16Points": -1.5824,
+    "sidebarOver16Pixels": -4563,
+    "sidebarOver32Points": -0.4858,
+    "sidebarOver32Pixels": -1401,
+    "sidebarRawAnyPoints": -1.8834,
+    "sidebarMeanAbs": 0.0161,
+    "fullAnyPoints": -0.4521,
+    "fullOver16Points": -0.4294,
+    "fullOver16Pixels": -4921,
+    "fullOver32Points": -0.1512,
+    "fullOver32Pixels": -1732,
+    "fullRawAnyPoints": -0.0698,
+    "fullMeanAbs": -0.0306,
+    "tree": "251→25 over16 from native live mute glyph returning to the frozen state; no tree code changed",
+    "meanAbsTradeoff": "sidebar meanAbs rose 0.0161 because the white pill and widened rows change many sub-threshold pixels even though over16/over32 fell."
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-sidebar-rows1-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-sidebar-rows-typecheck-20261213.log",
+    "full": "1638/1638 pass, 0 fail, artifacts/ts6-sidebar-rows-full-test-20261213.log",
+    "removeBehavior": "Playwright click removed TS6 Parity VM from both the row list and tsweb_server_directory_history_v1 while keeping Primaryuan, artifacts/ts6-sidebar-rows-remove-probe-20261213.json",
+    "newTest": "scripts/directory-sidebar-native.node-test.mjs asserts removeServer, nativeSidebar close path and the close/connect icon switch"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-sidebar-rows1-web-982-20261213.png",
+    "screenshotSha256": "f4d8fe5dc4092f28565e188434688c3ccb0c9ebac8d9376e1b2a123f46d6a083",
+    "measure": "artifacts/ts6-f07-sidebar-rows1-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-sidebar-rows1-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-sidebar-rows1-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-sidebar-rows1-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-sidebar-searchfix4-web-982-20261213.png",
+    "sidebarComparison": "artifacts/ts6-inspect-sidebar-rows1-20261213.png",
+    "rowsZoom": "artifacts/ts6-inspect-server-rows1-zoom-20261213.png",
+    "headerComparison": "artifacts/ts6-inspect-header-rows1-20261213.png",
+    "domProbes": [
+      "artifacts/ts6-native-sidebar-dom2-20261213.json",
+      "artifacts/ts6-web-sidebar-rows-dom2-20261213.json"
+    ]
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture (PID 55824)",
+    "nativeBlanks": "isolated about:blank target closed; only the tsui client page remains",
+    "native": "PID 25072 running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

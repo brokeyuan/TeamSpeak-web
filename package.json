@@ -1,0 +1,51 @@
+{
+  "name": "teamspeak-web",
+  "version": "0.0.2",
+  "description": "A TeamSpeak web client — join servers, browse channels, and voice chat from the browser.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "prepare:client": "node scripts/copy-browser-codec.mjs",
+    "predev": "npm run prepare:client",
+    "dev": "tsx watch --env-file=scripts/dev.env server/src/index.ts",
+    "prestart": "npm run prepare:client",
+    "start": "tsx server/src/index.ts",
+    "test": "npm run build --silent && node --test dist/src/*.test.js scripts/*.node-test.mjs scripts/lib/*.node-test.mjs",
+    "prebuild": "npm run prepare:client",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.mobile.json",
+    "prepare:android": "npm run prepare:client && node scripts/build-mobile-runtime.mjs",
+    "android:sync": "npm run prepare:android && node --require ./scripts/capacitor-node-compat.cjs ./node_modules/@capacitor/cli/bin/capacitor sync android",
+    "android:open": "node --require ./scripts/capacitor-node-compat.cjs ./node_modules/@capacitor/cli/bin/capacitor open android",
+    "android:run": "npm run android:sync && node --require ./scripts/capacitor-node-compat.cjs ./node_modules/@capacitor/cli/bin/capacitor run android",
+    "android:signing:init": "node scripts/generate-android-keystore.mjs",
+    "android:apk": "npm run android:sync && node scripts/build-android.mjs",
+    "android:apk:debug": "npm run android:sync && node scripts/build-android.mjs --debug",
+    "postinstall": "node scripts/copy-browser-codec.mjs"
+  },
+  "dependencies": {
+    "@ai-ecoverse/wasm-webrtc-audio-processing": "2.1.0-2",
+    "@capacitor/core": "^8.5.0",
+    "@capawesome/capacitor-nodejs": "^0.1.0",
+    "@echogarden/speex-resampler-wasm": "0.3.0",
+    "@honeybbq/teamspeak-client": "^0.2.3",
+    "@sapphi-red/speex-preprocess-wasm": "0.4.0",
+    "katex": "^0.16.47",
+    "libopus-wasm": "^0.1.0",
+    "pele": "^1.6.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/cli": "^8.5.0",
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "esbuild": "^0.25.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,994 @@
+{
+  "kind": "member-state-live-root-cause-evidence",
+  "generatedFor": "HANDOFF-20261212.md section 4 (original screenshot timeout, Channel Commander visibility error)",
+  "note": "This file records diagnosis and live-run facts only. It does not close any canonical component, Native API row or formal parity gate.",
+  "originalScreenshot": {
+    "symptom": "original:screenshot:light:baseline timed out after 600000 ms (run ts6-member-state-live-2044-light-jsonl, Page.captureScreenshot)",
+    "cause": "The original TeamSpeak main window was minimized. Page.captureScreenshot never returns while it is minimized.",
+    "measuredOnOriginalClient": [
+      {
+        "window": "minimized",
+        "metricsOverride": "none",
+        "captureScreenshot": "no result within 10000 ms",
+        "screencast": "frame in 36 ms at 982x519"
+      },
+      {
+        "window": "minimized",
+        "metricsOverride": "1280x800 DPR 1",
+        "captureScreenshot": "no result within 10000 ms",
+        "screencast": "frame in 119 ms at 853x533, scaled by host DPI 1.5"
+      },
+      {
+        "window": "restored",
+        "metricsOverride": "none",
+        "captureScreenshot": "1473x779 in 147 ms at DPR 1.5",
+        "screencast": "frame in 56 ms at 982x519"
+      },
+      {
+        "window": "restored",
+        "metricsOverride": "1280x800 DPR 1",
+        "captureScreenshot": "1280x800 in 151 ms",
+        "screencast": "frame in 33 ms at 1280x800"
+      }
+    ],
+    "captureMethodDifference": {
+      "state": "same static page, 1280x800 DPR 1 override, window restored",
+      "pixels": 1024000,
+      "differingPixels": 128234,
+      "differingPercent": 12.5229,
+      "byMaxChannelDelta": {
+        "1-2": 101668,
+        "3-8": 6868,
+        "9-16": 5124,
+        "17-32": 7732,
+        "33-96": 6544,
+        "97-255": 298
+      },
+      "pixelsOver16": 14574,
+      "pixelsOver16Percent": 1.4232,
+      "location": "glyph and icon edges only; flat areas and geometry are identical",
+      "consequence": "Screencast is not a drop-in replacement for the captureScreenshot baseline used by the other parity scripts and the web side."
+    },
+    "minimizedDetection": {
+      "source": "window.outerWidth, window.outerHeight, window.screenX, window.screenY over CDP; inner size and visibilityState do not change",
+      "minimized": {
+        "outer": [
+          58,
+          18
+        ],
+        "screen": [
+          -21333,
+          -21333
+        ]
+      },
+      "restored": {
+        "outer": [
+          982,
+          518
+        ],
+        "screen": [
+          159,
+          115
+        ]
+      },
+      "validWhileMetricsOverrideActive": true
+    },
+    "cdpLimits": [
+      "Browser.getWindowForTarget answered 'Browser window not found' on the original CEF client.",
+      "Page.bringToFront does not restore a minimized window (IsIconic stayed true)."
+    ],
+    "windowsNativeCapture": {
+      "measured": false,
+      "reason": "The native window is 981x519 at DPR 1.5; it cannot produce the emulated 1280x800 DPR 1 parity viewport."
+    }
+  },
+  "channelCommander": {
+    "symptom": "channel commander off failed: This TeamSpeak item is no longer visible",
+    "cause": "ServerQuery escapes '/' as '\\/' in client_unique_identifier. The live script forwarded that raw value as itemAction target.uid, while the bridged session reports the decoded uid. The visibility check in server/src/session.ts (#workspaceEntry) requires both to be equal.",
+    "whyIntermittent": "It only happens when a client uid happens to contain '/'. A 28 character base64 uid contains one in roughly a third of identities.",
+    "beforeFix": [
+      {
+        "runId": "36d12b07",
+        "candidate": "http://127.0.0.1:19016/",
+        "subjectUidSentByScript": "gJv5zghEDq\\/X3N+4hX2j\\/SwTmvc=",
+        "error": "channel commander off failed: This TeamSpeak item is no longer visible"
+      },
+      {
+        "runId": "391e8e43",
+        "candidate": "http://127.0.0.1:19016/",
+        "subjectUidSentByScript": "Gk61C51DFGsG\\/HcWhZn7ELOMeuQ=",
+        "error": "channel commander off failed: This TeamSpeak item is no longer visible"
+      }
+    ],
+    "wireEvidence": {
+      "bridgedSessionUid": "5SQHVk3PLT9G3s+5dL/VClqPrMo=",
+      "serverQueryUid": "5SQHVk3PLT9G3s+5dL\\/VClqPrMo=",
+      "replyWithServerQueryUid": "This TeamSpeak item is no longer visible",
+      "replyWithBridgedUid": "TeamSpeak server error: client is flooding (id=524)",
+      "note": "The flooding reply is issued after the visibility check passed; the probe did not raise the anti-flood threshold."
+    },
+    "productImpact": "None found. The client SDK unescapes command responses (its unescape handles '\\/') and the notification parser decodes the same table, so server-side uids are consistent.",
+    "fix": [
+      "scripts/ts-query-values.mjs normalises ServerQuery values with a single-pass decoder that matches the SDK.",
+      "scripts/ts-query-values.node-test.mjs pins the escaped uid samples.",
+      "member-state.live.browser.mjs asserts that the bridged member uid equals the ServerQuery uid for both clients before any state is written."
+    ],
+    "relatedObservation": {
+      "command": "clientlist -uid -away -voice -groups",
+      "replyForAGuest": "error id=2568 failed_permid=29",
+      "permid29": "b_virtualserver_client_list",
+      "effect": "The authoritative member reconcile never succeeds for a guest, so the member cache stays driven by enter, leave and update events. This is existing behaviour and was not changed."
+    }
+  },
+  "liveRunsAfterFix": [
+    {
+      "artifact": "artifacts/ts6-member-state-live-2044-light-takeover1.json",
+      "progress": "artifacts/ts6-member-state-live-2044-light-takeover1.jsonl",
+      "runId": "f7485b92",
+      "startedAt": "2026-12-11T23:31:56.774Z",
+      "finishedAt": "2026-12-11T23:33:05.340Z",
+      "scriptPassed": false,
+      "errors": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "originalAttempts": [
+        {
+          "theme": "light",
+          "connected": true,
+          "pageFound": true,
+          "rowFound": true,
+          "selected": true,
+          "detailsVisible": true,
+          "activeRowVisible": true,
+          "themeObserved": "light",
+          "themeSwitched": false,
+          "windowMinimizedAtAttach": false
+        }
+      ],
+      "windowRestores": [],
+      "cleanup": {
+        "originalClientRestored": true,
+        "originalThemeAfter": "light",
+        "originalRouteAfter": "/connection8/client4890:11xOUrxL73imG27B+fNwVUxjV3k=",
+        "querySession": {
+          "closed": true,
+          "resetCount": 2
+        },
+        "antiFloodRestored": true,
+        "permissionFixtureVerified": true
+      },
+      "themes": {
+        "light": {
+          "subjectUid": "eO/KVfNaFxhIO/PoTlriQsWhvrQ=",
+          "subjectUidContainsSlash": true,
+          "writableStatesPassed": true,
+          "scriptPassed": false,
+          "blockers": [
+            "priority-speaker-no-writable-entry"
+          ],
+          "error": null,
+          "states": [
+            {
+              "stateId": "baseline",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "away-on",
+              "webStatusKinds": [
+                "away"
+              ],
+              "originalStatusKinds": [
+                "away"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "away-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "inputMute-on",
+              "webStatusKinds": [
+                "inputMuted"
+              ],
+              "originalStatusKinds": [
+                "inputMuted"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "inputMute-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "outputMute-on",
+              "webStatusKinds": [
+                "outputMuted"
+              ],
+              "originalStatusKinds": [
+                "outputMuted"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "outputMute-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "priority-speaker-blocked",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "channelCommander-on",
+              "webStatusKinds": [
+                "channelCommander"
+              ],
+              "originalStatusKinds": [
+                "channelCommander"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "channelCommander-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            }
+          ],
+          "cleanup": {
+            "subjectStateRestored": true,
+            "observerDisconnected": true,
+            "subjectDisconnected": true
+          }
+        }
+      }
+    },
+    {
+      "artifact": "artifacts/ts6-member-state-live-2044-matrix-takeover1.json",
+      "progress": "artifacts/ts6-member-state-live-2044-matrix-takeover1.jsonl",
+      "runId": "09a76655",
+      "startedAt": "2026-12-11T23:34:18.976Z",
+      "finishedAt": "2026-12-11T23:36:29.010Z",
+      "scriptPassed": false,
+      "errors": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "originalAttempts": [
+        {
+          "theme": "light",
+          "connected": true,
+          "pageFound": true,
+          "rowFound": true,
+          "selected": true,
+          "detailsVisible": true,
+          "activeRowVisible": true,
+          "themeObserved": "light",
+          "themeSwitched": false,
+          "windowMinimizedAtAttach": false
+        },
+        {
+          "theme": "dark",
+          "connected": true,
+          "pageFound": true,
+          "rowFound": true,
+          "selected": true,
+          "detailsVisible": true,
+          "activeRowVisible": true,
+          "themeObserved": "dark",
+          "themeSwitched": true,
+          "windowMinimizedAtAttach": false
+        }
+      ],
+      "windowRestores": [],
+      "cleanup": {
+        "originalClientRestored": true,
+        "originalThemeAfter": "light",
+        "originalRouteAfter": "/connection8/client4890:11xOUrxL73imG27B+fNwVUxjV3k=",
+        "querySession": {
+          "closed": true,
+          "resetCount": 3
+        },
+        "antiFloodRestored": true,
+        "permissionFixtureVerified": true
+      },
+      "themes": {
+        "light": {
+          "subjectUid": "xAhelc67R6vKlE9s4R7EDxFYswE=",
+          "subjectUidContainsSlash": false,
+          "writableStatesPassed": true,
+          "scriptPassed": false,
+          "blockers": [
+            "priority-speaker-no-writable-entry"
+          ],
+          "error": null,
+          "states": [
+            {
+              "stateId": "baseline",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "away-on",
+              "webStatusKinds": [
+                "away"
+              ],
+              "originalStatusKinds": [
+                "away"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "away-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "inputMute-on",
+              "webStatusKinds": [
+                "inputMuted"
+              ],
+              "originalStatusKinds": [
+                "inputMuted"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "inputMute-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "outputMute-on",
+              "webStatusKinds": [
+                "outputMuted"
+              ],
+              "originalStatusKinds": [
+                "outputMuted"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "outputMute-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "priority-speaker-blocked",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "channelCommander-on",
+              "webStatusKinds": [
+                "channelCommander"
+              ],
+              "originalStatusKinds": [
+                "channelCommander"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "channelCommander-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            }
+          ],
+          "cleanup": {
+            "subjectStateRestored": true,
+            "observerDisconnected": true,
+            "subjectDisconnected": true
+          }
+        },
+        "dark": {
+          "subjectUid": "MWWszATs3mXKuGFLk/GuvbmIDsY=",
+          "subjectUidContainsSlash": true,
+          "writableStatesPassed": true,
+          "scriptPassed": false,
+          "blockers": [
+            "priority-speaker-no-writable-entry"
+          ],
+          "error": null,
+          "states": [
+            {
+              "stateId": "baseline",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "away-on",
+              "webStatusKinds": [
+                "away"
+              ],
+              "originalStatusKinds": [
+                "away"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "away-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "inputMute-on",
+              "webStatusKinds": [
+                "inputMuted"
+              ],
+              "originalStatusKinds": [
+                "inputMuted"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "inputMute-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "outputMute-on",
+              "webStatusKinds": [
+                "outputMuted"
+              ],
+              "originalStatusKinds": [
+                "outputMuted"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "outputMute-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "priority-speaker-blocked",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "channelCommander-on",
+              "webStatusKinds": [
+                "channelCommander"
+              ],
+              "originalStatusKinds": [
+                "channelCommander"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "channelCommander-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            }
+          ],
+          "cleanup": {
+            "subjectStateRestored": true,
+            "observerDisconnected": true,
+            "subjectDisconnected": true
+          }
+        }
+      }
+    },
+    {
+      "artifact": "artifacts/ts6-member-state-live-2044-light-takeover2-minimized.json",
+      "progress": "artifacts/ts6-member-state-live-2044-light-takeover2-minimized.jsonl",
+      "runId": "b2c64528",
+      "startedAt": "2026-12-11T23:36:49.069Z",
+      "finishedAt": "2026-12-11T23:38:03.942Z",
+      "scriptPassed": false,
+      "errors": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "originalAttempts": [
+        {
+          "theme": "light",
+          "connected": true,
+          "pageFound": true,
+          "rowFound": true,
+          "selected": true,
+          "detailsVisible": true,
+          "activeRowVisible": true,
+          "themeObserved": "light",
+          "themeSwitched": false,
+          "windowMinimizedAtAttach": true
+        }
+      ],
+      "windowRestores": [
+        {
+          "reason": "light:attach",
+          "minimized": true,
+          "restored": true,
+          "before": {
+            "outerWidth": 58,
+            "outerHeight": 18,
+            "screenX": -21333,
+            "screenY": -21333,
+            "innerWidth": 982,
+            "innerHeight": 519
+          },
+          "after": {
+            "outerWidth": 982,
+            "outerHeight": 518,
+            "screenX": 159,
+            "screenY": 115,
+            "innerWidth": 982,
+            "innerHeight": 519
+          },
+          "native": {
+            "cdpPort": 39728,
+            "pid": 26968,
+            "handle": 44761566,
+            "before": {
+              "iconic": true,
+              "visible": true,
+              "window": [
+                -21333,
+                -21333,
+                59,
+                19
+              ],
+              "client": [
+                58,
+                18
+              ]
+            },
+            "restored": true,
+            "after": {
+              "iconic": false,
+              "visible": true,
+              "window": [
+                159,
+                115,
+                981,
+                519
+              ],
+              "client": [
+                981,
+                518
+              ]
+            }
+          }
+        }
+      ],
+      "cleanup": {
+        "originalClientRestored": true,
+        "originalThemeAfter": "light",
+        "originalRouteAfter": "/connection8/client4890:11xOUrxL73imG27B+fNwVUxjV3k=",
+        "querySession": {
+          "closed": true,
+          "resetCount": 2
+        },
+        "antiFloodRestored": true,
+        "permissionFixtureVerified": true
+      },
+      "themes": {
+        "light": {
+          "subjectUid": "b5sm+PCjfqvZbZ0SeWhZoDDQbBo=",
+          "subjectUidContainsSlash": false,
+          "writableStatesPassed": true,
+          "scriptPassed": false,
+          "blockers": [
+            "priority-speaker-no-writable-entry"
+          ],
+          "error": null,
+          "states": [
+            {
+              "stateId": "baseline",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "away-on",
+              "webStatusKinds": [
+                "away"
+              ],
+              "originalStatusKinds": [
+                "away"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "away-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "inputMute-on",
+              "webStatusKinds": [
+                "inputMuted"
+              ],
+              "originalStatusKinds": [
+                "inputMuted"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "inputMute-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "outputMute-on",
+              "webStatusKinds": [
+                "outputMuted"
+              ],
+              "originalStatusKinds": [
+                "outputMuted"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "outputMute-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "priority-speaker-blocked",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "channelCommander-on",
+              "webStatusKinds": [
+                "channelCommander"
+              ],
+              "originalStatusKinds": [
+                "channelCommander"
+              ],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            },
+            {
+              "stateId": "channelCommander-off",
+              "webStatusKinds": [],
+              "originalStatusKinds": [],
+              "expectedKindsPresentInOriginal": true,
+              "viewportsEqual": true,
+              "originalCaptured": true,
+              "captureMethod": "captureScreenshot",
+              "originalFrame": {
+                "width": 1280,
+                "height": 800
+              }
+            }
+          ],
+          "cleanup": {
+            "subjectStateRestored": true,
+            "observerDisconnected": true,
+            "subjectDisconnected": true
+          }
+        }
+      }
+    }
+  ],
+  "passedFlag": {
+    "observed": "scriptPassed is false in every run above, including the earlier full matrix ts6-member-state-live-2044-9f576ede.",
+    "reason": "member-state.live.browser.mjs sets theme.passed = writableStatesPassed && blockers.length === 0, and always records priority-speaker-no-writable-entry as a blocker.",
+    "consequence": "The script cannot report passed:true while that case is listed as a blocker. Whether the documented Priority Speaker limitation should count against the member-state matrix is an acceptance decision that was not changed."
+  },
+  "regression": {
+    "typecheck": {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "log": "artifacts/ts6-takeover-typecheck-20261212.log"
+    },
+    "fullTest": {
+      "command": "npm test",
+      "tests": 1537,
+      "pass": 1537,
+      "fail": 0,
+      "exitCode": 0,
+      "log": "artifacts/ts6-takeover-full-test-20261212.log"
+    },
+    "testsNotListedByNpmTest": {
+      "files": 12,
+      "tests": 69,
+      "pass": 69,
+      "fail": 0,
+      "log": "artifacts/ts6-takeover-unlisted-node-tests-20261212.log",
+      "note": "These scripts/*.node-test.mjs files exist on disk but are not named in package.json \"test\"."
+    },
+    "gitDiffCheck": {
+      "exitCode": 0,
+      "note": "Only the existing LF/CRLF normalisation warnings."
+    }
+  }
+}

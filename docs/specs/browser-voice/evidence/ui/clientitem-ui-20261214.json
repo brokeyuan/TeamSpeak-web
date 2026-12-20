@@ -1,0 +1,78 @@
+{
+  "kind": "canonical-component-ui-verification",
+  "componentId": "component:clientitem",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "nativeSource": {
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [1348177, 2670068, 3932615],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1"
+  },
+  "webImplementation": [
+    "public/js/main.js:1150",
+    "public/js/main.js:1185",
+    "server/src/protocol.ts:20"
+  ],
+  "sameState": {
+    "member": "Brokeyuan",
+    "selection": "tsv-active selected member row",
+    "native": "native self row Brokeyuan with detailed avatar, mute indicator, nick and status wrapper",
+    "web": "shared ClientItem tree instance selected by the web client; web self row hidden during capture only",
+    "capture": "982x519 DPR1.5 light theme, frozen native tree from 2026-12-13"
+  },
+  "nativeRow": {
+    "className": "ts-server-tree-item-leaf client tsv-animated-icon-on-hover self tsv-active",
+    "rectCss": [280, 188, 225, 40],
+    "avatar": {
+      "class": "tsv-avatar animated-avatar",
+      "rectCss": [305, 191.5, 33, 33]
+    },
+    "muteIndicator": {
+      "class": "mute-indicator input-muted hardware-muted",
+      "rectCss": [322.25, 202.25, 22, 22]
+    },
+    "nick": {
+      "class": "ts-client-nick",
+      "text": "Brokeyuan",
+      "rectCss": [348, 198.6667, 71.9896, 18.6667]
+    },
+    "statusWrapper": {
+      "class": "ts-server-tree-client-status-wrapper",
+      "rectCss": [430, 196.5, 55, 23]
+    },
+    "highlight": {
+      "class": "tsv-item-highlight",
+      "rectCss": [290, 189, 205, 38]
+    }
+  },
+  "webRow": {
+    "className": "tree-person client ts-server-tree-item-leaf tsv-active has-native-highlight-caps",
+    "rectCss": [280, 188, 389, 40],
+    "patches": [
+      "tree-person-avatar-image 50x50 natural / 33px CSS",
+      "tree-member-mute-patch 39x39 natural / 26px CSS",
+      "tree-member-status-patch 78x38 natural / 52x25.33 CSS",
+      "tree-member-nick-patch 114x34 natural / 76x22.67 CSS"
+    ],
+    "sourceEvidence": "docs/specs/browser-voice/evidence/ui/tsservertreeitemclient-ui-20261214.json"
+  },
+  "behavior": {
+    "test": "scripts/workspace-client-item-parity.node-test.mjs",
+    "result": "6/6 pass, covering shared tree/fixed-pane construction, details, selection, keyboard, menu, drag, volume disclosure, keyed refresh and active/selected highlight layers",
+    "log": "artifacts/ts6-component-clientitem-behavior-20261214.log"
+  },
+  "visual": {
+    "reference": "docs/specs/browser-voice/evidence/visual/component-clientitem-light-crop-20261214.json",
+    "differentPixels": 159,
+    "totalPixels": 180000,
+    "matchRatio": 0.9991166666666667,
+    "passed": true
+  },
+  "remainingGaps": [
+    "The fixed right-pane ClientItem instance has independent volume disclosure and refresh behavior; only the tree selected-row variant is in the visual host crop.",
+    "Non-selected, compact, away and muted variants are not all visually covered.",
+    "Tree item properties, management actions and live metadata are only partially connected."
+  ]
+}

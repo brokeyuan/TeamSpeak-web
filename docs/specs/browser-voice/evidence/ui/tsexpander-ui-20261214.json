@@ -1,0 +1,92 @@
+{
+  "kind": "canonical-component-ui-verification",
+  "componentId": "component:tsexpander",
+  "componentName": "ts-expander / TsExpander / TSExpander",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "nativeSource": {
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      2830697,
+      1488919,
+      1492608,
+      3087511,
+      3173924,
+      3602694,
+      3709373,
+      3721719,
+      3894269,
+      3677072,
+      3700545
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRows": [
+      105,
+      344,
+      437,
+      438
+    ]
+  },
+  "webImplementation": [
+    "public/index.html",
+    "public/css/teamspeak.css"
+  ],
+  "sameState": {
+    "tree": "server tree pane",
+    "expander": "channel expander chevron in channel rows",
+    "capture": "982x519 DPR1.5 light"
+  },
+  "nativeExpander": {
+    "row": "pry",
+    "className": "ts-expander ts-collapse-control",
+    "rectCss": [
+      468,
+      158,
+      22,
+      16
+    ],
+    "svgClass": "tsv-icon ts-expander-chevron tsv-icon-item-expand",
+    "svgRectCss": [
+      468,
+      155,
+      22,
+      22
+    ],
+    "path": "M7.5 9L10.9059 12.8925C10.9557 12.9494 11.0443 12.9494 11.0941 12.8925L14.5 9"
+  },
+  "webExpander": {
+    "className": "tsv-icon ts-expander-chevron tsv-icon-item-expand",
+    "rectCss": [
+      632,
+      155.3333,
+      22,
+      22
+    ],
+    "transform": "matrix(1, 0, 0, 1, 0, 0.3333)",
+    "transformOrigin": "11px 11px",
+    "path": "M7.5 9L10.9059 12.8925C10.9557 12.9494 11.0443 12.9494 11.0941 12.8925L14.5 9"
+  },
+  "note": "The live native expander x drifted from the frozen reference; the class/path/transform contract matches the web component. The visual crop is the frozen same-state tree pane where the visible channel chevrons match at 99.91%.",
+  "behavior": {
+    "references": [
+      "scripts/tree-channel-presentation.node-test.mjs",
+      "scripts/bottom-toolbar-native.node-test.mjs",
+      "artifacts/ts6-component-tsexpander-behavior-20261214.log"
+    ],
+    "result": "Node tests lock the native accessory/expander geometry contract, native capped indentation, channel node hierarchy, expander disabled/active state classes and the 0.3333px expanded chevron transform."
+  },
+  "visualEvidence": "docs/specs/browser-voice/evidence/visual/component-tsexpander-light-crop-20261214.json",
+  "screenshots": [
+    "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "artifacts/ts6-f07-sidebar-headingpatch1-web-982-20261214.png",
+    "artifacts/canonical/tsservertreeitemchannel-native-crop-20261214.png",
+    "artifacts/canonical/tsservertreeitemchannel-web-crop-20261214.png"
+  ],
+  "limitations": [
+    "Only light-theme channel expander chevrons in a 400x200 host crop are verified.",
+    "Collapsed/expanded animation, hover, dark theme and sidebar expanders are outside this slice.",
+    "Live native expander x drifted from the frozen reference; visual claim is frozen same-state."
+  ]
+}

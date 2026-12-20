@@ -1,0 +1,122 @@
+.permission-groups-workspace {
+  isolation: isolate;
+  position: relative;
+}
+
+.permission-groups-workspace > .permission-groups-dropzone {
+  backdrop-filter: blur(2px);
+  background: none;
+  bottom: 0;
+  box-shadow: inset 0 0 15px var(--tsv-contrast-bg, #121a2c);
+  height: 100%;
+  inset: 0;
+  left: 0;
+  opacity: 1;
+  padding: var(--tsv-padding-v, 8px) var(--tsv-padding-h, 16px);
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transition: all 150ms;
+  width: 100%;
+  z-index: 100;
+}
+
+.permission-groups-workspace > .permission-groups-dropzone::before {
+  background-color: var(--tsv-contrast-bg, #121a2c);
+  bottom: 0;
+  content: "";
+  height: 100%;
+  left: 0;
+  opacity: 0.25;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 100%;
+  z-index: -1;
+}
+
+.permission-groups-workspace > .permission-groups-dropzone.hidden {
+  opacity: 0;
+}
+
+.permission-groups-workspace > .permission-groups-dropzone.hidden::before {
+  background: none;
+}
+
+.permission-groups-workspace .permission-groups-dropzone .tsv-modal-overlay-inner {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+
+.permission-groups-workspace .permission-groups-dropzone .tsv-dropzone-region {
+  align-items: center;
+  background: var(--tsv-shaded-bg, #222a3c);
+  border: 2px dashed var(--tsv-tint, #1588fa);
+  border-radius: var(--tsv-border-radius-large, 8px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 150px;
+  min-width: 180px;
+  padding: var(--tsv-padding-v, 8px) var(--tsv-padding-h-small, 10px);
+  position: relative;
+  width: 50%;
+  z-index: 1000;
+}
+
+.permission-groups-workspace .permission-groups-dropzone .tsv-dropzone-region p {
+  color: var(--tsv-font-color, inherit);
+  margin-top: var(--tsv-padding-v-large, 16px);
+  text-align: center;
+}
+
+.permission-groups-workspace .permission-groups-dropzone .tsv-dropzone-region[hidden] {
+  display: none !important;
+}
+
+.permission-groups-workspace .permission-groups-dropzone .tsv-dropzone-region.additional {
+  margin-top: var(--tsv-padding-v, 8px);
+  min-height: 80px;
+}
+
+.permission-groups-workspace .permission-groups-dropzone .tsv-dropzone-region.additional p {
+  margin-top: 0;
+}
+
+.permission-groups-workspace .permission-groups-dropzone .tsv-dropzone-region.passive {
+  border-color: var(--tsv-font-subtitle-color, #7a8499);
+}
+
+.permission-groups-workspace .permission-groups-dropzone .tsv-dropzone-region-title {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.permission-groups-workspace .permission-groups-dropzone .tsv-dropzone-region-title span {
+  font-size: var(--tsv-font-size-large, 15px);
+  margin-left: var(--tsv-padding-h-small, 10px);
+}
+
+.permission-groups-workspace .permission-groups-dropzone .tsv-icon-large {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 420px) {
+  .permission-groups-workspace .permission-groups-dropzone .tsv-dropzone-region {
+    width: calc(100% - 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .permission-groups-workspace > .permission-groups-dropzone {
+    transition: none;
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "kind": "f08-member-highlight-left-cap-shift-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 14856 on 127.0.0.1:9987 read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "tree": {
+      "any": 0.4772,
+      "rawAny": 17.7176,
+      "over16": 0.0063,
+      "over32": 0.002,
+      "meanAbs": 0.1373
+    },
+    "full": {
+      "any": 12.451,
+      "rawAny": 23.5487,
+      "over16": 6.1233,
+      "over32": 4.5219,
+      "meanAbs": 4.8186
+    },
+    "treeOver16Pixels": 25,
+    "treeOver32Pixels": 8,
+    "cluster": "x=457..464, y=283: 8 px top row of the active member highlight"
+  },
+  "findings": {
+    "cause": "The 8 px row is not the avatar. It is the top row of the native 20x38 CSS highlight left cap; the cap starts on the same device row as the top strip, so its row-0 curve leaks into one extra member-row pixel column.",
+    "diagnosis": "Hiding all highlight caps removed the row. Shifting the top cap or the avatar did not change it; the left cap is the only 20px-wide image covering device x=456..464 at y=283.",
+    "fit": "Translating only the left cap down 0.3333px removed the 8 px cluster without moving the top strip or avatar; other caps stay in place."
+  },
+  "fix": "tree-member-highlight-caps.js creates the left cap separately and sets leftCap.style.transform = \"translateY(0.3333px)\" before appending the four caps. The top/bottom/topLeft caps keep their existing phase.",
+  "after": {
+    "tree": {
+      "any": 0.4754,
+      "rawAny": 17.8971,
+      "over16": 0.0043,
+      "over32": 0.0003,
+      "meanAbs": 0.137
+    },
+    "full": {
+      "any": 12.4469,
+      "rawAny": 23.6075,
+      "over16": 6.1191,
+      "over32": 4.5178,
+      "meanAbs": 4.8123
+    },
+    "treeOver16Pixels": 17,
+    "treeOver32Pixels": 1,
+    "memberTopOver16": 0,
+    "largestRemainingClusters": [
+      "x=987, y=101..102: 2 px",
+      "x=988, y=104: 1 px",
+      "x=435, y=261: 1 px",
+      "x=450, y=363: 1 px",
+      "x=450, y=453: 1 px",
+      "x=1029, y=597: 1 px"
+    ],
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.002,
+    "treeOver16Pixels": -8,
+    "treeOver32Points": -0.0017,
+    "treeOver32Pixels": -7,
+    "treeRawAnyPoints": 0.1795,
+    "treeMeanAbs": -0.0003,
+    "fullOver16Points": -0.0042,
+    "fullOver32Points": -0.0041,
+    "fullRawAnyPoints": 0.0588,
+    "fullMeanAbs": -0.0063,
+    "tradeoff": "The half-device left-cap shift changes many sub-tolerance pixels and raises rawAny by 0.1795, but over16 drops 8 px and over32 drops 7 px."
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-leftcapshift-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-leftcapshift-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-leftcapshift-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-leftcapshift-web-982-20261213.png",
+    "screenshotSha256": "c2f3af533cfddc3e7973a8b45868795a2fd3654e3193132fde08b1d1c9518476",
+    "measure": "artifacts/ts6-f07-leftcapshift-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-leftcapshift-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-leftcapshift-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-leftcapshift-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-headingbottomfinal-web-982-20261213.png",
+    "inspection": "artifacts/ts6-inspect-membertop-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui client page remains",
+    "native14856": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

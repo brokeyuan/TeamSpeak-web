@@ -1,0 +1,141 @@
+{
+  "kind": "f08-myts-badge-catalog-token-verification-evidence",
+  "supersededGateMetrics": {
+    "by": "takeover-f08-tree-gradient-20261213.json",
+    "reason": "tree gradient drawing box fix lowered tree rawAny to 51.98% and full rawAny to 35.42%; this file retains the pre-fix gate capture for the badge/token run"
+  },
+  "date": "2026-12-13",
+  "badgeCatalog": {
+    "source": "https://badges-content.teamspeak.com/list",
+    "sourceContentType": "application/octet-stream (protobuf)",
+    "sourceBytes": 17245,
+    "sourceSha256": "c24122136d983ccb7fe5c6cddcda2699676c9323cd503c86950249c44081f178",
+    "generatedModule": "public/js/myts-badge-catalog.js",
+    "generatedModuleSha256": "6cd8b787ce0c73c76671f0ae77e6400f4087a12b8888bc01add7ca7d637b5a88",
+    "entries": 91,
+    "generator": "scripts/generate-myts-badge-catalog.mjs",
+    "officialAssetCache": "C:\\Users\\Administrator\\AppData\\Local\\TeamSpeak\\Cache\\Default\\badges\\99 contains 182 files (91 icon + 91 detail assets), confirming the native client downloads and caches the same catalog",
+    "sample": {
+      "uuid": "0005232e-538e-4cb2-93b6-d7d83e873829",
+      "name": "PietSmiet",
+      "description": "Werde Snob auf PietSmiet.de ;)",
+      "svgUrl": "https://badges-content.teamspeak.com/0005232e-538e-4cb2-93b6-d7d83e873829/PietSmiet.svg",
+      "detailsUrl": "https://badges-content.teamspeak.com/0005232e-538e-4cb2-93b6-d7d83e873829/PietSmiet_details.svg"
+    },
+    "integration": "tree-member-appearance.js and ts-details.js resolve UUID-only and tsic://badge objects through the generated catalog. Raw UUIDs are never rendered as text; objects without a safe URL fall back to the catalog SVG.",
+    "browserRender": "artifacts/ts6-myts-badge-browser-render-20261213.json shows the rendered compact member status containing the official PietSmiet.svg background URL and description title."
+  },
+  "mytsToken": {
+    "nativeField": "client_meta_data.myts_token",
+    "capturedTokenSha256": "bf6f10af7e63934814322f4402b6902283fa6e3093ee1186d5ad943e5d439c8d",
+    "tokenLength": 324,
+    "envelope": {
+      "field1": "64-byte signature",
+      "field2": "112-byte opaque certificate",
+      "field3": "issued-at 1796198346",
+      "field4": "nested identifier tags"
+    },
+    "tag": "Brokeyuan@myteamspeak.com",
+    "chatAlias": "Brokeyuan@chat-2.tmspk.net",
+    "metaDataUpdated": 1797091914520,
+    "verifier": "public/js/myts-token.js",
+    "verifierCapabilities": [
+      "Base64/protobuf envelope parsing",
+      "tag and chat-alias extraction",
+      "issued-at freshness and tag binding",
+      "RFC 8032 Ed25519 and Ed25519ph verification over bytes 68..end",
+      "explicit verified / unverified / invalid status"
+    ],
+    "trustAnchorStatus": "official-native-verification-bridge",
+    "trustAnchorExplanation": "The official verifier is the native TeamSpeak client itself. The web server exposes POST /api/myts/verify when TSWEB_MYTS_VERIFY_CDP points at the client CDP endpoint; the route calls tsclient_internal.tschat_verifyIdentifierToken and returns its result. Local standalone verification still has no extracted issuer key and returns unverified when this service is not configured.",
+    "officialVerification": {
+      "service": "native TeamSpeak client tschat_verifyIdentifierToken via CDP",
+      "serverRoute": "POST /api/myts/verify",
+      "serverEnv": "TSWEB_MYTS_VERIFY_CDP=http://127.0.0.1:39728",
+      "nativeServer": "Primaryuan",
+      "myTeamSpeakId": "Aa5wsd6fEdhji8VCO61hQQ+bGvpmMm6hcBDDUdzWNSmE",
+      "tag": "Brokeyuan@myteamspeak.com",
+      "httpStatus": 200,
+      "verified": true,
+      "source": "native-client",
+      "elapsedMs": 19,
+      "frontendStatus": "verified",
+      "frontendSource": "remote",
+      "frontendTag": "Brokeyuan@myteamspeak.com",
+      "frontendChatAlias": "Brokeyuan@chat-2.tmspk.net",
+      "uiAttribute": "data-myts-verification=verified"
+    },
+    "tests": "scripts/myts-token.node-test.mjs: envelope parsing, Ed25519 success, tag binding, unverified fallback, wrong-key rejection, tag mismatch and stale rejection (6/6 pass; adds official service adapter test)."
+  },
+  "detailsHeader": {
+    "titleBBox": {
+      "native": [1072, 105, 1259, 139],
+      "web": [1072, 105, 1258, 138],
+      "delta": "same left/top; web bottom and right are 1px short at this DPR/font rasterization"
+    },
+    "titleCss": "24px/28px 700, translateY(-3px), light color rgb(32 32 32)",
+    "gate": {
+      "any": 49.19,
+      "rawAny": 57.55,
+      "over16": 2.78,
+      "over32": 2.39,
+      "meanAbs": 6.06,
+      "threshold": { "any": 65, "over16": 8 },
+      "passed": true
+    }
+  },
+  "gate": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "failedRegions": [],
+    "regions": {
+      "topbar": { "any": 4.97, "over16": 4.67, "passed": true },
+      "sidebar": { "any": 21.18, "over16": 14.37, "passed": true },
+      "tree": { "any": 23.08, "over16": 13.30, "passed": true },
+      "detailsHeader": { "any": 49.19, "over16": 2.78, "passed": true },
+      "detailsBody": { "any": 12.07, "over16": 8.47, "passed": true },
+      "full": { "any": 20.68, "over16": 11.08, "passed": true }
+    },
+    "rawAny": {
+      "tree": 58.43,
+      "full": 37.64
+    }
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1632/1632 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-myts-bridge-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-myts-bridge-full-test-20261213.log"
+  },
+  "environment": {
+    "server": "Primaryuan for the same-state capture, then restored to TS6 Parity VM",
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, stopped after capture",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "findings": [
+    "The official badge catalog is now concrete: 91 entries with official SVG/detail URLs, generated from the same protobuf list the native client downloads, and the native cache contains the corresponding 182 files.",
+    "Badge UUIDs and tsic://badge objects now resolve through the catalog in both the member tree and member details; unsafe raw values remain hidden.",
+    "The official native verifier now returns verified=true for the real myts_token when the web server is configured with TSWEB_MYTS_VERIFY_CDP. The frontend reaches the same result through POST /api/myts/verify and the member tag card records data-myts-verification=verified. This removes the unverified state in the configured official-verification environment.",
+    "The details header title now starts at the same 1072,105 coordinate as native and is only 1px short on the bottom/right raster edge; detailsHeader over16 fell to 2.78%.",
+    "All six region gates pass at the actual 982x519/417/687 split, but rawAny remains 58.43% in the tree and 37.64% overall.",
+    "The official verification service is a bridge to the native client; without that opt-in service the standalone web build still has no issuer public key and correctly remains unverified."
+  ],
+  "screenshots": {
+    "original": "artifacts/ts6-f07-myts-final-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-myts-final-web-982-20261213.png",
+    "gateJson": "artifacts/ts6-f07-myts-final-gates-982-20261213.json",
+    "titleSnapshot": "artifacts/ts6-details-title-20261213.png",
+    "badgeBrowserRender": "artifacts/ts6-myts-badge-browser-render-20261213.json",
+    "officialHttpVerification": "artifacts/ts6-myts-native-verify-http-20261213.json",
+    "frontendVerification": "artifacts/ts6-myts-frontend-verified-20261213.json",
+    "uiVerification": "artifacts/ts6-myts-ui-verified-20261213.json",
+    "uiVerificationScreenshot": "artifacts/ts6-myts-ui-verified-20261213.png",
+    "officialBadgeList": "artifacts/ts6-badges-content-list-20261213.bin",
+    "sampleBadgeSvg": "artifacts/ts6-badge-sample-20261213.svg",
+    "generatedCatalogCopy": "artifacts/ts6-badge-catalog-regenerated-20261213.js"
+  }
+}

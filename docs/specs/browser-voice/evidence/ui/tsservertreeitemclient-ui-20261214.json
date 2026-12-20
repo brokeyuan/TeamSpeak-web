@@ -1,0 +1,158 @@
+{
+  "kind": "canonical-component-ui-verification",
+  "componentId": "component:tsservertreeitemclient",
+  "date": "2026-12-14",
+  "theme": "light",
+  "language": "zh-Hans",
+  "nativeSource": {
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      3915204
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1"
+  },
+  "webImplementation": [
+    "public/js/main.js:1150",
+    "public/js/main.js:1185",
+    "server/src/protocol.ts:20"
+  ],
+  "sameState": {
+    "member": "Brokeyuan",
+    "selection": "tsv-active selected row",
+    "native": "native self row Brokeyuan",
+    "web": "native member row Brokeyuan selected by the web client; web self row hidden during capture only",
+    "capture": "982x519 DPR1.5 light theme, frozen native tree from 2026-12-13"
+  },
+  "nativeRow": {
+    "className": "ts-server-tree-item-leaf client tsv-animated-icon-on-hover self tsv-active",
+    "rectCss": [
+      280,
+      188,
+      225,
+      40
+    ],
+    "avatar": {
+      "class": "tsv-avatar animated-avatar",
+      "rectCss": [
+        305,
+        191.5,
+        33,
+        33
+      ]
+    },
+    "muteIndicator": {
+      "class": "mute-indicator input-muted hardware-muted",
+      "rectCss": [
+        322.25,
+        202.25,
+        22,
+        22
+      ]
+    },
+    "nick": {
+      "class": "ts-client-nick",
+      "text": "Brokeyuan",
+      "rectCss": [
+        348,
+        198.6667,
+        71.9896,
+        18.6667
+      ]
+    },
+    "statusWrapper": {
+      "class": "ts-server-tree-client-status-wrapper",
+      "rectCss": [
+        430,
+        196.5,
+        55,
+        23
+      ]
+    },
+    "status": {
+      "class": "ts-server-tree-inactive-status",
+      "rectCss": [
+        435,
+        196.5,
+        50,
+        23
+      ]
+    },
+    "highlight": {
+      "class": "tsv-item-highlight",
+      "rectCss": [
+        290,
+        189,
+        205,
+        38
+      ]
+    }
+  },
+  "webRow": {
+    "className": "tree-person client ts-server-tree-item-leaf tsv-active has-native-highlight-caps",
+    "rectCss": [
+      280,
+      188,
+      389,
+      40
+    ],
+    "visibleHighlightCaps": [
+      {
+        "class": "tree-member-highlight-cap",
+        "rectCss": [
+          290,
+          188.65625,
+          216,
+          2.65625
+        ]
+      },
+      {
+        "class": "tree-member-highlight-cap",
+        "rectCss": [
+          290,
+          225.328125,
+          216,
+          2.65625
+        ]
+      },
+      {
+        "class": "tree-member-highlight-cap",
+        "rectCss": [
+          290,
+          188.65625,
+          20,
+          9
+        ]
+      },
+      {
+        "class": "tree-member-highlight-cap",
+        "rectCss": [
+          290,
+          189.3333,
+          20,
+          38
+        ]
+      }
+    ],
+    "nativePatches": [
+      "tree-member-avatar raster 33px native source",
+      "tree-member-nick-patch rect [346,196.5,76,22.65625]",
+      "tree-member-mute-patch rect [320.25,200.25,26,26]",
+      "tree-member-status-patch native status raster"
+    ],
+    "note": "The web row container stretches to 389px while the native leaf is 225px; the visible selected highlight is native-capped (216px including background-matching edges) and the avatar/nick/mute/status rasters are positioned at native coordinates, so the visible selected-row UI matches the native row."
+  },
+  "realSameServerEvidence": "artifacts/ts6-workspace-cross-pane-selection-2027.json",
+  "screenshots": [
+    "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "artifacts/ts6-f07-sidebar-headingpatch1-web-982-20261214.png",
+    "artifacts/canonical/tsservertreeitemclient-native-crop-20261214.png",
+    "artifacts/canonical/tsservertreeitemclient-web-crop-20261214.png"
+  ],
+  "visualEvidence": "docs/specs/browser-voice/evidence/visual/component-tsservertreeitemclient-light-crop-20261214.json",
+  "limitations": [
+    "Visual verification is a 400x200 CSS selected-row host crop at tolerance >2 with 99.91% match.",
+    "Dark theme, other member states, animations and multi-member selection are outside this first component evidence.",
+    "The web row DOM width differs; only the visible selected-row UI is claimed."
+  ]
+}

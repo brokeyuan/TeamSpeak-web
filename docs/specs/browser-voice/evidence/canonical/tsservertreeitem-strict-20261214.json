@@ -1,0 +1,87 @@
+{
+  "kind": "canonical-component-strict-evidence",
+  "componentId": "component:tsservertreeitem",
+  "componentName": "ts-server-tree-item",
+  "date": "2026-12-14",
+  "source": {
+    "recordTypes": [
+      "组件定义"
+    ],
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      3932560
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRow": 174
+  },
+  "webImplementation": [
+    "public/js/main.js:1150",
+    "public/js/main.js:1185",
+    "server/src/protocol.ts:20"
+  ],
+  "behavior": {
+    "references": [
+      "scripts/tree-selection.node-test.mjs",
+      "scripts/main-client-tree-parity.node-test.mjs",
+      "scripts/workspace-client-item-parity.node-test.mjs",
+      "artifacts/ts6-component-tsservertreeitem-behavior-20261214.log",
+      "artifacts/ts6-workspace-cross-pane-selection-2027.json",
+      "artifacts/ts6-channel-click-state-2027.json"
+    ],
+    "result": "45/45 Node tests pass; real-TS3 2027 JSONs cover generic row selection/highlight, channel/member click phases and narrow-window behavior."
+  },
+  "ui": {
+    "reference": "docs/specs/browser-voice/evidence/ui/tsservertreeitem-ui-20261214.json",
+    "native": "channel and client leaves share ts-server-tree-item-node/icon/text/highlight structure; channel 44px, client 40px, 225px native leaf width.",
+    "web": "channel-item/tree-person rows share ts-server-tree-item-leaf structure; visible rows/highlights aligned."
+  },
+  "visual": {
+    "reference": "docs/specs/browser-voice/evidence/visual/component-tsservertreeitem-light-crop-20261214.json?threshold=0.99&passed=true&theme=light&viewport=400x400&dpr=1.5&differentPixels=1855&totalPixels=360000&screenshotSha256=c4808aeacd317279684ff99a7ab278792bebf48b5ce76119f6e9f6393e8bf8d1",
+    "cropCss": [
+      270,
+      60,
+      400,
+      400
+    ],
+    "deviceCrop": [
+      405,
+      90,
+      1005,
+      690
+    ],
+    "differentPixels": 1855,
+    "totalPixels": 360000,
+    "matchRatio": 0.9948472222222222,
+    "tolerance": "max-channel-delta > 2",
+    "threshold": 0.99,
+    "passed": true
+  },
+  "strictAggregation": {
+    "csvRowsUpdated": 1,
+    "generatedEvidenceTier": "strict",
+    "generatedStrictRows": 6,
+    "generatedStrictCanonicalIds": 4,
+    "parityProgress": {
+      "strictEvidence.componentCanonicalIds": {
+        "passed": 4,
+        "total": 413
+      },
+      "components.strictEvidenceCanonicalIds": 4,
+      "nativeApiRows": {
+        "passed": 0,
+        "total": 338
+      },
+      "formalParityGates": {
+        "passed": 0,
+        "total": 6
+      }
+    }
+  },
+  "limitations": [
+    "Only light-theme tree pane in a 400x400 host crop is visually verified.",
+    "Dark theme, hover/drag/animations, collapsed channels and multi-select are outside this slice.",
+    "The web leaf width differs; only visible row/highlight UI is claimed.",
+    "Overall client strict completion remains 0%; native API and formal gates remain 0."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "kind": "f08-tree-rawany-gradient-fix-evidence",
+  "supersededBy": {
+    "file": "takeover-f08-tree-budget-20261213.json",
+    "reason": "The next capture removed a hover-only row tint and fixed the server-header card geometry; use the budget evidence for the latest gate metrics."
+  },
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "treeWidth": 417,
+    "detailsX": 687,
+    "detailsWidth": 295,
+    "webServer": "temporary new-dist instance on 127.0.0.1:2055, stopped after capture"
+  },
+  "diagnosis": {
+    "largestSource": "The tree background gradient was painted on the full 519px .channels-panel instead of the native 420px tree root.",
+    "native": "The native .ts-server-tree-item-root box is [270,44,417,420.3333] and owns linear-gradient(25deg, rgb(225,227,237) 0%, rgb(245,245,245) 60%).",
+    "before": "The web .channels-panel was [270,0,417,519] and owned the same gradient, so the interpolation at a given y differed. The strip below the tree used the gradient's 245 endpoint instead of the native shaded rgb(235,235,235).",
+    "classification": [
+      "35.53% of tree pixels differed by more than one channel unit before the fix",
+      "delta 1 plus delta 2 accounted for 35.12% of tree pixels (23.16% + 11.96%)",
+      "Rows at CSS y=443..466 were 100% rawAny because the web gradient continued through the footer/panel strip and a channel-card edge was 1px higher"
+    ],
+    "fix": "public/css/teamspeak.css: .channels-panel now uses var(--tsv-shaded-bg); #channel-tree owns var(--tree-bg). This matches the native 420px gradient box and the native 235 shaded strip below it."
+  },
+  "before": {
+    "tree": { "any": 23.0827, "rawAny": 58.4251, "over16": 13.2963, "meanAbs": 7.3792 },
+    "full": { "any": 20.8057, "rawAny": 37.7634, "over16": 11.1104, "meanAbs": 7.7259 }
+  },
+  "after": {
+    "failedRegions": [],
+    "tree": { "any": 22.41, "rawAny": 51.98, "over16": 13.30, "over32": 11.43, "meanAbs": 7.26, "passed": true },
+    "full": { "any": 20.45, "rawAny": 35.42, "over16": 11.08, "over32": 8.96, "meanAbs": 7.62, "passed": true },
+    "topbar": { "any": 4.97, "over16": 4.67, "passed": true },
+    "sidebar": { "any": 21.18, "over16": 14.37, "passed": true },
+    "detailsHeader": { "any": 49.19, "over16": 2.78, "passed": true },
+    "detailsBody": { "any": 12.07, "over16": 8.47, "passed": true }
+  },
+  "delta": {
+    "treeAnyPoints": -0.67,
+    "treeRawAnyPoints": -6.45,
+    "fullAnyPoints": -0.36,
+    "fullRawAnyPoints": -2.22
+  },
+  "remaining": {
+    "treeRawAny": 51.98,
+    "fullRawAny": 35.42,
+    "dominantRemainder": "Channel-card gradient/text/icon antialiasing and CEF/Chrome 1-2 unit raster rounding. The raw channel gradient endpoints already match; the remaining delta is not a single background-box mismatch.",
+    "notClaimed": "This is not byte-identical; rawAny still fails any strict per-channel-zero gate."
+  },
+  "changes": {
+    "css": "public/css/teamspeak.css: panel background var(--tsv-shaded-bg) plus a high-specificity override; #channel-tree background var(--tree-bg).",
+    "test": "scripts/bottom-toolbar-native.node-test.mjs asserts both background rules.",
+    "testFlake": "server/src/avatar-uploads.test.ts now allocates a fetch-safe ephemeral port because WHATWG fetch rejects several port numbers and Windows occasionally returned one."
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1632/1632 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-tree-bg-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-tree-bg-full-test-20261213.log"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "native": "relaunched with CDP and connected to Primaryuan; the isolated TS6 Parity VM listener 19985 was not running at cleanup time",
+    "protectedPids": "22828, 65732 and 66604 unchanged",
+    "parityProgressMtime": "2026-12-11 09:33:13.856058600 +0800 (unchanged)"
+  },
+  "screenshots": {
+    "original": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "web": "artifacts/ts6-f07-tree-bg-web-982-20261213.png",
+    "gateJson": "artifacts/ts6-f07-tree-bg-gates-982-20261213.json",
+    "measure": "artifacts/ts6-f07-tree-bg-measure-20261213.json"
+  }
+}

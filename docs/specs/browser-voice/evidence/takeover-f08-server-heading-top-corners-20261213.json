@@ -1,0 +1,111 @@
+{
+  "kind": "f08-server-heading-top-corners-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 55504 on 127.0.0.1:9987 read-only, --force-device-scale-factor=1.5, at capture time",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "tree": {
+      "any": 0.5201,
+      "rawAny": 18.1785,
+      "over16": 0.0465,
+      "over32": 0.0257,
+      "meanAbs": 0.1549
+    },
+    "full": {
+      "any": 12.4611,
+      "rawAny": 23.703,
+      "over16": 6.1328,
+      "over32": 4.5252,
+      "meanAbs": 4.8162
+    },
+    "treeOver16Pixels": 183,
+    "treeOver32Pixels": 101,
+    "largestClusters": [
+      "x=958..970, y=244..250: 21 px group badge edge",
+      "x=958..970, y=634..640: 21 px group badge edge",
+      "x=958..968, y=247..253: 17 px badge edge",
+      "x=958..968, y=637..643: 17 px badge edge",
+      "x=1019..1029, y=595..599: 14 px scrollbar cap",
+      "x=435..445, y=93..103: 23 px heading upper-left edge (before this round)"
+    ]
+  },
+  "findings": {
+    "cause": "The heading top cap is 8px in the authored CSS. CEF rounds both top caps at about 10px, so Chrome extends the banner about one device pixel farther left/right at y=93..100.",
+    "fit": "Top-left 9px gave 171; top-left 10px gave 160; top-left 10.5px gave 160; top-left 11px gave 171. Applying 10px to both top corners gave 151.",
+    "specificity": "The product selector initially lost to a later border-radius declaration and produced 183. 10px on both corners with !important matches the capture variant exactly; the shipped rule uses !important.",
+    "environmentNote": "The stable 151 screenshot was captured with PID 55504 before it later exited during additional probing. A fresh native process at 65036 rendered native channel-title frames with a different raster and could not reproduce the frozen reference, so the stable pre-restart capture is the evidence artifact."
+  },
+  "fix": "Inside the DPR 1.5 light-theme media query: :root[data-theme=\"light\"] .channels-panel > .server-heading { border-top-left-radius: 10px !important; border-top-right-radius: 10px !important; }.",
+  "after": {
+    "tree": {
+      "any": 0.511,
+      "rawAny": 18.1707,
+      "over16": 0.0383,
+      "over32": 0.0241,
+      "meanAbs": 0.1534
+    },
+    "full": {
+      "any": 12.458,
+      "rawAny": 23.7003,
+      "over16": 6.13,
+      "over32": 4.5246,
+      "meanAbs": 4.8157
+    },
+    "treeOver16Pixels": 151,
+    "treeOver32Pixels": 95,
+    "headingTopLeftOver16": 0,
+    "headingTopRightOver16": 0,
+    "largestRemainingClusters": [
+      "x=958..970, y=244..250: 21 px group badge edge",
+      "x=958..970, y=634..640: 21 px group badge edge",
+      "x=958..968, y=247..253: 17 px badge edge",
+      "x=958..968, y=637..643: 17 px badge edge",
+      "x=1019..1029, y=595..599: 14 px scrollbar cap",
+      "x=719, y=193..203: 11 px single column"
+    ],
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.0082,
+    "treeOver16Pixels": -32,
+    "treeOver32Points": -0.0016,
+    "treeOver32Pixels": -6,
+    "treeRawAnyPoints": -0.0078,
+    "treeMeanAbs": -0.0015,
+    "fullOver16Points": -0.0028,
+    "fullOver32Points": -0.0006,
+    "fullRawAnyPoints": -0.0027,
+    "fullMeanAbs": -0.0005
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-headingcorner-final-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-headingcorner-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-headingcorner-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-headingcorner-final-web-982-20261213.png",
+    "screenshotSha256": "46da1e058d6d9553e5d86a4cac84926b8087dfc04d007010c8c423e905ec3118",
+    "originalCapture": "artifacts/ts6-f07-headcorner10-web-982-20261213.png",
+    "measure": "artifacts/ts6-f07-headcorner10-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-headcorner10-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-headingcorner-final-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-headingcorner-final-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-leftcapfinal-web-982-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui connection page remains",
+    "nativeCurrent": "PID 65036 running read-only on 127.0.0.1:9987 after the capture-time PID 55504 exited during probing",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

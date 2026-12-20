@@ -1,0 +1,319 @@
+{
+  "kind": "f07-primaryuan-dual-icons-badges-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [
+      982,
+      519
+    ],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "nativeClient": "TeamSpeak 6 CEF, original connection/client 888, UID 11xOUrxL73imG27B+fNwVUxjV3k=",
+    "webServer": "temporary new-dist instance on http://127.0.0.1:2055, locked to 127.0.0.1:9987, stopped after capture",
+    "webIdentity": "localStorage.tsweb_identity = 11xOUrxL73imG27B+fNwVUxjV3k=",
+    "webDuplicate": "the web connection was renamed Brokeyuan1; its row was hidden for the web capture and the native virtual list kept it off-screen after the browser closed",
+    "writes": "No permission group, ban, Talk Power, channel or badge write was made on the server."
+  },
+  "nativeSplitWide": {
+    "tree": [
+      270,
+      44,
+      417,
+      420.3333435058594
+    ],
+    "detail": [
+      687,
+      0,
+      295,
+      519.3333740234375
+    ],
+    "header": [
+      280,
+      44,
+      389,
+      92
+    ],
+    "memberRow": [
+      280,
+      188,
+      389,
+      40
+    ],
+    "serverGroupIcon": [
+      604,
+      199.5,
+      17,
+      17
+    ],
+    "channelGroupIcon": [
+      627,
+      199.5,
+      17,
+      17
+    ]
+  },
+  "webSplitWide": {
+    "tree": [
+      270,
+      44,
+      417,
+      420
+    ],
+    "detail": [
+      687,
+      0,
+      295,
+      519
+    ],
+    "header": [
+      280,
+      44,
+      389,
+      92
+    ],
+    "memberRow": [
+      280,
+      188,
+      389,
+      40
+    ],
+    "serverGroupIcon": [
+      604,
+      199.5,
+      17,
+      17
+    ],
+    "channelGroupIcon": [
+      627,
+      199.5,
+      17,
+      17
+    ],
+    "statusWrapper": [
+      604,
+      196.5,
+      40,
+      23
+    ]
+  },
+  "nativeSplitNarrow": {
+    "tree": [
+      270,
+      44,
+      289,
+      420.3333435058594
+    ],
+    "detail": [
+      559,
+      0,
+      423,
+      519.3333740234375
+    ],
+    "memberRow": [
+      280,
+      188,
+      261,
+      40
+    ],
+    "statusWrapper": [
+      466,
+      196.5,
+      55,
+      23
+    ],
+    "inactiveItem": [
+      476,
+      196.5,
+      40,
+      17
+    ],
+    "serverGroupIcon": [
+      476,
+      199.5,
+      17,
+      17
+    ],
+    "channelGroupIcon": [
+      499,
+      199.5,
+      17,
+      17
+    ],
+    "channelGroupMarginLeft": "6px"
+  },
+  "webSplitNarrow": {
+    "tree": [
+      270,
+      44,
+      289,
+      420
+    ],
+    "detail": [
+      559,
+      0,
+      423,
+      519
+    ],
+    "memberRow": [
+      280,
+      188,
+      261,
+      40
+    ],
+    "statusWrapper": [
+      476,
+      196.5,
+      40,
+      23
+    ],
+    "serverGroupIcon": [
+      476,
+      199.5,
+      17,
+      17
+    ],
+    "channelGroupIcon": [
+      499,
+      199.5,
+      17,
+      17
+    ],
+    "note": "This narrow-split DOM capture predates the later header inset and detail-content-column CSS changes; those later changes are verified in the 417px/295px split below."
+  },
+  "groupData": {
+    "serverGroups": [
+      {
+        "id": "6",
+        "name": "Server Admin",
+        "iconId": -1304425905,
+        "iconUrl": "tsic://354d6c746e4e526b585874304a485369303833663535434e447661596d6d477830596c396934616f696f453d/icons/icon_2990541391"
+      }
+    ],
+    "channelGroup": {
+      "id": "5",
+      "name": "Channel Admin",
+      "type": 1,
+      "iconId": 1949336006,
+      "iconUrl": "tsic://354d6c746e4e526b585874304a485369303833663535434e447661596d6d477830596c396934616f696f453d/icons/icon_1949336006"
+    },
+    "order": "server group before channel group; 6px gap between the 17x17 icons"
+  },
+  "badgeData": {
+    "native": {
+      "client": "Brokeyuan (888)",
+      "badgesPrivate": [],
+      "visibleBadges": 0
+    },
+    "web": {
+      "remoteClient": "Brokeyuan (888)",
+      "badges": [],
+      "signedBadges": [],
+      "visibleBadges": 0,
+      "selfDuplicate": "Brokeyuan1 (id 970/971) received only the TS3 permission cache marker badges=[overwolf=0]; it is intentionally not rendered"
+    },
+    "parserChanges": "visualBadges now accepts badges / badgesPrivate / badges_private / signedBadges / signed_badges, renders only entries with a browser-loadable image URL, and still suppresses the overwolf=0 marker and raw UUID/tsic values.",
+    "conclusion": "On Primaryuan the original client carries no wearable MyTeamSpeak badge, so native and web both show zero badges. The only badge token in the session is the overwolf cache marker, which neither native nor web displays."
+  },
+  "changes": {
+    "memberIcons": "public/css/teamspeak.css: .tree-person-status-icons gap 0 -> 6px and height 23px, keeping margin-right 15px. This moves the server-group icon from 482 to 476 while preserving the channel-group icon at 499 in the 261px row, and matches the native 6px gap.",
+    "badgeParser": "public/js/tree-member-appearance.js: visualBadges reads native badge field aliases, requires a safe image URL, and no longer renders raw badge strings as text.",
+    "detailColumn": "public/css/ts-details.css: on desktop widths the 295px detail content column is aligned to the right of a wider activity pane; at 423px pane width the content header/body start at x687, matching the native split.",
+    "serverHeading": "public/css/client-shell.css: native desktop heading inset changed from left 20/right 28 to left 10/right 18, giving [280,44,261,92] at 289px tree and [280,44,389,92] at 417px tree, matching the native header.",
+    "detailTitle": "public/css/ts-details.css: the 24px/28px title host is shifted -4px vertically; the rendered title bounding box is now 1072..1258 x 104..137 vs native 1072..1259 x 105..139.",
+    "windowControls": "public/css/client-shell.css: light-theme window control color changed from #494949 to #202020, matching the native rgb(32,32,32).",
+    "gateScript": "scripts/f07-region-gates.py: added --width, --height, --tree-width, --details-x and --details-width so the same gate can measure the 982x519/417/687 split without hard-coded 854 geometry."
+  },
+  "gate": {
+    "tolerance": 2,
+    "command": "python scripts/f07-region-gates.py <original> <web> --dpr 1.5 --width 982 --height 519 --tree-width 417 --details-x 687 --details-width 295",
+    "failedRegions": [],
+    "regions": {
+      "topbar": {
+        "any": 4.9651,
+        "rawAny": 5.0402,
+        "over16": 4.674,
+        "over32": 4.4951,
+        "meanAbs": 2.9476,
+        "threshold": { "any": 10, "over16": 8 },
+        "passed": true
+      },
+      "sidebar": {
+        "any": 21.177,
+        "rawAny": 29.8401,
+        "over16": 14.3699,
+        "over32": 10.8361,
+        "meanAbs": 11.0827,
+        "threshold": { "any": 30, "over16": 15 },
+        "passed": true
+      },
+      "tree": {
+        "any": 23.0827,
+        "rawAny": 58.4251,
+        "over16": 13.2963,
+        "over32": 11.4311,
+        "meanAbs": 7.3792,
+        "threshold": { "any": 30, "over16": 15 },
+        "passed": true
+      },
+      "detailsHeader": {
+        "any": 51.0386,
+        "rawAny": 59.3946,
+        "over16": 3.2846,
+        "over32": 2.8166,
+        "meanAbs": 7.0279,
+        "threshold": { "any": 65, "over16": 8 },
+        "passed": true
+      },
+      "detailsBody": {
+        "any": 12.067,
+        "rawAny": 19.9992,
+        "over16": 8.4654,
+        "over32": 6.2716,
+        "meanAbs": 6.0262,
+        "threshold": { "any": 25, "over16": 12 },
+        "passed": true
+      },
+      "full": {
+        "any": 20.8057,
+        "rawAny": 37.7634,
+        "over16": 11.1104,
+        "over32": 8.9865,
+        "meanAbs": 7.7259,
+        "threshold": { "any": 35, "over16": 18 },
+        "passed": true
+      }
+    }
+  },
+  "tests": {
+    "typecheck": "exit 0",
+    "full": "1625/1625 pass, 0 fail",
+    "typecheckLog": "artifacts/ts6-primaryuan-dual-typecheck-20261213.log",
+    "fullLog": "artifacts/ts6-primaryuan-dual-full-test-20261213.log",
+    "addedTest": "renders badge payloads only when a browser-loadable image exists"
+  },
+  "findings": [
+    "The earlier isolated member-row measurement recorded only [499,199.5,17,17]. That rect is the channel-group icon; the server-group icon sits at [476,199.5,17,17] in the 289px tree split. Both are now verified.",
+    "Primaryuan's original client has Server Admin (iconId -1304425905) and Channel Admin (iconId 1949336006) but badges_private is empty; the web receives badges=[] for the remote original. The only badge marker is the duplicate guest's overwolf=0 permission cache token, which is correctly suppressed on both sides.",
+    "At the current native split (tree 417px, detail 295px) both sides measure the same tree, detail, header, member row and both group-icon rects; the wide-split gate now passes all regions.",
+    "The 982x519 capture uses the actual native split and corrected region coordinates. Raw-any remains 58.43% in the tree and 37.76% overall, so this is not a byte-identical claim; the visible-color gates pass at tolerance 2.",
+    "The native client was restored to the isolated TS6 Parity VM after the capture; the temporary web server on 2055 was stopped and left no listener."
+  ],
+  "screenshots": {
+    "original": "artifacts/ts6-f07-primaryuan-dual-original-982-final-20261213.png",
+    "web": "artifacts/ts6-f07-primaryuan-dual-web-982-final-20261213.png",
+    "treeSideBySide": "artifacts/ts6-f07-primaryuan-dual-sbs-tree-20261213.png",
+    "treeDiff": "artifacts/ts6-f07-primaryuan-dual-diff-tree-20261213.png",
+    "detailsHeaderSideBySide": "artifacts/ts6-f07-primaryuan-dual-sbs-detailsHeader-20261213.png",
+    "detailsHeaderDiff": "artifacts/ts6-f07-primaryuan-dual-diff-detailsHeader-20261213.png",
+    "fullDiff": "artifacts/ts6-f07-primaryuan-dual-diff-full-20261213.png",
+    "gateJson": "artifacts/ts6-f07-primaryuan-dual-gates-982-20261213.json",
+    "nativeGroupData": "artifacts/ts6-native-primaryuan-dual-icons-854-20261213.json",
+    "nativeNarrowGeometry": "artifacts/ts6-native-primaryuan-narrow-geometry-20261213.json",
+    "webMeasure": "artifacts/ts6-web-primaryuan-dual-982-final-20261213.json",
+    "sameStateMeasure": "artifacts/ts6-f07-primaryuan-dual-same-state-20261213.json",
+    "isolatedNarrowNative": "artifacts/ts6-native-primaryuan-narrow-geometry-20261213.json",
+    "isolatedNarrowWeb": "artifacts/ts6-web-primaryuan-dual-982-289-20261213.json"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "kind": "f08-heading-top-right-and-sidebar-analysis-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 14856 on 127.0.0.1:9987 read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "tree": {
+      "any": 0.4754,
+      "rawAny": 17.8971,
+      "over16": 0.0043,
+      "over32": 0.0003,
+      "meanAbs": 0.137
+    },
+    "full": {
+      "any": 12.4469,
+      "rawAny": 23.6075,
+      "over16": 6.1191,
+      "over32": 4.5178,
+      "meanAbs": 4.8123
+    },
+    "treeOver16Pixels": 17,
+    "treeOver32Pixels": 1,
+    "clusters": [
+      "x=987, y=101..102: 2 px",
+      "x=988, y=104: 1 px"
+    ]
+  },
+  "findings": {
+    "treeTopRight": "The last tree cluster is the server-heading top-right cap. The all-corner 10px fit leaves the native cap one device pixel wider at y=101..104. Top-right 9.5/9.3333/9 all give 14 total; 9.3333 has the lowest local mean (0.883) and is used.",
+    "sidebar": {
+      "sidebarOver16Pixels": 39746,
+      "largestComponents": [
+        "3004 px x=0..404, y=485..777: native sidebar scrollbar thumb/track mostly absent in web",
+        "2481 px x=18..386, y=145..159: search bar vertical extent",
+        "2481 px x=18..386, y=107..121: search bar vertical extent",
+        "2363 px x=93..292, y=377..399: Create TeamSpeak Community button",
+        "2082 px x=24..377, y=217..276: native server row / web section shift",
+        "1888 px x=32..80, y=713..760: profile/contact difference",
+        "1827 px x=260..322, y=230..335: mute/speaker icon stack differences"
+      ],
+      "structuralDifferences": "Native reference shows server cards, Create Community, Bookmarks with primaryuan.top, Contacts/Add contact/Offline contacts(3), and a tall grey scrollbar. Web shows server cards, Create Community, an Online members section with 2 clients, Bookmarks empty, and no equivalent scrollbar. These are content/layout parity items, not safe single-value CSS patches.",
+      "decision": "No sidebar code change was made in this round; the sidebar needs a dedicated content/layout parity round."
+    }
+  },
+  "fix": "Inside the DPR 1.5 light-theme heading rule: border-radius: 10px !important; border-top-right-radius: 9.3333px !important. No sidebar code changed.",
+  "after": {
+    "tree": {
+      "any": 0.4731,
+      "rawAny": 17.8974,
+      "over16": 0.0036,
+      "over32": 0.0003,
+      "meanAbs": 0.1368
+    },
+    "full": {
+      "any": 12.4461,
+      "rawAny": 23.6076,
+      "over16": 6.1189,
+      "over32": 4.5178,
+      "meanAbs": 4.8122
+    },
+    "treeOver16Pixels": 14,
+    "treeOver32Pixels": 1,
+    "headingTopRightOver16": 0,
+    "largestRemainingTreeCluster": "1 px fragments only",
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.0007,
+    "treeOver16Pixels": -3,
+    "treeOver32Points": 0,
+    "treeOver32Pixels": 0,
+    "treeRawAnyPoints": 0.0003,
+    "treeMeanAbs": -0.0002,
+    "fullOver16Points": -0.0002,
+    "fullOver32Points": 0,
+    "fullRawAnyPoints": 0.0001,
+    "fullMeanAbs": -0.0001
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-tr933-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-tr933-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-tr933-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-tr933final-web-982-20261213.png",
+    "screenshotSha256": "8248dc84b73cdaef2dd47e6164e1f6d493657dc00927c4580bdef40d7504b625",
+    "measure": "artifacts/ts6-f07-tr933final-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-tr933final-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-tr933-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-tr933-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-leftcapshift-web-982-20261213.png",
+    "sidebarInspection": "artifacts/ts6-inspect-sidebar-current-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui client page remains",
+    "native14856": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

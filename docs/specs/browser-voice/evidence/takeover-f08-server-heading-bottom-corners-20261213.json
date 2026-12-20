@@ -1,0 +1,107 @@
+{
+  "kind": "f08-server-heading-bottom-corners-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 14856 on 127.0.0.1:9987 read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "tree": {
+      "any": 0.4861,
+      "rawAny": 17.7211,
+      "over16": 0.0119,
+      "over32": 0.002,
+      "meanAbs": 0.1388
+    },
+    "full": {
+      "any": 12.4506,
+      "rawAny": 23.5471,
+      "over16": 6.1218,
+      "over32": 4.5184,
+      "meanAbs": 4.8129
+    },
+    "treeOver16Pixels": 47,
+    "treeOver32Pixels": 8,
+    "clusters": [
+      "x=436..442, y=196..202: 10 px server-heading bottom-left corner",
+      "x=981..985, y=199..202: 5 px server-heading bottom-right corner",
+      "x=444..445, y=203: 2 px",
+      "x=986..987, y=196..197: 2 px"
+    ]
+  },
+  "findings": {
+    "cause": "Only the top corners had been fitted to the CEF 10px radius; the authored bottom corners stayed at 8px. Native rounds both bottom caps more tightly, so Chrome's card extended one to two device pixels farther into the bottom corners.",
+    "fit": "Bottom-left + bottom-right 10px with the existing top 10px removed the 10 px and 5 px clusters and reduced total tree over16 from 47 to 25."
+  },
+  "fix": "Collapse the heading radius override to one declaration inside the DPR 1.5 light-theme media query: :root[data-theme=\"light\"] .channels-panel > .server-heading { border-radius: 10px !important; }.",
+  "after": {
+    "tree": {
+      "any": 0.4772,
+      "rawAny": 17.7176,
+      "over16": 0.0063,
+      "over32": 0.002,
+      "meanAbs": 0.1373
+    },
+    "full": {
+      "any": 12.451,
+      "rawAny": 23.5487,
+      "over16": 6.1233,
+      "over32": 4.5219,
+      "meanAbs": 4.8186
+    },
+    "treeOver16Pixels": 25,
+    "treeOver32Pixels": 8,
+    "headingBottomCornersOver16": 0,
+    "largestRemainingClusters": [
+      "x=457..464, y=283: 8 px member top edge",
+      "x=987, y=101..102: 2 px",
+      "x=450, y=363: 1 px",
+      "x=450, y=387: 1 px",
+      "x=450, y=495: 1 px",
+      "x=450, y=519: 1 px"
+    ],
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.0056,
+    "treeOver16Pixels": -22,
+    "treeOver32Points": 0,
+    "treeOver32Pixels": 0,
+    "treeRawAnyPoints": -0.0035,
+    "treeMeanAbs": -0.0015,
+    "fullOver16Points": 0.0015,
+    "fullOver32Points": 0.0035,
+    "fullRawAnyPoints": 0.0016,
+    "fullMeanAbs": 0.0057,
+    "note": "Full metrics move slightly with the live sidebar state; tree metrics isolate the corner change."
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-headingbottomfinal-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-headingbottomfinal-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-headingbottomfinal-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-headingbottomfinal-web-982-20261213.png",
+    "screenshotSha256": "0e42539654595f20ea0498b398a3a18ccb7409f84c5e0b17c7c562217cd544a7",
+    "measure": "artifacts/ts6-f07-headingbottomfinal-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-headingbottomfinal-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-headingbottomfinal-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-headingbottomfinal-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-bannerfinal-web-982-20261213.png",
+    "inspection": "artifacts/ts6-inspect-headingshadow-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui client page remains",
+    "native14856": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

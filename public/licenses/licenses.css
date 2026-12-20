@@ -1,0 +1,482 @@
+:root {
+  --bg: #2b3346;
+  --shaded: #222a3c;
+  --header: #121a2c;
+  --deviant: #1e2538;
+  --font: #ffffff;
+  --subtitle: #697a97;
+  --tint: #1588fa;
+  --error: #cc3838;
+  --border: rgba(255, 255, 255, 0.06);
+  --row-hover: #282f40;
+  --focus: #6fb8ff;
+  --scrollbar: #0b111d;
+  color-scheme: dark;
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+}
+
+:root[data-theme="light"] {
+  --bg: #f5f5f5;
+  --shaded: #ebebeb;
+  --header: #e9e9e9;
+  --deviant: #f0f0f0;
+  --font: #1f1f1f;
+  --subtitle: #445d77;
+  --tint: #1c82cc;
+  --error: #c83333;
+  --border: rgba(0, 0, 0, 0.08);
+  --row-hover: #e2e2e2;
+  --focus: #0a6ebd;
+  --scrollbar: #c9c9c9;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--font);
+  font-size: 13px;
+  overflow: hidden;
+}
+
+button,
+input,
+a {
+  color: inherit;
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::-webkit-scrollbar {
+  background: transparent;
+  height: 8px;
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 8px;
+}
+
+.ts-license-window {
+  background: var(--deviant);
+  display: grid;
+  grid-template-rows: 44px auto minmax(0, 1fr);
+  height: 100%;
+}
+
+.ts-license-header {
+  align-items: center;
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  min-width: 0;
+  padding: 0 12px 0 6px;
+}
+
+.ts-license-back {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  height: 32px;
+  justify-content: center;
+  padding: 0;
+  width: 32px;
+}
+
+.ts-license-back:hover {
+  background: var(--shaded);
+}
+
+.ts-license-back svg {
+  fill: currentColor;
+  height: 16px;
+  width: 16px;
+}
+
+.ts-license-title-group {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ts-license-wordmark {
+  color: var(--tint);
+  flex: 0 0 auto;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.ts-license-wordmark-main {
+  font-weight: 400;
+}
+
+.ts-license-wordmark sup {
+  font-size: 7px;
+  margin-left: 1px;
+  vertical-align: 7px;
+}
+
+.ts-license-title-group h1 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ts-license-count {
+  color: var(--subtitle);
+  font-size: 12px;
+  min-width: 2ch;
+  text-align: right;
+}
+
+.ts-license-toolbar {
+  align-items: center;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(220px, 420px) minmax(0, 1fr);
+  min-height: 46px;
+  padding: 7px 16px;
+}
+
+.ts-license-search {
+  align-items: center;
+  background: var(--shaded);
+  border: 1px solid transparent;
+  border-radius: 100px;
+  display: flex;
+  height: 30px;
+  min-width: 0;
+  padding: 0 11px;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.ts-license-search:focus-within {
+  border-color: var(--focus);
+}
+
+.ts-license-search svg {
+  fill: var(--subtitle);
+  flex: 0 0 14px;
+  height: 14px;
+  width: 14px;
+}
+
+.ts-license-search input {
+  background: transparent;
+  border: 0;
+  color: var(--font);
+  height: 100%;
+  min-width: 0;
+  outline: 0;
+  padding: 0 0 0 8px;
+  width: 100%;
+}
+
+.ts-license-search input::placeholder {
+  color: var(--subtitle);
+  opacity: 1;
+}
+
+.ts-license-search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.ts-license-status {
+  color: var(--subtitle);
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ts-license-main {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tsv-body {
+  height: 100%;
+  overflow: auto;
+  padding: 8px 16px 32px;
+  scrollbar-gutter: stable;
+}
+
+.tsv-readability {
+  margin: 0 auto;
+  max-width: 980px;
+}
+
+.ts-card {
+  background: var(--shaded);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ts-license-empty {
+  color: var(--subtitle);
+  margin: 0;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.ts-about-oss-license {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  flex-flow: row nowrap;
+  height: 50px;
+  justify-content: space-between;
+  margin: 2px 0;
+  min-width: 0;
+  padding: 0 0 0 10px;
+  position: relative;
+  text-align: left;
+  width: 100%;
+}
+
+.ts-about-oss-license:last-child {
+  border-bottom: 0;
+}
+
+.ts-about-oss-license:nth-child(odd) {
+  background: color-mix(in srgb, var(--bg) 20%, transparent);
+}
+
+.ts-about-oss-license:hover {
+  background: var(--row-hover);
+}
+
+.tsv-item-highlight {
+  background: var(--tint);
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  transition: opacity 120ms ease;
+  width: 2px;
+}
+
+.ts-about-oss-license:hover .tsv-item-highlight,
+.ts-about-oss-license:focus-visible .tsv-item-highlight {
+  opacity: 1;
+}
+
+.ts-about-oss-license-spacer,
+.ts-about-oss-license-icon {
+  display: block;
+  flex: 0 0 40px;
+  height: 40px;
+  margin-left: 4px;
+  object-fit: contain;
+  position: relative;
+  width: 40px;
+}
+
+.ts-about-oss-license-right {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  height: fit-content;
+  margin: auto 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ts-about-oss-license-name,
+.ts-about-oss-license-link,
+.ts-about-oss-license-kind {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.ts-about-oss-license-name {
+  font-weight: 700;
+  line-height: 17px;
+}
+
+.ts-about-oss-license-link {
+  color: var(--subtitle);
+  font-size: 0.9rem;
+  line-height: 17px;
+}
+
+.ts-about-oss-license-kind {
+  color: var(--subtitle);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.ts-license-forward {
+  align-items: center;
+  color: var(--tint);
+  display: flex;
+  flex: 0 0 40px;
+  height: 40px;
+  justify-content: center;
+}
+
+.ts-license-forward svg {
+  fill: currentColor;
+  height: 16px;
+  width: 16px;
+}
+
+.ts-license-detail-header {
+  align-items: start;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  padding: 14px;
+}
+
+.ts-license-detail-header h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  outline: 0;
+}
+
+.ts-license-detail-header p {
+  color: var(--font);
+  font-weight: 700;
+  margin: 0;
+}
+
+.ts-license-detail-header a {
+  color: var(--tint);
+  max-width: 60%;
+  overflow-wrap: anywhere;
+  text-align: right;
+  text-decoration: none;
+}
+
+.ts-license-detail-header a:hover {
+  text-decoration: underline;
+}
+
+.ts-license-detail-meta {
+  color: var(--subtitle);
+  padding: 9px 14px;
+}
+
+.ts-oss-lincese-detail {
+  overflow: hidden;
+  padding: 0 14px 20px;
+  width: 100%;
+}
+
+.ts-oss-lincese-detail pre {
+  color: var(--font);
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  width: 100%;
+}
+
+@media (max-width: 620px) {
+  .ts-license-window {
+    grid-template-rows: 44px auto minmax(0, 1fr);
+  }
+
+  .ts-license-wordmark {
+    display: none;
+  }
+
+  .ts-license-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    padding: 7px 8px;
+  }
+
+  .ts-license-status {
+    font-size: 11px;
+    padding: 0 4px;
+    text-align: left;
+  }
+
+  .tsv-body {
+    padding: 6px 8px 20px;
+  }
+
+  .ts-license-count {
+    display: none;
+  }
+
+  .ts-about-oss-license-icon,
+  .ts-about-oss-license-spacer {
+    display: none;
+  }
+
+  .ts-about-oss-license-right {
+    margin-left: 4px;
+  }
+
+  .ts-license-detail-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ts-license-detail-header a {
+    max-width: 100%;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-license-search,
+  .tsv-item-highlight {
+    transition: none;
+  }
+}

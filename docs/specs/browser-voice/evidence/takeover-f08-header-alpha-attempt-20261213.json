@@ -1,0 +1,73 @@
+{
+  "kind": "f08-header-icon-alpha-attempt-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "attempt": {
+    "goal": "Replace the 872-over16 header icon (inner server image 654, outer frame 218) with one CEF-rendered RGBA frame of the whole icon.",
+    "endpoint": "POST /api/native/header-icon accepts the 64x64 server image data URL and renders the native inline SVG frame plus the masked image at 55px in the isolated CEF page. It captures the icon over black and white, derives alpha = 255 - (white - black) and foreground = black / alpha, and returns an 83x83 RGBA PNG.",
+    "clientExperiment": "A temporary header-icon-native.js requested the frame and displayed it with image-rendering:pixelated and the native drop-shadow. The client activation was reverted after measurement."
+  },
+  "findings": {
+    "maskSize": "The server_mask.svg used as a data URL has no intrinsic pixel size; without an explicit mask-size the mask resolved to the default 150x150 and the server image covered the frame's outer rim. Explicit mask-size:55px 55px fixed the frame visibility.",
+    "styleQuotes": "The first render emitted double quotes around the mask data URL inside the HTML style attribute, truncating the attribute. Single quotes fixed the image+mask composition.",
+    "alphaFrame": "The endpoint returns a valid 83x83 RGBA frame (alpha 0..255) containing the full frame and server image.",
+    "inPageResult": "The whole-icon frame measured header icon 949 over16 (inner 745, outer 204) versus the existing 872 (inner 654, outer 218). Scale 1.0-1.006 stayed at 949; y0 1032; y -0.3333 1125; 55.333px width 1125; 55px with left/top offsets 1726; image-rendering auto 968.",
+    "contentDifference": "Even aligned at (0,0), the alpha frame's opaque pixels differ from the native icon (1035/4325 over16; green icon pixels 171/617), so the remaining difference is inside the CEF frame/image composition rather than the client phase.",
+    "decision": "Keep the existing SVG frame + masked 64px image at 872; keep the header-alpha endpoint as an optional experiment but do not call it from the client."
+  },
+  "revertedState": {
+    "headerIconOver16": 872,
+    "innerOver16": 654,
+    "outerOver16": 218,
+    "scrollbarRegionOver16": 163,
+    "memberPillOver16": 132,
+    "tree": {
+      "any": 3.1375,
+      "rawAny": 21.5548,
+      "over16": 1.9921,
+      "over32": 1.5426,
+      "meanAbs": 1.5433
+    },
+    "full": {
+      "any": 13.4528,
+      "rawAny": 24.9556,
+      "over16": 6.841,
+      "over32": 5.0864,
+      "meanAbs": 5.3244
+    },
+    "failedRegions": []
+  },
+  "reproducibilityNote": "The reverted capture's tree over16 is 1.9921 versus 1.9726 in the previous scrollbar capture; header 872, scrollbar 163, pill 132 and title 0 are identical, so the 0.0195 difference is capture-state noise in the remaining tree rows.",
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-header-alpha-typecheck-20261213.log",
+    "full": "1636/1636 pass, 0 fail, artifacts/ts6-header-alpha-full-test-20261213.log",
+    "capturePageErrors": [],
+    "captureHttpErrors": [
+      "one transient 502 from a native render endpoint during capture; titles, icons and header frames all loaded",
+      "501 POST /api/myts/verify (x2, pre-existing, TSWEB_MYTS_VERIFY_CDP not configured)"
+    ]
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-member-pill-web-982-20261213.png",
+    "screenshotSha256": "21049cb82c97df2cb91364f613950ec2a7decdc83964cf86caa5aa60bb1a6297",
+    "gates": "artifacts/ts6-f07-header-alpha-revert-gates-982-20261213.json",
+    "alphaFrame": "artifacts/ts6-header-alpha-response4-20261213.png",
+    "alphaVisual": "artifacts/ts6-header-alpha-patch-vs-native-20261213.png",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui page remains",
+    "native21992": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "no stop/restart of 22828, 47956, 19652 or 66604",
+    "parityProgress": "unchanged"
+  }
+}

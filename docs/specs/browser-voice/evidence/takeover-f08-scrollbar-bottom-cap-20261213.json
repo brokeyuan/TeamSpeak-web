@@ -1,0 +1,103 @@
+{
+  "kind": "f08-scrollbar-bottom-cap-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 14856 on 127.0.0.1:9987 read-only, --force-device-scale-factor=1.5, placement 981x519 normal",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture",
+    "reference": "frozen native tree from 2026-12-13; extra live/web member rows hidden during capture only"
+  },
+  "baseline": {
+    "tree": {
+      "any": 0.4912,
+      "rawAny": 17.7244,
+      "over16": 0.0185,
+      "over32": 0.0043,
+      "meanAbs": 0.1407
+    },
+    "full": {
+      "any": 12.4559,
+      "rawAny": 23.551,
+      "over16": 6.1277,
+      "over32": 4.5227,
+      "meanAbs": 4.8198
+    },
+    "treeOver16Pixels": 73,
+    "treeOver32Pixels": 17,
+    "largestCluster": "x=1019..1029, y=595..599: 14 px scrollbar bottom cap"
+  },
+  "findings": {
+    "cause": "The web scrollbar thumb ends with a solid squared row where native paints the rounded bottom cap. The native 14x6 cap image exactly matches the reference at target device position x=1018, y=595, but the deployed overlay was at y=594.",
+    "positionMath": "Changing the fixed-image top by +0.5/+1 device row snapped to the next CSS row and produced y=596, not 595; fixed image layout rounds its top before rasterisation.",
+    "transform": "Keeping the original top calculation and adding transform translateY(0.3333px) applies after layout snapping and lands the cap at device y=595. The cap image then matches the reference exactly (0 over16 in its 14x6 box)."
+  },
+  "fix": "In ensureTreeScrollbarCapOverlay: overlay.bottom.style.transform = \"translateY(0.3333px)\". The top cap and scrollbar thumb geometry are unchanged.",
+  "after": {
+    "tree": {
+      "any": 0.4866,
+      "rawAny": 17.6254,
+      "over16": 0.0152,
+      "over32": 0.002,
+      "meanAbs": 0.1388
+    },
+    "full": {
+      "any": 12.4508,
+      "rawAny": 23.5142,
+      "over16": 6.1229,
+      "over32": 4.5184,
+      "meanAbs": 4.8129
+    },
+    "treeOver16Pixels": 60,
+    "treeOver32Pixels": 8,
+    "scrollbarCapOver16": 0,
+    "largestRemainingClusters": [
+      "x=719, y=193..203: 11 px single column",
+      "x=436..442, y=196..202: 10 px heading shadow edge",
+      "x=457..464, y=283: 8 px member top edge",
+      "x=981..985, y=199..202: 5 px heading right corner",
+      "x=710, y=202..203: 2 px",
+      "x=444..445, y=203: 2 px"
+    ],
+    "failedRegions": []
+  },
+  "delta": {
+    "treeOver16Points": -0.0033,
+    "treeOver16Pixels": -13,
+    "treeOver32Points": -0.0023,
+    "treeOver32Pixels": -9,
+    "treeRawAnyPoints": -0.099,
+    "treeMeanAbs": -0.0019,
+    "fullOver16Points": -0.0048,
+    "fullOver32Points": -0.0043,
+    "fullRawAnyPoints": -0.0368,
+    "fullMeanAbs": -0.0069
+  },
+  "verification": {
+    "gates": "six regions pass, failedRegions [], artifacts/ts6-f07-scrollcapfinal-gates-982-20261213.json",
+    "typecheck": "exit 0, artifacts/ts6-scrollcapfinal-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-scrollcapfinal-full-test-20261213.log"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-scrollcap4-web-982-20261213.png",
+    "screenshotSha256": "586a1efc3b0a3c34edb140cc6b1ce3857635b246e0b3eb55482ec6896ab02cb2",
+    "measure": "artifacts/ts6-f07-scrollcap4-measure-20261213.json",
+    "captureLog": "artifacts/ts6-f07-scrollcap4-capture-20261213.log",
+    "gates": "artifacts/ts6-f07-scrollcapfinal-gates-982-20261213.json",
+    "gatesLog": "artifacts/ts6-f07-scrollcapfinal-gates-982-20261213.log",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png",
+    "baselineScreenshot": "artifacts/ts6-f07-chevronfinal-web-982-20261213.png",
+    "nativeCaps": "artifacts/ts6-scrollbar-caps-current.json",
+    "nativeCapImage": "artifacts/ts6-inspect-cap-bottom-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui client page remains",
+    "native14856": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "22828, 47956, 19652 and 66604 unchanged; no stop/restart",
+    "parityProgress": "unchanged, mtime 2026-12-11 09:33:13"
+  }
+}

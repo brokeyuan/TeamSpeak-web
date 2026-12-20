@@ -1,0 +1,93 @@
+{
+  "kind": "f08-native-header-icon-direct-frame-evidence",
+  "date": "2026-12-13",
+  "environment": {
+    "viewport": [982, 519],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "server": "Primaryuan",
+    "native": "original TeamSpeak PID 21992 connected to 127.0.0.1:9987 read-only",
+    "webServer": "temporary new-dist on 127.0.0.1:2055, locked to 127.0.0.1:9987, TSWEB_NATIVE_TEXT_CDP=http://127.0.0.1:39728, stopped after capture"
+  },
+  "capture": {
+    "element": ".tsv-view-banner .tsv-view-image",
+    "nativeRect": [310, 71.75, 55, 55],
+    "plainClip": "Page.captureScreenshot of the live element matches the reference icon crop at (4,4) with 0 over16.",
+    "alpha": "Hiding the banner background and ancestor backgrounds, then capturing black/white, produces a 92x92 RGBA frame; its opaque pixels match the native icon with 0 over16.",
+    "phaseGrid": "Displaying the frame at width/height 61.3333px with left -2.6667..-2.8333px and top -2.5..-3px gives header icon 0 over16 and inner 0. The earlier 1018 result was a coarse placement phase, not a background-composition problem."
+  },
+  "implementation": {
+    "endpoint": "POST /api/native/header-icon-native accepts { iconId }, finds the live native .tsv-view-image img, verifies its src contains icon_<id>, saves ancestor/banner/body styles, hides the backgrounds, captures the element plus 3px shadow margin over black and white, derives alpha, restores all styles, and returns the 92x92 RGBA frame.",
+    "queue": "renderNativeHeaderIconDirectWithClient shares nativeTextQueue so the temporary native DOM changes never overlap text/icon captures.",
+    "client": "public/js/header-icon-native.js requests the frame by iconId, caches it, and displays it as #server-heading-icon-native at 61.3333x61.3333, left/top -2.6667px, image-rendering:pixelated. The CSS fallback frame/image are hidden by .has-native-header-icon.",
+    "shadow": "The alpha frame already contains the native drop shadow, so no CSS filter is applied to the native image."
+  },
+  "after": {
+    "headerIconOver16": 0,
+    "innerOver16": 0,
+    "outerOver16": 0,
+    "scrollbarRegionOver16": 163,
+    "memberPillOver16": 132,
+    "latinVisibleOver16": 121,
+    "tree": {
+      "any": 2.461,
+      "rawAny": 20.8803,
+      "over16": 1.7288,
+      "over32": 1.4636,
+      "meanAbs": 1.4417
+    },
+    "full": {
+      "any": 13.2012,
+      "rawAny": 24.7048,
+      "over16": 6.7314,
+      "over32": 5.0402,
+      "meanAbs": 5.2801
+    },
+    "failedRegions": []
+  },
+  "delta": {
+    "headerIconOver16": -872,
+    "innerOver16": -654,
+    "outerOver16": -218,
+    "treeOver16Points": -0.2214,
+    "treeOver16Pixels": -872,
+    "treeOver32Points": -0.0465,
+    "treeRawAnyPoints": -0.6184,
+    "treeMeanAbs": -0.0819,
+    "fullOver16Points": -0.0952,
+    "fullRawAnyPoints": -0.2315,
+    "fullMeanAbs": -0.0375
+  },
+  "remaining": {
+    "scrollbar": "163 over16 (104 at the x=1030 resizer line, 59 in thumb AA).",
+    "groupIcons": "Two group icon boxes total 45 over16.",
+    "latinTitle": "pry 121 remains; CS2 is 0.",
+    "notClaimed": "tree rawAny 20.8803% and full rawAny 24.7048% are improved but not byte-identical."
+  },
+  "verification": {
+    "typecheck": "exit 0, artifacts/ts6-native-icon-direct-typecheck-20261213.log",
+    "full": "1637/1637 pass, 0 fail, artifacts/ts6-native-icon-direct-full-test-20261213.log",
+    "nativeRestore": "body style empty, .tsv-view-background style empty, window.__tswebHeaderDirectState absent after capture",
+    "capturePageErrors": [],
+    "captureHttpErrors": [
+      "501 POST http://127.0.0.1:2055/api/myts/verify (x3, pre-existing, TSWEB_MYTS_VERIFY_CDP not configured)"
+    ]
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-header-alpha-web-982-20261213.png",
+    "screenshotSha256": "e501aa9429d0e69cbe8525885eadd93c27ed70f6836a8e5f136a9a72fc10859f",
+    "measure": "artifacts/ts6-f07-header-alpha-measure-20261213.json",
+    "gates": "artifacts/ts6-f07-native-icon-direct-gates-982-20261213.json",
+    "alphaFrame": "artifacts/ts6-native-icon-direct-response-20261213.png",
+    "phaseBest": "artifacts/ts6-icon-phase-w61.3333-l-2.6667-t-2.6667-20261213.png",
+    "reference": "artifacts/ts6-f07-tree-bg-original-982-20261213.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped, no listener",
+    "nativeBlanks": "isolated about:blank targets closed; only the tsui page remains",
+    "native21992": "left running read-only on 127.0.0.1:9987",
+    "protectedProcesses": "no stop/restart of 22828, 47956, 19652 or 66604",
+    "parityProgress": "unchanged"
+  }
+}

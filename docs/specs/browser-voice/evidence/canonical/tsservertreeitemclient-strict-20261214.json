@@ -1,0 +1,93 @@
+{
+  "kind": "canonical-component-strict-evidence",
+  "componentId": "component:tsservertreeitemclient",
+  "componentName": "ts-server-tree-item-client",
+  "date": "2026-12-14",
+  "source": {
+    "recordTypes": [
+      "组件定义",
+      "组件注册名"
+    ],
+    "mainJs": "html/client_ui/main.js",
+    "utf16Offsets": [
+      3915204
+    ],
+    "mainJsSha256": "352683c3eb1d674c6b0fe098ec8ba132b696739a33424080c9266b751de41537",
+    "msiSha256": "e6756ac30872dc0091266fe7b3b8baf563333fc082d46d7b0add67248cec0fc1",
+    "csvRows": [
+      176,
+      393
+    ]
+  },
+  "webImplementation": [
+    "public/js/main.js:1150",
+    "public/js/main.js:1185",
+    "server/src/protocol.ts:20"
+  ],
+  "behavior": {
+    "references": [
+      "scripts/workspace-client-item-parity.node-test.mjs",
+      "artifacts/ts6-component-tsservertreeitemclient-behavior-20261214.log",
+      "artifacts/ts6-workspace-cross-pane-selection-2027.json"
+    ],
+    "result": "30/30 Node tests pass; live 2027 real-TS3 JSON records selected member m:812, channel selection blocked, context menu preserving selection, two rendered member copies, empty error arrays."
+  },
+  "ui": {
+    "reference": "docs/specs/browser-voice/evidence/ui/tsservertreeitemclient-ui-20261214.json",
+    "native": "selected self row Brokeyuan, avatar 33px, mute indicator, nick (348,198.67), status wrapper (430,196.5,55,23), highlight (290,189,205,38).",
+    "web": "selected member row Brokeyuan, native highlight caps, nick/mute/status/avatar rasters at native coordinates; visible selected-row UI matches."
+  },
+  "visual": {
+    "reference": "docs/specs/browser-voice/evidence/visual/component-tsservertreeitemclient-light-crop-20261214.json?threshold=0.99&passed=true&theme=light&viewport=400x200&dpr=1.5&differentPixels=159&totalPixels=180000&screenshotSha256=e1ae63c459c09849d88db9747fef6107e1feac55a5400ee265104d87e2c48ff3",
+    "cropCss": [
+      270,
+      160,
+      400,
+      200
+    ],
+    "deviceCrop": [
+      405,
+      240,
+      1005,
+      540
+    ],
+    "differentPixels": 159,
+    "totalPixels": 180000,
+    "matchRatio": 0.9991166666666667,
+    "tolerance": "max-channel-delta > 2",
+    "threshold": 0.99,
+    "passed": true
+  },
+  "strictAggregation": {
+    "csvRowsUpdated": 2,
+    "generatedEvidenceTier": "strict",
+    "generatedStrictRows": 2,
+    "generatedStrictCanonicalIds": 1,
+    "parityProgress": {
+      "strictEvidence.componentCanonicalIds": {
+        "passed": 1,
+        "total": 413
+      },
+      "components.strictEvidenceCanonicalIds": 1,
+      "nativeApiRows": {
+        "passed": 0,
+        "total": 338
+      },
+      "formalParityGates": {
+        "passed": 0,
+        "total": 6
+      }
+    }
+  },
+  "tooling": [
+    "generate-ts6-parity-inventory.mjs evidenceReferences now strips verification labels and visual query strings for readability checks, allowing labeled behavior/ui/visual refs in the CSV evidence field.",
+    "The inventory was regenerated with --write; both ts-server-tree-item-client rows are strict.",
+    "parity-progress.json hashes and strict component count were updated; ts6-parity-progress-document.node-test.mjs now expects the first strict component (1) while native API and formal gates remain 0."
+  ],
+  "limitations": [
+    "Only the light-theme selected member row slice is verified visually; dark theme, other member states, animations and multi-member selection are not covered.",
+    "The visual verification is a 400x200 CSS host crop with tolerance >2; it is not a full-client page matrix and does not close FP-1..FP-6.",
+    "The web row container width differs from the native leaf; the claim is limited to the visible selected-row UI, which is native-capped and raster-aligned.",
+    "Overall strict client completion remains 0%; this is the first canonical component, not an overall acceptance."
+  ]
+}

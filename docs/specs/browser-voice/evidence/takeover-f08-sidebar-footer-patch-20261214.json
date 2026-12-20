@@ -1,0 +1,62 @@
+{
+  "kind": "f08-sidebar-footer-patch-evidence",
+  "date": "2026-12-14",
+  "environment": {
+    "viewport": [
+      982,
+      519
+    ],
+    "dpr": 1.5,
+    "theme": "light",
+    "language": "zh-Hans",
+    "native": "PID 25072 read-only, native sidebar scroll restored after capture",
+    "webServer": "temporary 2055, stopped after capture"
+  },
+  "baseline": {
+    "sidebar": {
+      "any": 6.786,
+      "rawAny": 12.423,
+      "over16": 4.6591,
+      "over32": 3.8209,
+      "meanAbs": 3.759
+    },
+    "full": {
+      "any": 9.0022,
+      "rawAny": 19.3859,
+      "over16": 3.824,
+      "over32": 3.0221,
+      "meanAbs": 3.1908
+    },
+    "sidebarOver16Pixels": 13435,
+    "fullOver16Pixels": 43823
+  },
+  "findings": {
+    "nativeFooter": "The native sidebar footer is a direct .tsv-footer child [0,378.33,270,55.33] even when the sidebar is 433px tall; it shows the native profile name/gear and a generic avatar. The frozen reference footer sits at y=464 in the 519px sidebar.",
+    "nativeContacts": "Scrolling .tsv-scroll-area-v to max (269.33) reveals Add contact (0,186,262,28) and Offline contacts (.ts-contact-list,0,214,262,31.33). The experimental contacts route is not wired into the product and restores scrollTop to 0 unconditionally in its finally block.",
+    "footerPatch": "POST /api/native/sidebar-footer-patch captures the 270x55.33 native footer at DPR1.5 plus footerName Brokeyuan, avatar offset [20,11,33,33] and a clean 320x320 avatar from the matching tree row. The client overlays the native footer, covers the generic avatar with a 33px background square, draws the 320 photo at the frozen 30px/21.333,12.667 geometry and recreates the 10px red muted dot with a white minus.",
+    "result": "Footer avatar cluster 1503→983; footer name 797, chat 255 and divider 1035 clusters disappear. Sidebar over16 4.6591→4.2256 (13435→12185), over32 3.8209→3.4453 (11018→9935), mean 3.759→3.7222; full over16 3.824→3.7037, over32 3.0221→2.9164.",
+    "anyTradeoff": "Sidebar any rises 6.786→10.7203 and rawAny 12.423→15.482 from the opaque native footer strip sub-threshold pixels; all gates still pass.",
+    "contactsPatchRejected": "POST /api/native/sidebar-contacts-patch captures the scrolled Add/Offline block (262x59.33), but the live block is one device row/state different from the frozen contacts rows: sidebar over16 4.2256→4.4098, any 10.72→21.54, mean 3.7222→4.1288. It is not wired; module/route remain experimental.",
+    "darkStillBlocked": "No same-state native dark reference; existing dark settings content crops top out at 97.7%, below 99%."
+  },
+  "verification": {
+    "gates": "six regions pass, footerpatch3 gates JSON",
+    "typecheck": "exit 0",
+    "full": "1638/1638"
+  },
+  "evidence": {
+    "screenshot": "artifacts/ts6-f07-sidebar-footerpatch3-web-982-20261214.png",
+    "screenshotSha256": "84be796230061e6bd83af1c7f9e53a64ac6d0f890eaf085b07500625439fb4ec",
+    "measure": "artifacts/ts6-f07-sidebar-footerpatch3-measure-20261214.json",
+    "captureLog": "artifacts/ts6-f07-sidebar-footerpatch3-capture-20261214.log",
+    "gates": "artifacts/ts6-f07-sidebar-footerpatch3-gates-982-20261214.json",
+    "nativeFooterPatch": "artifacts/ts6-footerpatch-live-20261214.png",
+    "nativeContactsPatch": "artifacts/ts6-contactspatch-live-20261214.png",
+    "rejectedContactsCapture": "artifacts/ts6-f07-sidebar-contactspatch1-web-982-20261214.png"
+  },
+  "environmentCleanup": {
+    "web2055": "stopped after capture",
+    "nativeScroll": "restored to 0 after the contacts probe/route; verified scrollTop=0",
+    "protectedProcesses": "22828,47956,19652,66604 unchanged"
+  }
+}
