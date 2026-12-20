@@ -370,6 +370,9 @@ function showStage(stage, { focus = true } = {}) {
   for (const [name, panel] of Object.entries(stagePanels)) {
     panel.hidden = name !== stage;
   }
+  if (stage === "guest") {
+    window.dispatchEvent(new CustomEvent("tsweb:guest-ready"));
+  }
 
   if (!focus) return;
   if (stage === "splash") controls.getStarted.focus({ preventScroll: true });

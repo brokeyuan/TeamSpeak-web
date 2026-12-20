@@ -639,8 +639,9 @@ export async function resolveIpv4(addr: string): Promise<string> {
 }
 
 interface PublicGateway {
-  host: string;
+  host?: string;
   target: string;
+  allowPrivateTargets?: boolean;
 }
 
 // Pin each user-selected destination to its validated IP before handing it to the SDK.
@@ -659,8 +660,11 @@ class InvalidVoiceAddress extends Error {}
 export async function resolveVoiceTarget(address: string, gateway?: PublicGateway) {
   if (!gateway) return { addr: await resolveIpv4(address), useQueue: true };
   const value = address.trim().toLowerCase();
-  if (value === gateway.host || value === gateway.host + ":9987") {
+  if (gateway.host && (value === gateway.host || value === gateway.host + ":9987")) {
     return { addr: await resolveIpv4(gateway.target), useQueue: true };
+  }
+  if (gateway.allowPrivateTargets) {
+    return { addr: await resolveIpv4(address), useQueue: false };
   }
   const addr = await resolveIpv4(value);
   const parts = /^([\d.]+):(\d{1,5})$/.exec(addr);

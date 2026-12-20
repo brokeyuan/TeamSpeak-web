@@ -78,6 +78,21 @@ test("public gateway queues its own server and pins custom destinations to publi
   assert.equal((await resolveVoiceTarget(gateway.target)).addr, gateway.target);
 });
 
+test("private target access must be explicitly enabled for local development", async () => {
+  const developmentGateway = {
+    target: "127.0.0.1:19985",
+    allowPrivateTargets: true,
+  };
+  assert.deepEqual(
+    await resolveVoiceTarget("127.0.0.1:19985", developmentGateway),
+    { addr: "127.0.0.1:19985", useQueue: false },
+  );
+  await assert.rejects(
+    resolveVoiceTarget("127.0.0.1:19985", { target: developmentGateway.target }),
+    /IPv4/,
+  );
+});
+
 test("connection endpoint scopes normalize omitted and explicit default ports", async () => {
   const omitted = await resolveIpv4("127.0.0.1");
   const explicit = await resolveIpv4("127.0.0.1:9987");
