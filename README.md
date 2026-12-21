@@ -4,7 +4,7 @@ A lightweight TeamSpeak web client with channel browsing, text chat, and Opus
 voice. The browser edition uses a small Node.js UDP gateway; the Android app is
 standalone and connects directly to TeamSpeak.
 
-[English](#english) · [简体中文](#简体中文) · [Releases](https://github.com/Lightalso/TeamSpeakWeb/releases)
+[English](#english) · [简体中文](#简体中文) · [Releases](https://github.com/brokeyuan/TeamSpeak-web/releases)
 
 ## English
 
@@ -39,8 +39,8 @@ TeamSpeak Web backend.
 ### Run from source
 
 ```bash
-git clone https://github.com/Lightalso/TeamSpeakWeb.git
-cd TeamSpeakWeb
+git clone https://github.com/brokeyuan/TeamSpeak-web.git
+cd TeamSpeak-web
 npm ci
 npm start
 ```
@@ -294,8 +294,8 @@ Android APP ── 内嵌 Node.js 运行时 ─────── UDP ── Tea
 ### 从源码运行
 
 ```bash
-git clone https://github.com/Lightalso/TeamSpeakWeb.git
-cd TeamSpeakWeb
+git clone https://github.com/brokeyuan/TeamSpeak-web.git
+cd TeamSpeak-web
 npm ci
 npm start
 ```
@@ -304,10 +304,11 @@ npm start
 <http://localhost:3000>。开发时使用 `npm run dev` 访问 <http://127.0.0.1:3000>，
 或运行仓库根目录的 `START-VOICE.cmd` 访问 <http://127.0.0.1:2027>。源码变化后开发进程自动重启。
 
-两个开发入口共用 [scripts/dev.env](scripts/dev.env)。默认 `TSWEB_LOCK_SERVER=false`，
-可在连接页输入 IP 或域名，并按需填写 UDP 端口，例如 `voice.example.org:9987`。
-需要固定服务器时，设置 `TSWEB_LOCK_SERVER=true` 并填入 `TSWEB_TEAMSPEAK_ADDRESS=主机:端口`。
-公共分享网关保持 `TSWEB_ALLOW_PRIVATE_TARGETS=false`，用户地址必须解析到公网
+两个开发入口共用 [scripts/dev.env](scripts/dev.env)。默认使用固定服务器模式，
+`TSWEB_LOCK_SERVER=true`，连接目标由 `TSWEB_TEAMSPEAK_ADDRESS` 指定。
+需要运行自选服务器网关时，才设置 `TSWEB_LOCK_SERVER=false`。此模式下用户可以在
+连接页输入 IP 或域名，并按需填写 UDP 端口，例如 `voice.example.org:9987`。
+自选服务器网关保持 `TSWEB_ALLOW_PRIVATE_TARGETS=false`，用户地址必须解析到公网
 IPv4。只有可信的本机开发网关才设置为 `true`，以连接本机或局域网里的 TeamSpeak。
 启动环境变量优先于文件。修改配置后重启开发进程生效。
 `npm start`、编译部署和 Compose 分别使用各自的启动配置，默认锁定服务器。
@@ -373,22 +374,22 @@ docker compose down
 | `SSL_CERT` | 未设置 | TLS 证书文件，需要与 `SSL_KEY` 同时设置 |
 | `SSL_KEY` | 未设置 | TLS 私钥文件，需要与 `SSL_CERT` 同时设置 |
 | `TSWEB_LOCK_SERVER` | `true` | 将登录界面和网关锁定到一台服务器 |
-| `TSWEB_TEAMSPEAK_ADDRESS` | `127.0.0.1:9987` | 固定服或公网自选模式下默认服的后端地址 |
-| `TSWEB_PUBLIC_SERVER_HOST` | 未设置 | 自选模式下填写默认域名，如 `voice.example.org`。网页预填此域名，默认端口 9987 路由至配置的后端并保留连接排队。其他地址须解析到公网 IPv4。 |
-| `TSWEB_ALLOW_PRIVATE_TARGETS` | `false` | 允许自选网关连接私网或回环地址。仅用于可信的本机开发环境。 |
+| `TSWEB_TEAMSPEAK_ADDRESS` | `127.0.0.1:9987` | 固定服务器模式的 TeamSpeak 后端地址。自选模式下可作为默认服务器后端 |
+| `TSWEB_PUBLIC_SERVER_HOST` | 未设置 | 可选的自选模式默认域名。固定服务器模式不使用此变量 |
+| `TSWEB_ALLOW_PRIVATE_TARGETS` | `false` | 允许自选网关连接私网或回环地址。仅用于可信的本机开发环境 |
 | `TSWEB_MYTS_VERIFY_CDP` | 未设置 | 可选：原版 TeamSpeak 客户端 CDP 地址，用于 `POST /api/myts/verify` |
 | `TSWEB_NATIVE_TEXT_CDP` | 未设置 | 可选：原版 TeamSpeak 客户端 CDP 地址，用于通过 `POST /api/native/text` 生成 CEF 字形频道标题，以及通过 `POST /api/native/icon` 生成服务器组图标的 CEF 设备帧 |
 
 `TSWEB_LOCK_SERVER` 接受 `true`、`1`、`yes` 或 `on`。锁定后，网页地址栏只读，网关始终连接 `TSWEB_TEAMSPEAK_ADDRESS`。设为 `false` 时由用户指定服务器。
 
-分享链接使用 `server` 查询参数。页面会预填地址，并在完成首次启动设置后自动连接：
+自选服务器模式支持使用 `server` 查询参数。页面会预填地址，并在完成首次启动设置后自动连接：
 
 ```text
 https://web.example.org/?server=voice.example.org:9987
 ```
 
-如果只想预填地址而不自动连接，可以追加 `autoconnect=0`。公共模式仍会在网关侧校验目标，
-不会接受私网或回环地址。
+如果只想预填地址而不自动连接，可以追加 `autoconnect=0`。自选模式仍会在网关侧校验目标，
+不会接受私网或回环地址。固定服务器模式会锁定服务器地址，忽略自选服务器参数。
 
 Compose 还会从 `.env` 读取 `TSWEB_BIND` 和 `TSWEB_PORT`，分别控制宿主机绑定地址
 和对外端口。
